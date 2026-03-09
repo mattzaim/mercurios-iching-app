@@ -478,7 +478,7 @@ function App() {
         >
           {/* === COMPONENT 3: First Hexagram === */}
           <div
-            className="text-center font-['Silkscreen',sans-serif] tracking-[1.8px] leading-[1.25] w-full"
+            className="text-center font-['Silkscreen',sans-serif] tracking-[1.8px] leading-[1.25] w-full pl-[1.8px]"
             style={{ fontSize: '30px' }}
           >
             <div style={{ color: THEME_COLORS[theme].textSecondary }}>
@@ -493,17 +493,17 @@ function App() {
 
           {/* === COMPONENT 4: Changing Lines === */}
           <div
-            className="text-center font-['Silkscreen',sans-serif] tracking-[1.8px] leading-[1.5] w-full"
+            className="text-center font-['Silkscreen',sans-serif] tracking-[1.8px] leading-[1.5] w-full pl-[1.8px]"
             style={{ fontSize: '30px' }}
           >
-            <div className="text-nowrap" style={{ color: THEME_COLORS[theme].highlight }}>
+            <div className="text-nowrap" style={{ color: THEME_COLORS[theme].textSecondary }}>
               {">>> " + getChangingText() + " >>>"}
             </div>
           </div>
 
           {/* === COMPONENT 5: Second Hexagram === */}
           <div
-            className="text-center font-['Silkscreen',sans-serif] tracking-[1.8px] leading-[1.25] w-full"
+            className="text-center font-['Silkscreen',sans-serif] tracking-[1.8px] leading-[1.25] w-full pl-[1.8px]"
             style={{ fontSize: '30px' }}
           >
             <div style={{ color: THEME_COLORS[theme].textSecondary }}>
@@ -532,7 +532,7 @@ function App() {
                 castLine();
               }
             }}
-            className="w-full rounded-[18px] font-['Press_Start_2P',sans-serif] tracking-[8.1px] leading-[0] flex items-center justify-center cursor-pointer"
+            className="w-full rounded-[18px] font-['Press_Start_2P',sans-serif] tracking-[8.1px] leading-[0] flex items-center justify-center cursor-pointer pl-[8.1px]"
             style={{
               height: '62px',
               fontSize: '30px',
@@ -547,7 +547,7 @@ function App() {
           {/* === COMPONENT 7: Reset Button === */}
           <button
             onClick={reset}
-            className="w-full font-['Press_Start_2P',sans-serif] tracking-[6.48px] leading-[1] opacity-30 py-2 cursor-pointer"
+            className="w-full text-center font-['Press_Start_2P',sans-serif] tracking-[6.48px] leading-[1] opacity-30 py-2 cursor-pointer pl-[6.48px]"
             style={{
               fontSize: '24px',
               color: THEME_COLORS[theme].resetText,
