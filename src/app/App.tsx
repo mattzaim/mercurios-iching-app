@@ -569,7 +569,7 @@ function App() {
           color: THEME_COLORS[theme].themeToggle,
         }}
       >
-        {theme === "dark" ? "*" : "("}
+        {theme === "dark" ? "*" : "( "}
       </button>
     </>
   );
