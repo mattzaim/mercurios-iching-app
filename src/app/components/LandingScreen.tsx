@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 interface LandingScreenProps {
   onStart: () => void;
@@ -7,28 +7,50 @@ interface LandingScreenProps {
 export default function LandingScreen({
   onStart,
 }: LandingScreenProps) {
-  const [binaryDigits, setBinaryDigits] = useState("");
+  const [binaryDigits, setBinaryDigits] = useState<string[]>([]);
+  const digitsRef = useRef<string[]>([]);
+  const [scale, setScale] = useState(1);
 
   useEffect(() => {
-    // Reset scroll position to top
+    const DESIGN_W = 99, DESIGN_H = 239;
+    const update = () => {
+      setScale(Math.min((window.innerWidth * 0.6) / DESIGN_W, (window.innerHeight * 0.6) / DESIGN_H));
+    };
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+
+  useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
   useEffect(() => {
     const generateBinaryDigits = () => {
-      const screenWidth = window.innerWidth;
-      const charsPerLine = Math.ceil(screenWidth / 70);
-      const numLines = Math.ceil(window.innerHeight / 88);
-      const totalChars = charsPerLine * numLines * 1.5;
-
-      let binary = "";
-      for (let i = 0; i < totalChars; i++) {
-        binary += Math.random() > 0.5 ? "1" : "0";
-      }
-      setBinaryDigits(binary);
+      const fontSize = Math.min(window.innerWidth, window.innerHeight) * 0.09;
+      const charWidth = fontSize * 0.6;
+      const lineHeight = fontSize;
+      const charsPerLine = Math.ceil((window.innerWidth + 80) / charWidth);
+      const numLines = Math.ceil((window.innerHeight + 80) / lineHeight) + 3;
+      const totalChars = charsPerLine * numLines;
+      const arr = Array.from({ length: totalChars }, () => Math.random() > 0.5 ? "1" : "0");
+      digitsRef.current = arr;
+      setBinaryDigits([...arr]);
     };
 
     generateBinaryDigits();
+
+    // Randomly flip digits
+    const flipInterval = setInterval(() => {
+      const arr = digitsRef.current;
+      if (!arr.length) return;
+      const count = Math.floor(arr.length * 0.09);
+      for (let i = 0; i < count; i++) {
+        const idx = Math.floor(Math.random() * arr.length);
+        arr[idx] = arr[idx] === "1" ? "0" : "1";
+      }
+      setBinaryDigits([...arr]);
+    }, 120);
 
     // Debounced resize handler
     let timer: ReturnType<typeof setTimeout>;
@@ -40,54 +62,62 @@ export default function LandingScreen({
     window.addEventListener("resize", handleResize);
     return () => {
       clearTimeout(timer);
+      clearInterval(flipInterval);
       window.removeEventListener("resize", handleResize);
     };
   }, []);
 
   return (
     <div
-      className="bg-[#389e96] fixed inset-0 flex items-center justify-center cursor-pointer overflow-hidden"
+      className="bg-[#389e96] fixed inset-0 h-dvh w-full flex items-center justify-center cursor-pointer overflow-hidden"
       onClick={onStart}
     >
       {/* Background binary pattern - full screen coverage with overflow */}
-      <div className="absolute -inset-[20px] flex items-center justify-center pointer-events-none">
-        <div className="font-['Pixelify_Sans',sans-serif] font-normal opacity-[0.42] text-[88px] text-center text-white tracking-[7.92px] w-full h-full flex items-center justify-center">
+      <div className="absolute -inset-[40px] pointer-events-none" style={{ animation: 'revealDown 1.8s ease-out forwards', WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 100%)', maskImage: 'linear-gradient(to bottom, transparent 0%, black 100%)' }}>
+        <div className="font-['Pixelify_Sans',sans-serif] font-normal opacity-[0.9] text-[9vmin] text-left text-white tracking-[0.09em] w-full h-full flex items-start justify-start">
           <p className="leading-none break-all whitespace-normal opacity-75">
-            {binaryDigits}
+            {binaryDigits.join("")}
           </p>
         </div>
       </div>
+      <style>{`
+        @keyframes revealDown {
+          0%   { clip-path: inset(0 0 100% 0); }
+          100% { clip-path: inset(0 0 0% 0); }
+        }
+      `}</style>
 
-      <div className="relative w-full max-w-[440px] h-[950px] origin-center scale-[max(0.45,min(1,calc((100vw-32px)/440),calc(100dvh/950)))]">
-        {/* Main rounded rectangle with border */}
-        <div className="absolute bg-[#389e96] h-[771px] left-1/2 rounded-[33px] top-[calc(55%-35.3px)] translate-x-[-50%] translate-y-[-50%] w-[296px]">
+      {/* === HERO === */}
+      <div className="relative flex flex-col items-center" style={{ zoom: scale }}>
+        {/* comp2: Rounded rectangle with border */}
+        <div className="absolute bg-[#389e96] h-[265px] rounded-[11px] w-[111px] top-1/2 -translate-y-1/2">
           <div
             aria-hidden="true"
-            className="absolute border-[3px] border-[rgba(255,255,255,0.66)] border-solid inset-[-3px] pointer-events-none rounded-[36px]"
+            className="absolute border-[2px] border-[#e4e4e4] border-solid inset-[-0px] pointer-events-none rounded-[14px]"
           />
         </div>
 
-        {/* Title */}
-        <p className="absolute font-['Silkscreen',sans-serif] leading-[normal] left-1/2 not-italic text-[36px] text-center text-white top-[calc(10%+66.4px)] tracking-[2.16px] translate-x-[-50%] w-[296px]">
+        {/* comp3: Title */}
+        <p className="relative font-['Silkscreen',sans-serif] leading-[normal] not-italic text-[12px] text-center text-white tracking-[0.72px] w-[99px] mt-[22px]">
           MERCURIO'S
         </p>
 
-        {/* Subtitle */}
-        <p className="absolute font-['Silkscreen',sans-serif] leading-[normal] left-1/2 not-italic text-[30px] text-center text-white top-[calc(20%+51.8px)] tracking-[1.8px] translate-x-[-50%] w-[296px]">{`>> I Ching <<`}</p>
+        {/* comp4: Subtitle */}
+        <p className="relative font-['Silkscreen',sans-serif] leading-[normal] not-italic text-[10px] text-center text-white tracking-[0.6px] w-[99px] mt-[5px]">{`>> I Ching <<`}</p>
 
-        {/* Hexagram symbol */}
-        <div className="absolute flex flex-col font-['Inter','Noto_Sans_Symbols2',sans-serif] font-normal h-[681px] justify-center leading-[0] left-1/2 not-italic text-[278px] text-center text-white top-[450px] translate-x-[-50%] translate-y-[-50%] w-[308px]">
-          <p className="leading-[normal]">䷀</p>
+        {/* comp5: Hexagram symbol */}
+        <div className="relative font-['Inter','Noto_Sans_Symbols2',sans-serif] font-normal leading-[normal] not-italic text-[93px] text-center text-white w-[103px] mt-[5px]">
+          <p className="leading-[normal] m-0">䷀</p>
         </div>
 
-        {/* Bottom text container */}
-        <div className="absolute flex flex-col justify-center font-['Pixelify_Sans',sans-serif] font-normal leading-[normal] left-[calc(50%+0.5px)] text-[36px] text-center text-white top-[calc(60%+149.9px)] tracking-[3.24px] translate-x-[-50%] translate-y-[-50%] w-[255px]">
-            <p className="mb-0">The</p>
-            <p className="mb-0">"Curious"</p>
-            <p className="mb-0">Book</p>
-            <p className="mb-0">of</p>
-            <p>Changes</p>
-          </div>
+        {/* comp6: Bottom text */}
+        <div className="relative flex flex-col font-['Pixelify_Sans',sans-serif] font-normal leading-[normal] text-[12px] text-center text-white tracking-[1.08px] w-[85px] mt-[5px] mb-[22px]">
+          <p className="m-0">The</p>
+          <p className="m-0">"Curious"</p>
+          <p className="m-0">Book</p>
+          <p className="m-0">of</p>
+          <p className="m-0">Changes</p>
+        </div>
       </div>
     </div>
   );
