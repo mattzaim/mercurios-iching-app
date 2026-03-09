@@ -98,7 +98,7 @@ export default function LandingScreen({
         </div>
 
         {/* comp3: Title */}
-        <p className="relative font-['Silkscreen',sans-serif] leading-[normal] not-italic text-[12px] text-center text-white tracking-[0.72px] w-[99px] mt-[22px]">
+        <p className="relative font-['Silkscreen',sans-serif] leading-[normal] not-italic text-[12px] text-center text-white tracking-[0.72px] w-[99px]">
           MERCURIO'S
         </p>
 
