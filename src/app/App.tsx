@@ -419,8 +419,8 @@ function App() {
         <div className="flex flex-col items-center" style={{ gap: '44px' }}>
           {/* === COMPONENT 1: Numbers Display === */}
           <div
-            className="flex justify-between font-['Silkscreen',sans-serif] leading-none tracking-[0]"
-            style={{ fontSize: '36px', width: '256px' }}
+            className="grid font-['Silkscreen',sans-serif] leading-none tracking-[0]"
+            style={{ fontSize: '36px', gridTemplateColumns: 'repeat(6, 24px)', gap: '23px' }}
           >
             {lines.map((line, i) => {
               if (line === null) {
