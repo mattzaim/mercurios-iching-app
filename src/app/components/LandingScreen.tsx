@@ -88,7 +88,7 @@ export default function LandingScreen({
       `}</style>
 
       {/* === HERO === */}
-      <div className="relative flex flex-col items-center" style={{ zoom: scale }}>
+      <div className="relative flex flex-col items-center" style={{ transform: `scale(${scale})`, transformOrigin: 'center center', width: 99, height: 239 }}>
         {/* comp2: Rounded rectangle with border */}
         <div className="absolute bg-[#389e96] h-[265px] rounded-[11px] w-[111px] top-1/2 -translate-y-1/2">
           <div
