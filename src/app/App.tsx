@@ -563,7 +563,7 @@ function App() {
       {/* === COMPONENT 8: Theme Toggle === */}
       <button
         onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-        className="fixed bottom-6 right-2 font-['Silkscreen',sans-serif] leading-[0.1] tracking-[5.94px] opacity-[0.22] cursor-pointer py-2"
+        className="fixed bottom-8 right-4 font-['Silkscreen',sans-serif] leading-[0.1] tracking-[5.94px] opacity-[0.22] cursor-pointer py-2"
         style={{
           fontSize: `${36 * scale}px`,
           color: THEME_COLORS[theme].themeToggle,
