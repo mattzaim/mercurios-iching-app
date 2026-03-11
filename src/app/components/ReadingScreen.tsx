@@ -168,6 +168,7 @@ export default function ReadingScreen({
         </>
       )}
 
+      <div className="flex-1" />
       <div style={{ zoom: scale, width: '256px' }} className="flex flex-col gap-[25px]">
         <PrimaryButton onClick={onGuide} label="GUIDE" themeColors={themeColors} />
         <GhostButton onClick={onRedo} label="(Redo)" themeColors={themeColors} />

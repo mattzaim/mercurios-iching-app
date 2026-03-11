@@ -45,7 +45,7 @@ export default function ReadingLayout({
   return (
     <>
       <div
-        className="min-h-dvh flex items-start justify-center overflow-y-auto"
+        className="min-h-dvh flex items-stretch justify-center overflow-y-auto"
         style={{
           backgroundColor: themeColors.bg,
           paddingLeft: "max(1rem, env(safe-area-inset-left))",
@@ -55,7 +55,7 @@ export default function ReadingLayout({
         }}
       >
         <div
-          className={`w-[90vw] md:w-[65vw] lg:w-[40vw] flex flex-col ${gap} items-center pb-[33px] pt-[45px] relative px-4`}
+          className={`w-[90vw] md:w-[65vw] lg:w-[40vw] flex flex-col ${gap} items-center pb-[33px] pt-[45px] relative px-4 min-h-full`}
         >
           {/* Reference code — fixed top center */}
           <div

@@ -273,6 +273,7 @@ export default function GuideScreen({
         <Asterisk themeColors={themeColors} />
       </div>
 
+      <div className="flex-1" />
       <div style={{ zoom: scale, width: '256px' }}>
         <PrimaryButton onClick={onRedo} label="REDO" themeColors={themeColors} />
       </div>
