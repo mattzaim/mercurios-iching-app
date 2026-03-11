@@ -13,7 +13,7 @@ export function PrimaryButton({ onClick, label, themeColors }: ButtonProps) {
       className="w-full rounded-[18px] font-['Press_Start_2P',sans-serif] tracking-[8.1px] leading-[0] flex items-center justify-center cursor-pointer pl-[8.1px]"
       style={{
         height: "62px",
-        fontSize: "30px",
+        fontSize: "25px",
         backgroundColor: themeColors.buttonBg,
         color: themeColors.buttonText,
       }}
