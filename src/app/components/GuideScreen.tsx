@@ -2,7 +2,7 @@ import React from "react";
 import { HEXAGRAM_DATA } from "../hexagram-data";
 import { type ThemeColors } from "../theme-config";
 import ReadingLayout from "./ReadingLayout";
-import { PrimaryButton } from "./Buttons";
+import { PrimaryButton, GhostButton } from "./Buttons";
 
 interface GuideScreenProps {
   firstHexNumber: number;
@@ -272,6 +272,7 @@ export default function GuideScreen({
       </div>
 
       <PrimaryButton onClick={onRedo} label="REDO" themeColors={themeColors} />
+      <GhostButton onClick={onRedo} label="(Redo)" themeColors={themeColors} />
     </ReadingLayout>
   );
 }

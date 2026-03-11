@@ -414,7 +414,7 @@ function App() {
   return (
     <>
     <div
-      className="h-dvh w-full flex flex-col items-center justify-start md:justify-center"
+      className="h-dvh w-full flex flex-col items-center justify-start md:justify-center pt-[max(2rem,env(safe-area-inset-top))] md:pt-0"
       style={{ backgroundColor: THEME_COLORS[theme].bg }}
     >
       {/* === LAYOUT GROUP === */}

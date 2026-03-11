@@ -1,8 +1,7 @@
 import { HEXAGRAM_DATA } from "../hexagram-data";
 import { type ThemeColors } from "../theme-config";
 import ReadingLayout from "./ReadingLayout";
-import { PrimaryButton } from "./Buttons";
-import { GhostButton } from "./Buttons";
+import { PrimaryButton, GhostButton } from "./Buttons";
 
 interface ReadingScreenProps {
   firstHexNumber: number;
@@ -166,9 +165,6 @@ export default function ReadingScreen({
           </div>
         </>
       )}
-
-      {/* Spacer */}
-      <div className="h-[22px] shrink-0 w-[256px]" />
 
       <PrimaryButton onClick={onGuide} label="GUIDE" themeColors={themeColors} />
       <GhostButton onClick={onRedo} label="(Redo)" themeColors={themeColors} />
