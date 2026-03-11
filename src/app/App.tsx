@@ -2,6 +2,9 @@ import React, { useState, useEffect } from "react";
 import ReadingScreen from "./components/ReadingScreen";
 import GuideScreen from "./components/GuideScreen";
 import LandingScreen from "./components/LandingScreen";
+import ThemeToggle from "./components/ThemeToggle";
+import { PrimaryButton } from "./components/Buttons";
+import { GhostButton } from "./components/Buttons";
 import { HEXAGRAMS, type Hexagram } from "./hexagram-data";
 import { THEME_COLORS } from "./theme-config";
 
@@ -404,7 +407,7 @@ function App() {
   return (
     <>
     <div
-      className="h-dvh w-full flex flex-col items-center justify-center"
+      className="h-dvh w-full flex flex-col items-center justify-start md:justify-center"
       style={{ backgroundColor: THEME_COLORS[theme].bg }}
     >
       {/* === LAYOUT GROUP === */}
@@ -479,7 +482,7 @@ function App() {
           {/* === COMPONENT 3: First Hexagram === */}
           <div
             className="text-center font-['Silkscreen',sans-serif] tracking-[1.8px] leading-[1.25] w-full pl-[1.8px]"
-            style={{ fontSize: '30px' }}
+            style={{ fontSize: '25px' }}
           >
             <div style={{ color: THEME_COLORS[theme].textSecondary }}>
               {firstHex
@@ -494,7 +497,7 @@ function App() {
           {/* === COMPONENT 4: Changing Lines === */}
           <div
             className="text-center font-['Silkscreen',sans-serif] tracking-[1.8px] leading-[1.5] w-full pl-[1.8px]"
-            style={{ fontSize: '30px' }}
+            style={{ fontSize: '25px' }}
           >
             <div className="text-nowrap" style={{ color: THEME_COLORS[theme].textSecondary }}>
               {">>> " + getChangingText() + " >>>"}
@@ -504,7 +507,7 @@ function App() {
           {/* === COMPONENT 5: Second Hexagram === */}
           <div
             className="text-center font-['Silkscreen',sans-serif] tracking-[1.8px] leading-[1.25] w-full pl-[1.8px]"
-            style={{ fontSize: '30px' }}
+            style={{ fontSize: '25px' }}
           >
             <div style={{ color: THEME_COLORS[theme].textSecondary }}>
               {secondHex
@@ -524,53 +527,21 @@ function App() {
         >
           {/* === COMPONENT 6: CAST / READ Button === */}
           <div className="flex-1 flex items-center w-full">
-          <button
-            onClick={() => {
-              if (castCount >= 6) {
-                setCurrentScreen("reading");
-              } else {
-                castLine();
-              }
-            }}
-            className="w-full rounded-[18px] font-['Press_Start_2P',sans-serif] tracking-[8.1px] leading-[0] flex items-center justify-center cursor-pointer pl-[8.1px]"
-            style={{
-              height: '62px',
-              fontSize: '30px',
-              backgroundColor: THEME_COLORS[theme].buttonBg,
-              color: THEME_COLORS[theme].buttonText,
-            }}
-          >
-            {castCount >= 6 ? "READ" : "CAST"}
-          </button>
+            <PrimaryButton
+              onClick={() => castCount >= 6 ? setCurrentScreen("reading") : castLine()}
+              label={castCount >= 6 ? "READ" : "CAST"}
+              themeColors={THEME_COLORS[theme]}
+            />
           </div>
 
           {/* === COMPONENT 7: Reset Button === */}
-          <button
-            onClick={reset}
-            className="w-full text-center font-['Press_Start_2P',sans-serif] tracking-[6.48px] leading-[1] opacity-30 py-2 cursor-pointer pl-[6.48px]"
-            style={{
-              fontSize: '24px',
-              color: THEME_COLORS[theme].resetText,
-            }}
-          >
-            (Reset)
-          </button>
+          <GhostButton onClick={reset} label="(Reset)" themeColors={THEME_COLORS[theme]} />
 
         </div>
         </div>
     </div>
 
-      {/* === COMPONENT 8: Theme Toggle === */}
-      <button
-        onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-        className="fixed bottom-8 right-4 font-['Silkscreen',sans-serif] leading-[0.1] tracking-[5.94px] opacity-[0.22] cursor-pointer py-2"
-        style={{
-          fontSize: `${36 * scale}px`,
-          color: THEME_COLORS[theme].themeToggle,
-        }}
-      >
-        {theme === "dark" ? "*" : "( "}
-      </button>
+      <ThemeToggle theme={theme} setTheme={setTheme} themeColors={THEME_COLORS[theme]} />
     </>
   );
 }

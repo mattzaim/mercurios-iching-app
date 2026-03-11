@@ -1,0 +1,77 @@
+import React, { useEffect, useState } from "react";
+import { type ThemeColors } from "../theme-config";
+import ThemeToggle from "./ThemeToggle";
+
+interface ReadingLayoutProps {
+  theme: "dark" | "light";
+  setTheme: (theme: "dark" | "light") => void;
+  themeColors: ThemeColors;
+  referenceCode: string;
+  gap?: string;
+  children: React.ReactNode;
+}
+
+export default function ReadingLayout({
+  theme,
+  setTheme,
+  themeColors,
+  referenceCode,
+  gap = "gap-[36px]",
+  children,
+}: ReadingLayoutProps) {
+  const [showCopied, setShowCopied] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const handleCopy = () => {
+    const textarea = document.createElement("textarea");
+    textarea.value = referenceCode;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      document.execCommand("copy");
+      setShowCopied(true);
+      setTimeout(() => setShowCopied(false), 1500);
+    } catch (err) {
+      console.error("Failed to copy text:", err);
+    }
+    document.body.removeChild(textarea);
+  };
+
+  return (
+    <>
+      <div
+        className="min-h-dvh flex items-start justify-center overflow-y-auto"
+        style={{
+          backgroundColor: themeColors.bg,
+          paddingLeft: "max(1rem, env(safe-area-inset-left))",
+          paddingRight: "max(1rem, env(safe-area-inset-right))",
+          paddingTop: "max(1rem, env(safe-area-inset-top))",
+          paddingBottom: "max(1rem, env(safe-area-inset-bottom))",
+        }}
+      >
+        <div
+          className={`w-[90vw] md:w-[65vw] lg:w-[40vw] flex flex-col ${gap} items-center pb-[57px] pt-[55px] relative px-4`}
+        >
+          {/* Reference code — fixed top center */}
+          <div
+            className="fixed flex flex-col font-['Silkscreen',sans-serif] justify-end leading-[0] left-1/2 not-italic text-[20px] text-center top-0 pt-[6px] tracking-[1.44px] -translate-x-1/2 w-[min(256px,90vw)]"
+            style={{ color: themeColors.textSecondary }}
+          >
+            <p className="leading-[1.25] cursor-pointer" onClick={handleCopy}>
+              {showCopied ? "CODE COPIED ✓" : referenceCode}
+            </p>
+          </div>
+
+          {children}
+        </div>
+      </div>
+
+      <ThemeToggle theme={theme} setTheme={setTheme} themeColors={themeColors} />
+    </>
+  );
+}
