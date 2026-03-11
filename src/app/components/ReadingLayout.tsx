@@ -55,7 +55,7 @@ export default function ReadingLayout({
         }}
       >
         <div
-          className={`w-[90vw] md:w-[65vw] lg:w-[40vw] flex flex-col ${gap} items-center pb-[57px] pt-[55px] relative px-4`}
+          className={`w-[90vw] md:w-[65vw] lg:w-[40vw] flex flex-col ${gap} items-center pb-[33px] pt-[45px] relative px-4`}
         >
           {/* Reference code — fixed top center */}
           <div

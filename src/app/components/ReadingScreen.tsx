@@ -14,6 +14,7 @@ interface ReadingScreenProps {
   theme: "dark" | "light";
   setTheme: (theme: "dark" | "light") => void;
   themeColors: ThemeColors;
+  scale?: number;
 }
 
 function HexagramSymbol({
@@ -79,6 +80,7 @@ export default function ReadingScreen({
   theme,
   setTheme,
   themeColors,
+  scale = 1,
 }: ReadingScreenProps) {
   const firstHexData = HEXAGRAM_DATA[firstHexNumber];
   const secondHexData = HEXAGRAM_DATA[secondHexNumber];
@@ -166,8 +168,10 @@ export default function ReadingScreen({
         </>
       )}
 
-      <PrimaryButton onClick={onGuide} label="GUIDE" themeColors={themeColors} />
-      <GhostButton onClick={onRedo} label="(Redo)" themeColors={themeColors} />
+      <div style={{ zoom: scale, width: '256px' }} className="flex flex-col gap-[25px]">
+        <PrimaryButton onClick={onGuide} label="GUIDE" themeColors={themeColors} />
+        <GhostButton onClick={onRedo} label="(Redo)" themeColors={themeColors} />
+      </div>
     </ReadingLayout>
   );
 }

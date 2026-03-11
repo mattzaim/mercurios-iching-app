@@ -2,7 +2,7 @@ import React from "react";
 import { HEXAGRAM_DATA } from "../hexagram-data";
 import { type ThemeColors } from "../theme-config";
 import ReadingLayout from "./ReadingLayout";
-import { PrimaryButton, GhostButton } from "./Buttons";
+import { PrimaryButton } from "./Buttons";
 
 interface GuideScreenProps {
   firstHexNumber: number;
@@ -14,6 +14,7 @@ interface GuideScreenProps {
   theme: "dark" | "light";
   setTheme: (theme: "dark" | "light") => void;
   themeColors: ThemeColors;
+  scale?: number;
 }
 
 function HexagramSymbol({
@@ -70,11 +71,11 @@ function ArrowDown({ themeColors }: { themeColors: any }) {
           "--transform-inner-height": "35.984375",
         } as React.CSSProperties
       }
-      className="flex h-[27px] items-center justify-center shrink-0 w-[36px]"
+      className="flex h-[27px] items-center justify-center shrink-0 w-[30px]"
     >
       <div className="flex-none rotate-[90deg]">
         <div
-          className="flex flex-col font-['Silkscreen',sans-serif] justify-center leading-[0] not-italic text-[36px] text-center text-nowrap tracking-[6.48px]"
+          className="flex flex-col font-['Silkscreen',sans-serif] justify-center leading-[0] not-italic text-[30px] text-center text-nowrap tracking-[6.48px]"
           style={{ color: themeColors.highlight }}
         >
           <p className="leading-none">{`>`}</p>
@@ -93,11 +94,11 @@ function Asterisk({ themeColors }: { themeColors: any }) {
           "--transform-inner-height": "35.984375",
         } as React.CSSProperties
       }
-      className="flex h-[32px] items-center justify-center relative shrink-0 w-[36px]"
+      className="flex h-[32px] items-center justify-center relative shrink-0 [22px]"
     >
       <div className="flex-none rotate-[90deg]">
         <div
-          className="flex flex-col font-['Silkscreen',sans-serif] justify-center leading-[0] not-italic relative text-[36px] text-center text-nowrap tracking-[6.48px]"
+          className="flex flex-col font-['Silkscreen',sans-serif] justify-center leading-[0] not-italic relative text-[30px] text-center text-nowrap tracking-[6.48px]"
           style={{ color: themeColors.highlight }}
         >
           <p className="leading-none">*</p>
@@ -117,6 +118,7 @@ export default function GuideScreen({
   theme,
   setTheme,
   themeColors,
+  scale = 1,
 }: GuideScreenProps) {
   const firstHexData = HEXAGRAM_DATA[firstHexNumber];
   const secondHexData = HEXAGRAM_DATA[secondHexNumber];
@@ -271,8 +273,9 @@ export default function GuideScreen({
         <Asterisk themeColors={themeColors} />
       </div>
 
-      <PrimaryButton onClick={onRedo} label="REDO" themeColors={themeColors} />
-      <GhostButton onClick={onRedo} label="(Redo)" themeColors={themeColors} />
+      <div style={{ zoom: scale, width: '256px' }}>
+        <PrimaryButton onClick={onRedo} label="REDO" themeColors={themeColors} />
+      </div>
     </ReadingLayout>
   );
 }

@@ -380,6 +380,7 @@ function App() {
         theme={theme}
         setTheme={setThemeByUser}
         themeColors={THEME_COLORS[theme]}
+        scale={scale}
       />
     );
   }
@@ -398,6 +399,7 @@ function App() {
         theme={theme}
         setTheme={setThemeByUser}
         themeColors={THEME_COLORS[theme]}
+        scale={scale}
       />
     );
   }
@@ -414,7 +416,7 @@ function App() {
   return (
     <>
     <div
-      className="h-dvh w-full flex flex-col items-center justify-start md:justify-center pt-[max(2rem,env(safe-area-inset-top))] md:pt-0"
+      className="h-dvh w-full flex flex-col items-center justify-start md:justify-center pt-[max(2.5rem,env(safe-area-inset-top))] md:pt-0"
       style={{ backgroundColor: THEME_COLORS[theme].bg }}
     >
       {/* === LAYOUT GROUP === */}
