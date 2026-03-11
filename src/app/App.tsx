@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import ReadingScreen from "./components/ReadingScreen";
 import GuideScreen from "./components/GuideScreen";
 import LandingScreen from "./components/LandingScreen";
@@ -18,6 +18,7 @@ function App() {
   const [currentScreen, setCurrentScreen] = useState<
     "landing" | "casting" | "reading" | "guide"
   >("landing");
+  const userOverrodeTheme = useRef(false);
   const [theme, setTheme] = useState<"dark" | "light">(() => {
     // Initialize theme based on system preference
     if (typeof window !== "undefined" && window.matchMedia) {
@@ -28,6 +29,10 @@ function App() {
     }
     return "light";
   });
+  const setThemeByUser = (t: "dark" | "light") => {
+    userOverrodeTheme.current = true;
+    setTheme(t);
+  };
   const [lines, setLines] = useState<(Line | null)[]>([
     null,
     null,
@@ -134,7 +139,9 @@ function App() {
       );
 
       const handleChange = (e: MediaQueryListEvent) => {
-        setTheme(e.matches ? "dark" : "light");
+        if (!userOverrodeTheme.current) {
+          setTheme(e.matches ? "dark" : "light");
+        }
       };
 
       // Modern browsers
@@ -371,7 +378,7 @@ function App() {
         secondHexBinary={getHexBinary(secondHex)}
         onRedo={reset}
         theme={theme}
-        setTheme={setTheme}
+        setTheme={setThemeByUser}
         themeColors={THEME_COLORS[theme]}
       />
     );
@@ -389,7 +396,7 @@ function App() {
         onRedo={reset}
         onGuide={() => setCurrentScreen("guide")}
         theme={theme}
-        setTheme={setTheme}
+        setTheme={setThemeByUser}
         themeColors={THEME_COLORS[theme]}
       />
     );
@@ -541,7 +548,7 @@ function App() {
         </div>
     </div>
 
-      <ThemeToggle theme={theme} setTheme={setTheme} themeColors={THEME_COLORS[theme]} />
+      <ThemeToggle theme={theme} setTheme={setThemeByUser} themeColors={THEME_COLORS[theme]} />
     </>
   );
 }
