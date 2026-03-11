@@ -1061,6 +1061,11 @@ export const HEXAGRAM_DATA: Record<number, HexagramData> = {
   }
 };
 
+// Sync names from HEXAGRAMS lookup so only one list needs maintaining
+Object.values(HEXAGRAMS).forEach(({ number, name }) => {
+  if (HEXAGRAM_DATA[number]) HEXAGRAM_DATA[number].name = name;
+});
+
 // ============================================================================
 // ADVICE SECTION - Add your custom advice for each hexagram below
 // ============================================================================
