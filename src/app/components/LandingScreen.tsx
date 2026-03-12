@@ -12,7 +12,7 @@ export default function LandingScreen({
   const [scale, setScale] = useState(1);
 
   useEffect(() => {
-    const DESIGN_W = 99, DESIGN_H = 239;
+    const DESIGN_W = 99, DESIGN_H = 260;
     const update = () => {
       setScale(Math.min((window.innerWidth * 0.6) / DESIGN_W, (window.innerHeight * 0.6) / DESIGN_H));
     };
@@ -77,7 +77,7 @@ export default function LandingScreen({
       aria-label="Start I Ching reading"
     >
       {/* Background binary pattern - full screen coverage with overflow */}
-      <div aria-hidden="true" className="absolute -inset-[40px] pointer-events-none" style={{ animation: 'revealDown 1.8s ease-out forwards', WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 100%)', maskImage: 'linear-gradient(to bottom, transparent 0%, black 100%)' }}>
+      <div aria-hidden="true" className="absolute -inset-[40px] pointer-events-none" style={{ animation: 'revealDown 1.8s ease-out forwards', WebkitMaskImage: 'linear-gradient(to top, transparent 0%, black 100%)', maskImage: 'linear-gradient(to top, transparent 0%, black 100%)' }}>
         <div className="font-['Pixelify_Sans',monospace] font-normal opacity-[0.9] text-[9vmin] text-left text-white tracking-[0.09em] w-full h-full flex items-start justify-start">
           <p className="leading-none break-all whitespace-normal opacity-75">
             {binaryDigits.join("")}
@@ -95,7 +95,7 @@ export default function LandingScreen({
       `}</style>
 
       {/* === HERO === */}
-      <div className="relative flex flex-col items-center" style={{ transform: `scale(${scale})`, transformOrigin: 'center center', width: 99, height: 239 }}>
+      <div className="relative flex flex-col items-center justify-center" style={{ transform: `scale(${scale})`, transformOrigin: 'center center', width: 99, height: 260 }}>
         {/* comp2: Rounded rectangle with border */}
         <div className="absolute bg-[#389e96] h-[265px] rounded-[11px] w-[111px] top-1/2 -translate-y-1/2">
           <div
@@ -105,7 +105,7 @@ export default function LandingScreen({
         </div>
 
         {/* comp3: Title */}
-        <h1 className="relative font-['Silkscreen',monospace] leading-[normal] not-italic text-[12px] text-center text-white tracking-[0.72px] w-[99px]">
+        <h1 className="relative font-['Silkscreen',monospace] leading-[normal] not-italic text-[12px] text-center text-white tracking-[0.72px] w-[99px] pt-[12px]">
           MERCURIO'S
         </h1>
 
@@ -125,7 +125,13 @@ export default function LandingScreen({
           <p className="m-0">of</p>
           <p className="m-0">Changes</p>
         </div>
+
       </div>
+
+      {/* Hint text */}
+      <p className="absolute bottom-8 font-['Pixelify_Sans',monospace] font-normal text-[24px] md:text-[32px] lg:text-[40px] text-center text-white tracking-[1.08px] opacity-60 pointer-events-none select-none m-0">
+        *Tap anywhere to begin*
+      </p>
     </div>
   );
 }

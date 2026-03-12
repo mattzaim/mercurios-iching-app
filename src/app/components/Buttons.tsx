@@ -29,7 +29,7 @@ export function GhostButton({ onClick, label, themeColors }: ButtonProps) {
     <button
       onClick={onClick}
       aria-label={label}
-      className="w-full text-center font-['Press_Start_2P',monospace] tracking-[6.48px] leading-[1] opacity-30 py-2 cursor-pointer pl-[6.48px] focus:outline-2 focus:outline-offset-2 focus:opacity-100"
+      className="w-full text-center font-['Press_Start_2P',monospace] tracking-[6.48px] leading-[1] opacity-30 py-2 cursor-pointer pl-[6.48px] focus:outline-2 focus:outline-offset-2"
       style={{
         fontSize: "25px",
         color: themeColors.resetText,
