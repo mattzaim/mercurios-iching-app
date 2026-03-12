@@ -55,7 +55,7 @@ export default function ReadingLayout({
         }}
       >
         <div
-          className={`w-[90vw] md:w-[65vw] lg:w-[40vw] flex flex-col ${gap} items-center pb-[33px] pt-[45px] relative px-4 min-h-full`}
+          className={`w-[90vw] md:w-[70vw] lg:w-[50vw] flex flex-col ${gap} items-center pb-[33px] pt-[45px] relative px-4 min-h-full`}
         >
           {/* Reference code — fixed top center */}
           <button
