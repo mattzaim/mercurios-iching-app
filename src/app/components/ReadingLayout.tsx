@@ -59,7 +59,7 @@ export default function ReadingLayout({
         >
           {/* Reference code — fixed top center */}
           <div
-            className="fixed flex flex-col font-['Silkscreen',sans-serif] justify-end leading-[0] left-1/2 not-italic text-[20px] text-center top-0 pt-[6px] tracking-[1.44px] -translate-x-1/2 w-[min(256px,90vw)]"
+            className="fixed flex flex-col font-['Silkscreen',sans-serif] justify-end leading-[0] left-1/2 not-italic text-[20px] text-center top-0 pt-0 tracking-[1.44px] -translate-x-1/2 w-[min(256px,90vw)]"
             style={{ color: themeColors.textSecondary }}
           >
             <p className="leading-[1.25] cursor-pointer" onClick={handleCopy}>
