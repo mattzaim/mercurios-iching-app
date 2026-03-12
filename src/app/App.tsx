@@ -65,21 +65,6 @@ function App() {
     return () => window.removeEventListener('resize', update);
   }, []);
 
-  // Set viewport meta tag for iOS Safari safe-area support
-  useEffect(() => {
-    // Check if viewport meta tag exists
-    let viewportMeta = document.querySelector('meta[name="viewport"]');
-    
-    if (!viewportMeta) {
-      // Create if it doesn't exist
-      viewportMeta = document.createElement('meta');
-      viewportMeta.setAttribute('name', 'viewport');
-      document.head.appendChild(viewportMeta);
-    }
-    
-    // Set the content to include viewport-fit=cover for safe-area support
-    viewportMeta.setAttribute('content', 'width=device-width, initial-scale=1, viewport-fit=cover');
-  }, []);
 
   // Load Google Fonts for Safari 18 compatibility
   useEffect(() => {

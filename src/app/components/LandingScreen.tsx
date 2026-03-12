@@ -98,12 +98,12 @@ export default function LandingScreen({
         </div>
 
         {/* comp3: Title */}
-        <p className="relative font-['Silkscreen',sans-serif] leading-[normal] not-italic text-[12px] text-center text-white tracking-[0.72px] w-[99px]">
+        <h1 className="relative font-['Silkscreen',sans-serif] leading-[normal] not-italic text-[12px] text-center text-white tracking-[0.72px] w-[99px]">
           MERCURIO'S
-        </p>
+        </h1>
 
         {/* comp4: Subtitle */}
-        <p className="relative font-['Silkscreen',sans-serif] leading-[normal] not-italic text-[10px] text-center text-white tracking-[0.6px] w-[99px] mt-[5px]">{`>> I Ching <<`}</p>
+        <h2 className="relative font-['Silkscreen',sans-serif] leading-[normal] not-italic text-[10px] text-center text-white tracking-[0.6px] w-[99px] mt-[5px]">{`>> I Ching <<`}</h2>
 
         {/* comp5: Hexagram symbol */}
         <div className="relative font-['Inter','Noto_Sans_Symbols2',sans-serif] font-normal leading-[normal] not-italic text-[93px] text-center text-white w-[103px] mt-[5px]">
