@@ -113,7 +113,7 @@ export default function LandingScreen({
         <h2 className="relative font-['Silkscreen',monospace] leading-[normal] not-italic text-[10px] text-center text-white tracking-[0.6px] w-[99px] mt-[5px]">{`>> I Ching <<`}</h2>
 
         {/* comp5: Hexagram symbol */}
-        <div role="img" aria-label="Hexagram 1: The Creative" className="relative font-['Inter','Noto_Sans_Symbols2',monospace] font-normal leading-[normal] not-italic text-[93px] text-center text-white w-[103px] mt-[5px]">
+        <div role="img" aria-label="Hexagram 1: The Creative" className="relative font-['Noto_Sans_Symbols2',monospace] font-normal leading-[normal] not-italic text-[93px] text-center text-white w-[103px] mt-[5px]">
           <p className="leading-[normal] m-0" aria-hidden="true">䷀</p>
         </div>
 
