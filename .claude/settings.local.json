@@ -7,7 +7,8 @@
       "Bash(do)",
       "Bash(sed -i '' \"s/font-\\\\[''DotGothic16'',sans-serif\\\\]/font-[''Silkscreen'',sans-serif]/g;:*)",
       "Bash(done)",
-      "Bash(du -sh /Users/suha/Desktop/coding/mercurios-iching-9mar26/*)"
+      "Bash(du -sh /Users/suha/Desktop/coding/mercurios-iching-9mar26/*)",
+      "Bash(npm install:*)"
     ]
   }
 }
