@@ -230,7 +230,9 @@ function App() {
           className="w-full"
           style={{
             height: lineHeight,
-            backgroundColor: THEME_COLORS[theme].lineEmpty,
+            backgroundColor: theme === 'dark' ? 'transparent' : THEME_COLORS[theme].lineEmpty,
+            border: theme === 'dark' ? `6px dashed ${THEME_COLORS[theme].lineEmpty}` : undefined,
+            boxSizing: 'border-box',
           }}
         />
       );
