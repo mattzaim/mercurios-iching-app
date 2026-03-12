@@ -61,10 +61,10 @@ export default function ReadingLayout({
           <button
             onClick={handleCopy}
             aria-label="Copy reference code"
-            className="fixed font-['Silkscreen',monospace] leading-[1.25] left-1/2 not-italic text-[20px] text-center top-0 pt-0 tracking-[1.44px] -translate-x-1/2 w-[min(256px,90vw)] cursor-pointer focus:outline-2 focus:outline-offset-2"
+            className="fixed z-10 font-['Silkscreen',monospace] leading-[1.25] left-1/2 not-italic text-[20px] text-center top-0 pt-0 pb-3 tracking-[1.44px] -translate-x-1/2 w-[min(256px,90vw)] cursor-pointer focus:outline-2 focus:outline-offset-2"
             style={{ color: themeColors.textSecondary }}
           >
-            <span role="status" aria-live="polite">
+            <span role="status" aria-live="polite" style={{ backgroundColor: themeColors.bg, padding: '0 4px', borderRadius: '0 0 9px 9px' }}>
               {showCopied ? "CODE COPIED ✓" : referenceCode}
             </span>
           </button>
