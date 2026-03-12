@@ -31,7 +31,7 @@ function HexagramSymbol({
   return (
     <div className="content-stretch flex flex-col gap-[18px] items-center leading-[0] not-italic relative shrink-0 text-center w-full max-w-[256px]">
       <div
-        className="flex flex-col font-['Silkscreen',sans-serif] items-center justify-center leading-[1.25] relative shrink-0 text-center tracking-[1.8px]"
+        className="flex flex-col font-['Silkscreen',monospace] items-center justify-center leading-[1.25] relative shrink-0 text-center tracking-[1.8px]"
         style={{ color: themeColors.text, fontSize: "25px" }}
       >
         <p className="mb-0 whitespace-nowrap overflow-hidden text-ellipsis">
@@ -42,13 +42,13 @@ function HexagramSymbol({
         </p>
       </div>
       <div
-        className="flex flex-col font-['Silkscreen','Noto_Sans_Symbols2',sans-serif] items-center justify-center relative shrink-0 text-center"
+        className="flex flex-col font-['Silkscreen','Noto_Sans_Symbols2',monospace] items-center justify-center relative shrink-0 text-center"
         style={{ color: themeColors.highlight, fontSize: "110px" }}
       >
         <p className="leading-[100px]">{hexData.symbol}</p>
       </div>
       <div
-        className="flex flex-col font-['Silkscreen',sans-serif] items-center justify-center relative shrink-0 text-center"
+        className="flex flex-col font-['Silkscreen',monospace] items-center justify-center relative shrink-0 text-center"
         style={{ color: themeColors.text, fontSize: "25px" }}
       >
         <p
@@ -71,11 +71,12 @@ function ArrowDown({ themeColors }: { themeColors: any }) {
           "--transform-inner-height": "35.984375",
         } as React.CSSProperties
       }
+      aria-hidden="true"
       className="flex h-[27px] items-center justify-center shrink-0 w-[30px]"
     >
       <div className="flex-none rotate-[90deg]">
         <div
-          className="flex flex-col font-['Silkscreen',sans-serif] justify-center leading-[0] not-italic text-[30px] text-center text-nowrap tracking-[6.48px]"
+          className="flex flex-col font-['Silkscreen',monospace] justify-center leading-[0] not-italic text-[30px] text-center text-nowrap tracking-[6.48px]"
           style={{ color: themeColors.highlight }}
         >
           <p className="leading-none">{`>`}</p>
@@ -94,11 +95,12 @@ function Asterisk({ themeColors }: { themeColors: any }) {
           "--transform-inner-height": "35.984375",
         } as React.CSSProperties
       }
+      aria-hidden="true"
       className="flex h-[32px] items-center justify-center relative shrink-0 [22px]"
     >
       <div className="flex-none rotate-[90deg]">
         <div
-          className="flex flex-col font-['Silkscreen',sans-serif] justify-center leading-[0] not-italic relative text-[30px] text-center text-nowrap tracking-[6.48px]"
+          className="flex flex-col font-['Silkscreen',monospace] justify-center leading-[0] not-italic relative text-[30px] text-center text-nowrap tracking-[6.48px]"
           style={{ color: themeColors.highlight }}
         >
           <p className="leading-none">*</p>
@@ -147,7 +149,7 @@ export default function GuideScreen({
 
       {/* First Hexagram Judgment */}
       <div
-        className="flex flex-col font-['Pixelify_Sans',sans-serif] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
+        className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
         style={{ color: themeColors.text, fontSize: "20px" }}
       >
         <p className="leading-[1.5]">{firstHexData.judgment}</p>
@@ -156,7 +158,7 @@ export default function GuideScreen({
       {/* First Hexagram Advice */}
       {firstHexData.advice && (
         <div
-          className="flex flex-col font-['Pixelify_Sans',sans-serif] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
+          className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
           style={{ color: themeColors.highlight, fontSize: "20px" }}
         >
           <p className="leading-[1.5]">{firstHexData.advice}</p>
@@ -168,13 +170,13 @@ export default function GuideScreen({
         changingLines.map((lineNum) => (
           <div key={lineNum} className="flex flex-col gap-[44px] w-full">
             <div
-              className="flex flex-col font-['Silkscreen',sans-serif] justify-center leading-[0] not-italic shrink-0 tracking-[0.6px] w-full"
+              className="flex flex-col font-['Silkscreen',monospace] justify-center leading-[0] not-italic shrink-0 tracking-[0.6px] w-full"
               style={{ color: themeColors.highlight, fontSize: "25px" }}
             >
               <p className="leading-[1.5]">LINE {lineNum}————————</p>
             </div>
             <div
-              className="flex flex-col font-['Pixelify_Sans',sans-serif] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
+              className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
               style={{ color: themeColors.text, fontSize: "20px" }}
             >
               <p className="leading-[1.5]">
@@ -183,7 +185,7 @@ export default function GuideScreen({
             </div>
             {firstHexData.lineAdvice?.[lineNum as keyof typeof firstHexData.lineAdvice] && (
               <div
-                className="flex flex-col font-['Pixelify_Sans',sans-serif] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
+                className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
                 style={{ color: themeColors.highlight, fontSize: "20px" }}
               >
                 <p className="leading-[1.5]">
@@ -196,13 +198,13 @@ export default function GuideScreen({
       ) : (
         <>
           <div
-            className="flex flex-col font-['Silkscreen',sans-serif] justify-center leading-[0] not-italic shrink-0 tracking-[0.6px] w-full"
+            className="flex flex-col font-['Silkscreen',monospace] justify-center leading-[0] not-italic shrink-0 tracking-[0.6px] w-full"
             style={{ color: themeColors.highlight, fontSize: "25px" }}
           >
             <p className="leading-[1.5]">Unchanging————</p>
           </div>
           <div
-            className="flex flex-col font-['Pixelify_Sans',sans-serif] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
+            className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
             style={{ color: themeColors.text, fontSize: "20px" }}
           >
             <p className="leading-[1.5] italic">
@@ -212,7 +214,7 @@ export default function GuideScreen({
           </div>
           {firstHexData.unchangingAdvice && (
             <div
-              className="flex flex-col font-['Pixelify_Sans',sans-serif] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
+              className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
               style={{ color: themeColors.highlight, fontSize: "20px" }}
             >
               <p className="leading-[1.5]">{firstHexData.unchangingAdvice}</p>
@@ -249,7 +251,7 @@ export default function GuideScreen({
           </div>
 
           <div
-            className="flex flex-col font-['Pixelify_Sans',sans-serif] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
+            className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
             style={{ color: themeColors.text, fontSize: "20px" }}
           >
             <p className="leading-[1.5]">{secondHexData.judgment}</p>
@@ -257,7 +259,7 @@ export default function GuideScreen({
 
           {secondHexData.advice && (
             <div
-              className="flex flex-col font-['Pixelify_Sans',sans-serif] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
+              className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
               style={{ color: themeColors.highlight, fontSize: "20px" }}
             >
               <p className="leading-[1.5]">{secondHexData.advice}</p>

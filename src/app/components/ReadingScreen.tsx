@@ -31,7 +31,7 @@ function HexagramSymbol({
   return (
     <div className="flex items-stretch leading-[0] not-italic shrink-0 w-full">
       <div
-        className="flex flex-col font-['Silkscreen',sans-serif] justify-center items-center shrink-0"
+        className="flex flex-col font-['Silkscreen',monospace] justify-center items-center shrink-0"
         style={{
           color: themeColors.highlight,
           fontSize: "110px",
@@ -43,7 +43,7 @@ function HexagramSymbol({
         <p className="leading-none">{hexData.symbol}</p>
       </div>
       <div
-        className="font-['Silkscreen',sans-serif] leading-[1.25] flex-1 min-w-0 tracking-[1.8px] overflow-hidden flex flex-col justify-center"
+        className="font-['Silkscreen',monospace] leading-[1.25] flex-1 min-w-0 tracking-[1.8px] overflow-hidden flex flex-col justify-center"
         style={{ fontSize: "25px" }}
       >
         <p
@@ -109,7 +109,7 @@ export default function ReadingScreen({
 
       {/* First Hexagram Judgment */}
       <div
-        className="flex flex-col font-['Pixelify_Sans',sans-serif] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
+        className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
         style={{ color: themeColors.text, fontSize: "20px" }}
       >
         <p className="leading-[1.5]">{firstHexData.judgment}</p>
@@ -120,12 +120,12 @@ export default function ReadingScreen({
         changingLines.map((lineNum) => (
           <div
             key={lineNum}
-            className="flex flex-col font-['Pixelify_Sans',sans-serif] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
+            className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
             style={{ fontSize: "20px" }}
           >
             <p className="leading-[1.5]">
               <span
-                className="font-['Silkscreen',sans-serif] not-italic"
+                className="font-['Silkscreen',monospace] not-italic"
                 style={{ color: themeColors.highlight }}
               >
                 *LINE {lineNum}*{" "}
@@ -138,7 +138,7 @@ export default function ReadingScreen({
         ))
       ) : (
         <div
-          className="flex flex-col font-['Pixelify_Sans',sans-serif] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
+          className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
           style={{ color: themeColors.text, fontSize: "20px" }}
         >
           <p className="leading-[1.5] italic">
@@ -160,7 +160,7 @@ export default function ReadingScreen({
           </div>
 
           <div
-            className="flex flex-col font-['Pixelify_Sans',sans-serif] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
+            className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
             style={{ color: themeColors.text, fontSize: "20px" }}
           >
             <p className="leading-[1.5]">{secondHexData.judgment}</p>

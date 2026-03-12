@@ -58,14 +58,16 @@ export default function ReadingLayout({
           className={`w-[90vw] md:w-[65vw] lg:w-[40vw] flex flex-col ${gap} items-center pb-[33px] pt-[45px] relative px-4 min-h-full`}
         >
           {/* Reference code — fixed top center */}
-          <div
-            className="fixed flex flex-col font-['Silkscreen',sans-serif] justify-end leading-[0] left-1/2 not-italic text-[20px] text-center top-0 pt-0 tracking-[1.44px] -translate-x-1/2 w-[min(256px,90vw)]"
+          <button
+            onClick={handleCopy}
+            aria-label="Copy reference code"
+            className="fixed font-['Silkscreen',monospace] leading-[1.25] left-1/2 not-italic text-[20px] text-center top-0 pt-0 tracking-[1.44px] -translate-x-1/2 w-[min(256px,90vw)] cursor-pointer focus:outline-2 focus:outline-offset-2"
             style={{ color: themeColors.textSecondary }}
           >
-            <p className="leading-[1.25] cursor-pointer" onClick={handleCopy}>
+            <span role="status" aria-live="polite">
               {showCopied ? "CODE COPIED ✓" : referenceCode}
-            </p>
-          </div>
+            </span>
+          </button>
 
           {children}
         </div>

@@ -71,10 +71,14 @@ export default function LandingScreen({
     <div
       className="bg-[#389e96] fixed inset-0 h-dvh w-full flex items-center justify-center cursor-pointer overflow-hidden"
       onClick={onStart}
+      onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onStart()}
+      role="button"
+      tabIndex={0}
+      aria-label="Start I Ching reading"
     >
       {/* Background binary pattern - full screen coverage with overflow */}
-      <div className="absolute -inset-[40px] pointer-events-none" style={{ animation: 'revealDown 1.8s ease-out forwards', WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 100%)', maskImage: 'linear-gradient(to bottom, transparent 0%, black 100%)' }}>
-        <div className="font-['Pixelify_Sans',sans-serif] font-normal opacity-[0.9] text-[9vmin] text-left text-white tracking-[0.09em] w-full h-full flex items-start justify-start">
+      <div aria-hidden="true" className="absolute -inset-[40px] pointer-events-none" style={{ animation: 'revealDown 1.8s ease-out forwards', WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 100%)', maskImage: 'linear-gradient(to bottom, transparent 0%, black 100%)' }}>
+        <div className="font-['Pixelify_Sans',monospace] font-normal opacity-[0.9] text-[9vmin] text-left text-white tracking-[0.09em] w-full h-full flex items-start justify-start">
           <p className="leading-none break-all whitespace-normal opacity-75">
             {binaryDigits.join("")}
           </p>
@@ -84,6 +88,9 @@ export default function LandingScreen({
         @keyframes revealDown {
           0%   { clip-path: inset(0 0 100% 0); }
           100% { clip-path: inset(0 0 0% 0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          [style*="revealDown"] { animation: none !important; clip-path: inset(0 0 0% 0) !important; }
         }
       `}</style>
 
@@ -98,20 +105,20 @@ export default function LandingScreen({
         </div>
 
         {/* comp3: Title */}
-        <h1 className="relative font-['Silkscreen',sans-serif] leading-[normal] not-italic text-[12px] text-center text-white tracking-[0.72px] w-[99px]">
+        <h1 className="relative font-['Silkscreen',monospace] leading-[normal] not-italic text-[12px] text-center text-white tracking-[0.72px] w-[99px]">
           MERCURIO'S
         </h1>
 
         {/* comp4: Subtitle */}
-        <h2 className="relative font-['Silkscreen',sans-serif] leading-[normal] not-italic text-[10px] text-center text-white tracking-[0.6px] w-[99px] mt-[5px]">{`>> I Ching <<`}</h2>
+        <h2 className="relative font-['Silkscreen',monospace] leading-[normal] not-italic text-[10px] text-center text-white tracking-[0.6px] w-[99px] mt-[5px]">{`>> I Ching <<`}</h2>
 
         {/* comp5: Hexagram symbol */}
-        <div className="relative font-['Inter','Noto_Sans_Symbols2',sans-serif] font-normal leading-[normal] not-italic text-[93px] text-center text-white w-[103px] mt-[5px]">
-          <p className="leading-[normal] m-0">䷀</p>
+        <div role="img" aria-label="Hexagram 1: The Creative" className="relative font-['Inter','Noto_Sans_Symbols2',monospace] font-normal leading-[normal] not-italic text-[93px] text-center text-white w-[103px] mt-[5px]">
+          <p className="leading-[normal] m-0" aria-hidden="true">䷀</p>
         </div>
 
         {/* comp6: Bottom text */}
-        <div className="relative flex flex-col font-['Pixelify_Sans',sans-serif] font-normal leading-[normal] text-[12px] text-center text-white tracking-[1.08px] w-[85px] mt-[5px] mb-[22px]">
+        <div className="relative flex flex-col font-['Pixelify_Sans',monospace] font-normal leading-[normal] text-[12px] text-center text-white tracking-[1.08px] w-[85px] mt-[5px] mb-[22px]">
           <p className="m-0">The</p>
           <p className="m-0">"Curious"</p>
           <p className="m-0">Book</p>

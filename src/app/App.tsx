@@ -88,7 +88,8 @@ function App() {
     // Add font stylesheet with proper attributes for Safari 18
     const fontLink = document.createElement('link');
     fontLink.rel = 'stylesheet';
-    fontLink.href = 'https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Pixelify+Sans:wght@400;700&display=swap';
+    fontLink.href = 'https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen&family=Pixelify+Sans&display=swap';
+    // fontLink.href = 'https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&family=Pixelify+Sans:wght@400;700&display=swap'; // DotGothic16
     fontLink.setAttribute('data-font-loader', 'google-fonts');
     fontLink.setAttribute('crossorigin', 'anonymous');
     
@@ -100,9 +101,8 @@ function App() {
       Promise.all([
         document.fonts.load('16px "Press Start 2P"'),
         document.fonts.load('16px "Silkscreen"'),
-        document.fonts.load('700 16px "Silkscreen"'),
+        // document.fonts.load('16px "DotGothic16"'), // DotGothic16
         document.fonts.load('16px "Pixelify Sans"'),
-        document.fonts.load('700 16px "Pixelify Sans"'),
       ]).then(() => {
         console.log('All fonts loaded successfully');
       }).catch((err) => {
@@ -154,8 +154,9 @@ function App() {
     };
   }, [theme]);
 
-  // Toggle flip state every 125ms for changing lines animation
+  // Toggle flip state every 125ms for changing lines animation (disabled for reduced-motion)
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const interval = setInterval(() => {
       setFlipState((prev) => !prev);
     }, 125);
@@ -416,7 +417,9 @@ function App() {
         <div className="flex flex-col items-center" style={{ gap: '44px' }}>
           {/* === COMPONENT 1: Numbers Display === */}
           <div
-            className="grid font-['Silkscreen',sans-serif] leading-none tracking-[0]"
+            role="group"
+            aria-label="Cast line values"
+            className="grid font-['Silkscreen',monospace] leading-none tracking-[0]"
             style={{ fontSize: '36px', gridTemplateColumns: 'repeat(6, 24px)', gap: '23px' }}
           >
             {lines.map((line, i) => {
@@ -459,6 +462,8 @@ function App() {
 
           {/* === COMPONENT 2: Hexagram Lines === */}
           <div
+            role="img"
+            aria-label={`Hexagram lines: ${lines.map((l, i) => l ? `line ${i+1} ${l.value === 1 ? 'solid' : 'broken'}${l.changing ? ' changing' : ''}` : `line ${i+1} uncast`).join(', ')}`}
             className="flex flex-col-reverse"
             style={{ width: '256px', gap: '27px' }}
           >
@@ -475,7 +480,7 @@ function App() {
         >
           {/* === COMPONENT 3: First Hexagram === */}
           <div
-            className="text-center font-['Silkscreen',sans-serif] tracking-[1.8px] leading-[1.25] w-full pl-[1.8px]"
+            className="text-center font-['Silkscreen',monospace] tracking-[1.8px] leading-[1.25] w-full pl-[1.8px]"
             style={{ fontSize: '25px' }}
           >
             <div style={{ color: THEME_COLORS[theme].textSecondary }}>
@@ -490,17 +495,17 @@ function App() {
 
           {/* === COMPONENT 4: Changing Lines === */}
           <div
-            className="text-center font-['Silkscreen',sans-serif] tracking-[1.8px] leading-[1.5] w-full pl-[1.8px]"
+            className="text-center font-['Silkscreen',monospace] tracking-[1.8px] leading-[1.5] w-full pl-[1.8px]"
             style={{ fontSize: '25px' }}
           >
-            <div className="text-nowrap" style={{ color: THEME_COLORS[theme].textSecondary }}>
+            <div className="text-nowrap" aria-label={`Changing lines: ${getChangingText()}`} style={{ color: THEME_COLORS[theme].textSecondary }}>
               {">>> " + getChangingText() + " >>>"}
             </div>
           </div>
 
           {/* === COMPONENT 5: Second Hexagram === */}
           <div
-            className="text-center font-['Silkscreen',sans-serif] tracking-[1.8px] leading-[1.25] w-full pl-[1.8px]"
+            className="text-center font-['Silkscreen',monospace] tracking-[1.8px] leading-[1.25] w-full pl-[1.8px]"
             style={{ fontSize: '25px' }}
           >
             <div style={{ color: THEME_COLORS[theme].textSecondary }}>

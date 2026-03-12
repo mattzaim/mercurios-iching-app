@@ -10,7 +10,8 @@ export function PrimaryButton({ onClick, label, themeColors }: ButtonProps) {
   return (
     <button
       onClick={onClick}
-      className="w-full rounded-[18px] font-['Press_Start_2P',sans-serif] tracking-[8.1px] leading-[0] flex items-center justify-center cursor-pointer pl-[8.1px]"
+      aria-label={label}
+      className="w-full rounded-[18px] font-['Press_Start_2P',monospace] tracking-[8.1px] leading-[0] flex items-center justify-center cursor-pointer pl-[8.1px] focus:outline-2 focus:outline-offset-2"
       style={{
         height: "62px",
         fontSize: "25px",
@@ -27,7 +28,8 @@ export function GhostButton({ onClick, label, themeColors }: ButtonProps) {
   return (
     <button
       onClick={onClick}
-      className="w-full text-center font-['Press_Start_2P',sans-serif] tracking-[6.48px] leading-[1] opacity-30 py-2 cursor-pointer pl-[6.48px]"
+      aria-label={label}
+      className="w-full text-center font-['Press_Start_2P',monospace] tracking-[6.48px] leading-[1] opacity-30 py-2 cursor-pointer pl-[6.48px] focus:outline-2 focus:outline-offset-2 focus:opacity-100"
       style={{
         fontSize: "25px",
         color: themeColors.resetText,
