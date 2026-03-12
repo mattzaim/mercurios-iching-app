@@ -67,49 +67,6 @@ function App() {
 
 
   // Load Google Fonts for Safari 18 compatibility
-  useEffect(() => {
-    // Check if fonts are already loaded
-    if (document.querySelector('link[data-font-loader="google-fonts"]')) {
-      return;
-    }
-
-    // Add preconnect for faster font loading (must be added FIRST)
-    const preconnect1 = document.createElement('link');
-    preconnect1.rel = 'preconnect';
-    preconnect1.href = 'https://fonts.googleapis.com';
-    document.head.insertBefore(preconnect1, document.head.firstChild);
-
-    const preconnect2 = document.createElement('link');
-    preconnect2.rel = 'preconnect';
-    preconnect2.href = 'https://fonts.gstatic.com';
-    preconnect2.crossOrigin = 'anonymous';
-    document.head.insertBefore(preconnect2, document.head.firstChild);
-
-    // Add font stylesheet with proper attributes for Safari 18
-    const fontLink = document.createElement('link');
-    fontLink.rel = 'stylesheet';
-    fontLink.href = 'https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen&family=Pixelify+Sans&display=swap';
-    // fontLink.href = 'https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&family=Pixelify+Sans:wght@400;700&display=swap'; // DotGothic16
-    fontLink.setAttribute('data-font-loader', 'google-fonts');
-    fontLink.setAttribute('crossorigin', 'anonymous');
-    
-    // Insert at the beginning of head for Safari 18
-    document.head.insertBefore(fontLink, document.head.firstChild);
-
-    // Use Font Loading API to ensure fonts are loaded (Safari 18 support)
-    if ('fonts' in document) {
-      Promise.all([
-        document.fonts.load('16px "Press Start 2P"'),
-        document.fonts.load('16px "Silkscreen"'),
-        // document.fonts.load('16px "DotGothic16"'), // DotGothic16
-        document.fonts.load('16px "Pixelify Sans"'),
-      ]).then(() => {
-        console.log('All fonts loaded successfully');
-      }).catch((err) => {
-        console.warn('Font loading warning:', err);
-      });
-    }
-  }, []);
 
   // Reset scroll position whenever screen changes
   useEffect(() => {

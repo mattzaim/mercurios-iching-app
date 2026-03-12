@@ -77,20 +77,22 @@ export default function LandingScreen({
       aria-label="Start I Ching reading"
     >
       {/* Background binary pattern - full screen coverage with overflow */}
-      <div aria-hidden="true" className="absolute -inset-[40px] pointer-events-none" style={{ animation: 'revealDown 1.8s ease-out forwards', WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 100%)', maskImage: 'linear-gradient(to bottom, transparent 0%, black 100%)' }}>
-        <div className="font-['Pixelify_Sans',monospace] font-normal opacity-[0.9] text-[9vmin] text-left text-white tracking-[0.09em] w-full h-full flex items-start justify-start">
-          <p className="leading-none break-all whitespace-normal opacity-75">
-            {binaryDigits.join("")}
-          </p>
+      <div aria-hidden="true" className="absolute -inset-[40px] pointer-events-none overflow-hidden">
+        <div style={{ animation: 'revealDown 1.8s ease-out forwards', transform: 'translateY(-100%)' }} className="w-full h-full">
+          <div className="font-['Pixelify_Sans',monospace] font-normal opacity-[0.9] text-[9vmin] text-left text-white tracking-[0.09em] w-full h-full flex items-start justify-start" style={{ WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 100%)', maskImage: 'linear-gradient(to bottom, transparent 0%, black 100%)' }}>
+            <p className="leading-none break-all whitespace-normal opacity-75">
+              {binaryDigits.join("")}
+            </p>
+          </div>
         </div>
       </div>
       <style>{`
         @keyframes revealDown {
-          0%   { clip-path: inset(0 0 100% 0); }
-          100% { clip-path: inset(0 0 0% 0); }
+          0%   { transform: translateY(-100%); }
+          100% { transform: translateY(0%); }
         }
         @media (prefers-reduced-motion: reduce) {
-          [style*="revealDown"] { animation: none !important; clip-path: inset(0 0 0% 0) !important; }
+          [style*="revealDown"] { animation: none !important; transform: translateY(0%) !important; }
         }
       `}</style>
 
