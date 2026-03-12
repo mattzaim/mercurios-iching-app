@@ -231,7 +231,7 @@ function App() {
           style={{
             height: lineHeight,
             backgroundColor: theme === 'dark' ? 'transparent' : THEME_COLORS[theme].lineEmpty,
-            border: theme === 'dark' ? `3px dashed ${THEME_COLORS[theme].lineEmpty}` : undefined,
+            border: theme === 'dark' ? `5px dashed ${THEME_COLORS[theme].lineEmpty}` : undefined,
             boxSizing: 'border-box',
           }}
         />
