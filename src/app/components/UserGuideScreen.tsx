@@ -93,7 +93,7 @@ export default function UserGuideScreen({
   scale = 1,
 }: UserGuideScreenProps) {
   const [openWhat, setOpenWhat] = useState(false);
-  const [openHow, setOpenHow] = useState(true);
+  const [openHow, setOpenHow] = useState(false);
   const [openCast, setOpenCast] = useState(false);
   const [openRead, setOpenRead] = useState(false);
   const [openGuide, setOpenGuide] = useState(false);

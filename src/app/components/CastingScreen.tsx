@@ -254,11 +254,11 @@ export default function CastingScreen({ theme, setTheme, scale, onReading, onUse
     <ThemeToggle theme={theme} setTheme={setTheme} themeColors={THEME_COLORS[theme]} />
     <button
       onClick={onUserGuide}
-      aria-label="Support the oracle"
-      className="fixed bottom-8 right-4 font-['Silkscreen',monospace] text-[42px] md:text-[53px] lg:text-[64px] leading-[0.1] tracking-[5.94px] opacity-[0.7] py-2 cursor-pointer focus:outline-2 focus:outline-offset-4 focus:opacity-100"
-      style={{ color: THEME_COLORS[theme].themeToggle }}
+      aria-label="User Guide"
+      className="fixed bottom-8 right-4 font-['pixelify',monospace] leading-[0.1] tracking-[5.94px] opacity-[0.7] py-2 cursor-pointer focus:outline-2 focus:outline-offset-4 focus:opacity-100"
+      style={{ color: THEME_COLORS[theme].themeToggle, fontSize: 'clamp(30px, 5vmin, 60px)', fontWeight: '700'}}
     >
-      ?
+      i
     </button>
 </>
   );
