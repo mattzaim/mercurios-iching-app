@@ -13,10 +13,6 @@ export default function TipScreen({ scale, onTip, onLater }: TipScreenProps) {
   const [binaryDigits, setBinaryDigits] = useState<string[]>([]);
   const digitsRef = useRef<string[]>([]);
 
-  useEffect(() => {
-    document.body.style.backgroundColor = THEME_COLORS[tipTheme].bg;
-    return () => { document.body.style.backgroundColor = ""; };
-  }, []);
 
   useEffect(() => {
     const generateBinaryDigits = () => {
