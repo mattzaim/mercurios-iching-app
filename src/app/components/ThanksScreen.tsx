@@ -47,8 +47,8 @@ export default function ThanksScreen({ scale, onSubmit, onGood }: ThanksScreenPr
     <>
     <style>{`.code-input-error::placeholder { color: #800000; }`}</style>
     <div
-      className="h-dvh w-full flex flex-col items-center justify-start md:justify-center pt-[max(2.5rem,env(safe-area-inset-top))] md:pt-0 relative overflow-hidden"
-      style={{ backgroundColor: THEME_COLORS[tipTheme].bg }}
+      className="h-dvh w-full flex flex-col items-center justify-start md:justify-center relative overflow-hidden"
+      style={{ backgroundColor: THEME_COLORS[tipTheme].bg, paddingTop: 'max(2.5rem, env(safe-area-inset-top))', paddingBottom: 'env(safe-area-inset-bottom)', paddingLeft: 'env(safe-area-inset-left)', paddingRight: 'env(safe-area-inset-right)' }}
     >
       {/* Background binary pattern */}
       <div aria-hidden="true" className="absolute -inset-[40px] pointer-events-none" style={{ zIndex: 0, WebkitMaskImage: 'linear-gradient(to top, transparent 0%, black 100%)', maskImage: 'linear-gradient(to top, transparent 0%, black 100%)' }}>

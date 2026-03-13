@@ -45,8 +45,8 @@ export default function TipScreen({ scale, onTip, onLater }: TipScreenProps) {
   return (
     <>
     <div
-      className="fixed inset-0 flex flex-col items-center justify-start md:justify-center pt-[max(2.5rem,env(safe-area-inset-top))] md:pt-0 overflow-hidden"
-      style={{ backgroundColor: THEME_COLORS[tipTheme].bg }}
+      className="fixed inset-0 flex flex-col items-center justify-start md:justify-center overflow-hidden"
+      style={{ backgroundColor: THEME_COLORS[tipTheme].bg, paddingTop: 'max(2.5rem, env(safe-area-inset-top))', paddingBottom: 'env(safe-area-inset-bottom)', paddingLeft: 'env(safe-area-inset-left)', paddingRight: 'env(safe-area-inset-right)' }}
     >
       {/* Background binary pattern */}
       <div aria-hidden="true" className="fixed inset-0 pointer-events-none" style={{ zIndex: 0, WebkitMaskImage: 'linear-gradient(to top, transparent 0%, black 100%)', maskImage: 'linear-gradient(to top, transparent 0%, black 100%)' }}>

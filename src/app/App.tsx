@@ -40,7 +40,7 @@ function App() {
       const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
       const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
       const w = window.visualViewport ? window.visualViewport.width : window.innerWidth;
-      const s = Math.min(w / DESIGN_W, h / DESIGN_H) * (isIOS ? 0.95 : 1);
+      const s = Math.max(0.55, Math.min(w / DESIGN_W, h / DESIGN_H) * (isIOS ? 0.95 : 1));
       setScale(s);
     };
     update();
