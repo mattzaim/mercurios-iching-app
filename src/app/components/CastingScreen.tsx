@@ -3,6 +3,7 @@ import { HEXAGRAMS, type Hexagram } from "../hexagram-data";
 import { THEME_COLORS } from "../theme-config";
 import { PrimaryButton, GhostButton } from "./Buttons";
 import ThemeToggle from "./ThemeToggle";
+import ScaledScreenLayout from "./ScaledScreenLayout";
 
 interface Line {
   value: number;
@@ -139,120 +140,116 @@ export default function CastingScreen({ theme, setTheme, scale, onReading, onUse
 
   return (
     <>
-    <div
-      className="min-h-dvh w-full flex flex-col items-center justify-center relative"
-      style={{ backgroundColor: THEME_COLORS[theme].bg, paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)', paddingLeft: 'env(safe-area-inset-left)', paddingRight: 'env(safe-area-inset-right)' }}
+    <ScaledScreenLayout
+      scale={scale}
+      backgroundColor={THEME_COLORS[theme].bg}
+      gap={48}
     >
-      <div
-        className="flex flex-col items-center origin-center"
-        style={{ gap: '48px', zoom: scale }}
-      >
-        {/* === SEC1: comp1 + comp2 === */}
-        <div className="flex flex-col items-center" style={{ gap: '44px' }}>
-          <div
-            role="group"
-            aria-label="Cast line values"
-            className="grid font-['Silkscreen',monospace] leading-none tracking-[0]"
-            style={{ fontSize: '36px', gridTemplateColumns: 'repeat(6, 24px)', gap: '23px' }}
-          >
-            {lines.map((line, i) => {
-              if (line === null) {
-                return (
-                  <div key={i} className="text-center" style={{ color: THEME_COLORS[theme].textInactive }}>
-                    ?
-                  </div>
-                );
-              }
-              const displayValue = line.changing
-                ? flipState ? line.value.toString() : line.value === 1 ? "0" : "1"
-                : line.value.toString();
+      {/* === SEC1: comp1 + comp2 === */}
+      <div className="flex flex-col items-center" style={{ gap: '44px' }}>
+        <div
+          role="group"
+          aria-label="Cast line values"
+          className="grid font-['Silkscreen',monospace] leading-none tracking-[0]"
+          style={{ fontSize: '36px', gridTemplateColumns: 'repeat(6, 24px)', gap: '23px' }}
+        >
+          {lines.map((line, i) => {
+            if (line === null) {
               return (
-                <div
-                  key={i}
-                  className="text-center"
-                  style={{ color: line.changing ? THEME_COLORS[theme].highlightChanging : THEME_COLORS[theme].lineNormal }}
-                >
-                  {displayValue}
+                <div key={i} className="text-center" style={{ color: THEME_COLORS[theme].textInactive }}>
+                  ?
                 </div>
               );
-            })}
-          </div>
-
-          <div
-            role="img"
-            aria-label={`Hexagram lines: ${lines.map((l, i) => l ? `line ${i+1} ${l.value === 1 ? 'solid' : 'broken'}${l.changing ? ' changing' : ''}` : `line ${i+1} uncast`).join(', ')}`}
-            className="flex flex-col-reverse"
-            style={{ width: '256px', gap: '27px' }}
-          >
-            {[0, 1, 2, 3, 4, 5].map((i) => (
-              <div key={i}>{renderLine(i)}</div>
-            ))}
-          </div>
+            }
+            const displayValue = line.changing
+              ? flipState ? line.value.toString() : line.value === 1 ? "0" : "1"
+              : line.value.toString();
+            return (
+              <div
+                key={i}
+                className="text-center"
+                style={{ color: line.changing ? THEME_COLORS[theme].highlightChanging : THEME_COLORS[theme].lineNormal }}
+              >
+                {displayValue}
+              </div>
+            );
+          })}
         </div>
 
-        {/* === SEC2: comp3 + comp4 + comp5 === */}
-        <div className="shrink-0 flex flex-col items-center justify-center w-[340px]" style={{ gap: '20px' }}>
-          <div
-            className="text-center font-['Silkscreen',monospace] tracking-[1.8px] leading-[1.25] w-full pl-[1.8px]"
-            style={{ fontSize: '25px' }}
-          >
-            <div style={{ color: THEME_COLORS[theme].textSecondary }}>
-              {firstHex ? `#${firstHex.number.toString().padStart(2, "0")}` : "1st"}
-            </div>
-            <div style={{ color: THEME_COLORS[theme].text }}>
-              {firstHex ? firstHex.name.toUpperCase() : "hexagram"}
-            </div>
-          </div>
-
-          <div
-            className="text-center font-['Silkscreen',monospace] tracking-[1.8px] leading-[1.5] w-full pl-[1.8px]"
-            style={{ fontSize: '25px' }}
-          >
-            <div className="text-nowrap" aria-label={`Changing lines: ${getChangingText()}`} style={{ color: THEME_COLORS[theme].textSecondary }}>
-              {">>> "}
-              {(() => {
-                const text = getChangingText();
-                if (text === "stays" || text === "?" || text === "?.?") return text;
-                return text.split(".").map((part, i, arr) => (
-                  <span key={i}>
-                    <span style={{ color: THEME_COLORS[theme].highlight }}>{part}</span>
-                    {i < arr.length - 1 && "."}
-                  </span>
-                ));
-              })()}
-              {" >>>"}
-            </div>
-          </div>
-
-          <div
-            className="text-center font-['Silkscreen',monospace] tracking-[1.8px] leading-[1.25] w-full pl-[1.8px]"
-            style={{ fontSize: '25px' }}
-          >
-            <div style={{ color: THEME_COLORS[theme].textSecondary }}>
-              {secondHex ? `#${secondHex.number.toString().padStart(2, "0")}` : "2nd"}
-            </div>
-            <div style={{ color: THEME_COLORS[theme].text }}>
-              {secondHex ? secondHex.name.toUpperCase() : "hexagram"}
-            </div>
-          </div>
-        </div>
-
-        {/* === SEC3: CAST/READ + Reset === */}
         <div
-          className="shrink-0 flex flex-col items-center justify-between"
-          style={{ width: '256px', height: '160px' }}
+          role="img"
+          aria-label={`Hexagram lines: ${lines.map((l, i) => l ? `line ${i+1} ${l.value === 1 ? 'solid' : 'broken'}${l.changing ? ' changing' : ''}` : `line ${i+1} uncast`).join(', ')}`}
+          className="flex flex-col-reverse"
+          style={{ width: '256px', gap: '27px' }}
         >
-          <div className="flex-1 flex items-center w-full">
-            <PrimaryButton
-              onClick={() => castCount >= 6 ? onReading(firstHex!, secondHex!, changingLines) : castLine()}
-              label={castCount >= 6 ? "READ" : "CAST"}
-              themeColors={THEME_COLORS[theme]}
-            />
-          </div>
-          <GhostButton onClick={reset} label="(Reset)" themeColors={THEME_COLORS[theme]} />
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <div key={i}>{renderLine(i)}</div>
+          ))}
         </div>
       </div>
-    </div>
+
+      {/* === SEC2: comp3 + comp4 + comp5 === */}
+      <div className="shrink-0 flex flex-col items-center justify-center w-[340px]" style={{ gap: '20px' }}>
+        <div
+          className="text-center font-['Silkscreen',monospace] tracking-[1.8px] leading-[1.25] w-full pl-[1.8px]"
+          style={{ fontSize: '25px' }}
+        >
+          <div style={{ color: THEME_COLORS[theme].textSecondary }}>
+            {firstHex ? `#${firstHex.number.toString().padStart(2, "0")}` : "1st"}
+          </div>
+          <div style={{ color: THEME_COLORS[theme].text }}>
+            {firstHex ? firstHex.name.toUpperCase() : "hexagram"}
+          </div>
+        </div>
+
+        <div
+          className="text-center font-['Silkscreen',monospace] tracking-[1.8px] leading-[1.5] w-full pl-[1.8px]"
+          style={{ fontSize: '25px' }}
+        >
+          <div className="text-nowrap" aria-label={`Changing lines: ${getChangingText()}`} style={{ color: THEME_COLORS[theme].textSecondary }}>
+            {">>> "}
+            {(() => {
+              const text = getChangingText();
+              if (text === "stays" || text === "?" || text === "?.?") return text;
+              return text.split(".").map((part, i, arr) => (
+                <span key={i}>
+                  <span style={{ color: THEME_COLORS[theme].highlight }}>{part}</span>
+                  {i < arr.length - 1 && "."}
+                </span>
+              ));
+            })()}
+            {" >>>"}
+          </div>
+        </div>
+
+        <div
+          className="text-center font-['Silkscreen',monospace] tracking-[1.8px] leading-[1.25] w-full pl-[1.8px]"
+          style={{ fontSize: '25px' }}
+        >
+          <div style={{ color: THEME_COLORS[theme].textSecondary }}>
+            {secondHex ? `#${secondHex.number.toString().padStart(2, "0")}` : "2nd"}
+          </div>
+          <div style={{ color: THEME_COLORS[theme].text }}>
+            {secondHex ? secondHex.name.toUpperCase() : "hexagram"}
+          </div>
+        </div>
+      </div>
+
+      {/* === SEC3: CAST/READ + Reset === */}
+      <div
+        className="shrink-0 flex flex-col items-center justify-between"
+        style={{ width: '256px', height: '160px' }}
+      >
+        <div className="flex-1 flex items-center w-full">
+          <PrimaryButton
+            onClick={() => castCount >= 6 ? onReading(firstHex!, secondHex!, changingLines) : castLine()}
+            label={castCount >= 6 ? "READ" : "CAST"}
+            themeColors={THEME_COLORS[theme]}
+          />
+        </div>
+        <GhostButton onClick={reset} label="(Reset)" themeColors={THEME_COLORS[theme]} />
+      </div>
+    </ScaledScreenLayout>
 
     <ThemeToggle theme={theme} setTheme={setTheme} themeColors={THEME_COLORS[theme]} />
     <button

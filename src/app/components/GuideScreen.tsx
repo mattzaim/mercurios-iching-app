@@ -285,9 +285,9 @@ export default function GuideScreen({
       </div>
 
       <div className="flex-1" />
-      <div style={{ zoom: scale, width: '256px' }}>
+      <div style={{ width: `${256 * scale}px` }}><div style={{ transform: `scale(${scale})`, transformOrigin: 'top left', width: '256px' }}>
         <PrimaryButton onClick={onRedo} label="REDO" themeColors={themeColors} />
-      </div>
+      </div></div>
     </ReadingLayout>
   );
 }

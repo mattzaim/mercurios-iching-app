@@ -107,22 +107,22 @@ export default function UserGuideScreen({
       gap="gap-[44px]"
     >
       {/* WHAT */}
-      <ToggleHeader label=">> WHAT IS I CHING?" open={openWhat} onToggle={() => setOpenWhat(v => !v)} preview="The original I Ching -or the Book of Changes- is a three-thousand-year-old Taoistic method of reading life's changes." themeColors={themeColors} />
+      <ToggleHeader label=">> WHAT IS I CHING?" open={openWhat} onToggle={() => setOpenWhat(v => !v)} preview="The original I Ching (or, the Book of Changes) is a three-thousand-year-old Taoistic method of reading life's changes." themeColors={themeColors} />
       {openWhat && (
         <BodyText themeColors={themeColors}>
-          <p>The original I Ching -or the Book of Changes- is a three-thousand-year-old Taoistic method of reading life's changes. It's an ancient system built on 64 hexagrams —symbols made of 6 stacked lines.</p>
-          <p>The system maps human experience across 64 patterns, each representing a unique state of change. Each hexagram carries a name, a message, and 6 other line-specific meanings.</p>
-          <p>Carl Jung saw it as a window into the unconscious. Terence McKenna called it the oldest science of time —a code of the universe, written not in numbers but in the language of transformation.</p>
-          <p>Mercurio's I Ching is a unique take to this ancient system, reinterpreted in a modern perspective, while preserving the core essence in respect to its philosophy.</p>
+          <p>The original I Ching (or, the Book of Changes) is a three-thousand-year-old Taoistic method of reading life's changes. It's an ancient system built on 64 hexagrams —symbols made of 6 stacked lines.</p>
+          <p>The system maps human experience across 64 patterns, each representing a unique state of change. Each hexagram carries a name, a judgment message, and 6 line-specific meanings.</p>
+          <p>Carl Jung saw I Ching as a window into the unconscious. Terence McKenna called it the oldest science of time —a code of the universe, written not in numbers but in the language of transformation.</p>
+          <p>Mercurio's I Ching is a unique take to this ancient system, reinterpreted in a modern perspective, while preserving its essence in respect to its core philosophy. It is architected in a way to aid you see beyond the binaries.</p>
         </BodyText>
       )}
 
       {/* HOW */}
-      <ToggleHeader label=">> HOW DOES IT WORK?" open={openHow} onToggle={() => setOpenHow(v => !v)} preview="You cast a hexagram by introducing chance into the process. The result is not simply a prediction, but rather a mirror." themeColors={themeColors} />
+      <ToggleHeader label=">> HOW DOES IT WORK?" open={openHow} onToggle={() => setOpenHow(v => !v)} preview="You ask your question related to any event, situation or condition; then cast your hexagrams." themeColors={themeColors} />
       {openHow && (
         <>
           <BodyText themeColors={themeColors}>
-            <p>You cast a hexagram by introducing chance into the process. The result is not simply a prediction, but rather a mirror. A way of seeing where you stand.</p>
+            <p>You ask your question related to any event, situation or condition; then cast your hexagrams. The result is not simply a prediction, but rather a mirror. A way of seeing where you stand.</p>
             <p>Follow these steps:</p>
           </BodyText>
 
@@ -162,9 +162,9 @@ export default function UserGuideScreen({
       </div>
 
       <div className="flex-1" />
-      <div style={{ zoom: scale, width: '256px' }}>
+      <div style={{ width: `${256 * scale}px` }}><div style={{ transform: `scale(${scale})`, transformOrigin: 'top left', width: '256px' }}>
         <PrimaryButton onClick={onClose} label="CLOSE" themeColors={themeColors} />
-      </div>
+      </div></div>
     </ReadingLayout>
   );
 }
