@@ -8,10 +8,11 @@ import { THEME_COLORS } from "./theme-config";
 import Footer from "./components/Footer";
 import TipScreen from "./components/TipScreen";
 import ThanksScreen from "./components/ThanksScreen";
+import UserGuideScreen from "./components/UserGuideScreen";
 
 function App() {
   const [currentScreen, setCurrentScreen] = useState<
-    "landing" | "casting" | "reading" | "guide" | "tip" | "thanks"
+    "landing" | "casting" | "reading" | "guide" | "tip" | "thanks" | "userguide"
   >("landing");
   const userOverrodeTheme = useRef(false);
   const tipReturnScreen = useRef<"casting" | "guide">("casting");
@@ -161,13 +162,25 @@ function App() {
     );
   }
 
+  if (currentScreen === "userguide") {
+    return (
+      <UserGuideScreen
+        onClose={() => setCurrentScreen("casting")}
+        theme={theme}
+        setTheme={setThemeByUser}
+        themeColors={THEME_COLORS[theme]}
+        scale={scale}
+      />
+    );
+  }
+
   return (
     <CastingScreen
       theme={theme}
       setTheme={setThemeByUser}
       scale={scale}
       onReading={handleReading}
-      onTip={() => setCurrentScreen("tip")}
+      onUserGuide={() => setCurrentScreen("userguide")}
     />
   );
 }

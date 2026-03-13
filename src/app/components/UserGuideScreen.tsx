@@ -1,0 +1,170 @@
+import React, { useState } from "react";
+import { type ThemeColors } from "../theme-config";
+import ReadingLayout from "./ReadingLayout";
+import { PrimaryButton } from "./Buttons";
+
+interface UserGuideScreenProps {
+  onClose: () => void;
+  theme: "dark" | "light";
+  setTheme: (theme: "dark" | "light") => void;
+  themeColors: ThemeColors;
+  scale?: number;
+}
+
+function Asterisk({ themeColors }: { themeColors: any }) {
+  return (
+    <div
+      style={
+        {
+          "--transform-inner-width": "20.5",
+          "--transform-inner-height": "35.984375",
+        } as React.CSSProperties
+      }
+      aria-hidden="true"
+      className="flex h-[32px] items-center justify-center relative shrink-0 [22px]"
+    >
+      <div className="flex-none rotate-[90deg]">
+        <div
+          className="flex flex-col font-['Silkscreen',monospace] justify-center leading-[0] not-italic relative text-[28px] text-center text-nowrap tracking-[6.48px]"
+          style={{ color: themeColors.highlight, opacity: 0.7 }}
+        >
+          <p className="leading-none">*</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ToggleHeader({ label, open, onToggle, preview, themeColors }: { label: string; open: boolean; onToggle: () => void; preview?: string; themeColors: any }) {
+  const isDouble = label.startsWith(">>");
+  const indicator = open ? (isDouble ? "vv" : "v") : (isDouble ? ">>" : ">");
+  const rest = label.replace(/^>>?\s*/, "");
+  const previewText = !open && preview ? (preview.length > 80 ? preview.slice(0, 80) + "..." : preview) : null;
+  return (
+    <button
+      onClick={onToggle}
+      className="font-['Silkscreen',monospace] not-italic tracking-[0.6px] w-full text-left cursor-pointer focus:outline-none"
+      style={{ color: themeColors.highlight, fontSize: "23px" }}
+    >
+      <div className="leading-[1.5]">
+        <span>{indicator} {rest}</span>
+      </div>
+      {previewText && (
+        <div
+          className="font-['Pixelify_Sans',monospace] leading-[1.5] tracking-[0.88px] mt-[10px]"
+          style={{ fontSize: "18px", opacity: 0.7 }}
+        >
+          {previewText}
+        </div>
+      )}
+    </button>
+  );
+}
+
+function SectionHeader({ label, themeColors }: { label: string; themeColors: any }) {
+  return (
+    <div
+      className="flex flex-col font-['Silkscreen',monospace] justify-center leading-[0] not-italic shrink-0 tracking-[0.6px] w-full"
+      style={{ color: themeColors.highlight, fontSize: "25px" }}
+    >
+      <div className="leading-[1.5]">
+        <span>{label}</span>
+      </div>
+    </div>
+  );
+}
+
+function BodyText({ children, themeColors, highlight = false }: { children: React.ReactNode; themeColors: any; highlight?: boolean }) {
+  return (
+    <div
+      className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
+      style={{ color: highlight ? themeColors.highlight : themeColors.text, fontSize: "20px" }}
+    >
+      <div className="leading-[1.5] flex flex-col gap-[1em]">{children}</div>
+    </div>
+  );
+}
+
+export default function UserGuideScreen({
+  onClose,
+  theme,
+  setTheme,
+  themeColors,
+  scale = 1,
+}: UserGuideScreenProps) {
+  const [openWhat, setOpenWhat] = useState(false);
+  const [openHow, setOpenHow] = useState(true);
+  const [openCast, setOpenCast] = useState(false);
+  const [openRead, setOpenRead] = useState(false);
+  const [openGuide, setOpenGuide] = useState(false);
+
+  return (
+    <ReadingLayout
+      theme={theme}
+      setTheme={setTheme}
+      themeColors={themeColors}
+      referenceCode="USER GUIDE"
+      gap="gap-[44px]"
+    >
+      {/* WHAT */}
+      <ToggleHeader label=">> WHAT IS I CHING?" open={openWhat} onToggle={() => setOpenWhat(v => !v)} preview="The original I Ching -or the Book of Changes- is a three-thousand-year-old Taoistic method of reading life's changes." themeColors={themeColors} />
+      {openWhat && (
+        <BodyText themeColors={themeColors}>
+          <p>The original I Ching -or the Book of Changes- is a three-thousand-year-old Taoistic method of reading life's changes. It's an ancient system built on 64 hexagrams —symbols made of 6 stacked lines.</p>
+          <p>The system maps human experience across 64 patterns, each representing a unique state of change. Each hexagram carries a name, a message, and 6 other line-specific meanings.</p>
+          <p>Carl Jung saw it as a window into the unconscious. Terence McKenna called it the oldest science of time —a code of the universe, written not in numbers but in the language of transformation.</p>
+          <p>Mercurio's I Ching is a unique take to this ancient system, reinterpreted in a modern perspective, while preserving the core essence in respect to its philosophy.</p>
+        </BodyText>
+      )}
+
+      {/* HOW */}
+      <ToggleHeader label=">> HOW DOES IT WORK?" open={openHow} onToggle={() => setOpenHow(v => !v)} preview="You cast a hexagram by introducing chance into the process. The result is not simply a prediction, but rather a mirror." themeColors={themeColors} />
+      {openHow && (
+        <>
+          <BodyText themeColors={themeColors}>
+            <p>You cast a hexagram by introducing chance into the process. The result is not simply a prediction, but rather a mirror. A way of seeing where you stand.</p>
+            <p>Follow these steps:</p>
+          </BodyText>
+
+          <ToggleHeader label="> CAST" open={openCast} onToggle={() => setOpenCast(v => !v)} preview="You tap the button 6 times to cast hexagram lines digitally. Each tap produces a line — solid or broken." themeColors={themeColors} />
+          {openCast && (
+            <BodyText themeColors={themeColors}>
+              <p>You tap the button 6 times to cast hexagram lines digitally. Each tap produces a line — solid or broken, and sometimes "changing." Six casts build your hexagram from the bottom up.</p>
+              <p>A changing line is the moving parameter of your inquiry. This transforms your first hexagram into a second one. The changing lines are the heart of the reading: they show what is in motion in your situation.</p>
+            </BodyText>
+          )}
+
+          <ToggleHeader label="> READ" open={openRead} onToggle={() => setOpenRead(v => !v)} preview="Shows your hexagram(s) and the corresponding quotes from the Mercurio's Book of Changes." themeColors={themeColors} />
+          {openRead && (
+            <BodyText themeColors={themeColors}>
+              <p>Shows your hexagram(s) and the corresponding quotes from the Mercurio's Book of Changes.</p>
+              <p>––The Main text: The main message of the hexagram, known as Judgment.</p>
+              <p>–-The Changing Line texts: Specific guidance for lines in flux.</p>
+            </BodyText>
+          )}
+
+          <ToggleHeader label="> GUIDE" open={openGuide} onToggle={() => setOpenGuide(v => !v)} preview="Shows a deeper view of the same reading in detail. The phase readers are most engaged with." themeColors={themeColors} />
+          {openGuide && (
+            <BodyText themeColors={themeColors}>
+              <p>Shows a deeper view of the same reading in detail.</p>
+              <p>This is the phase readers are the most engaged with; it talks to your question regarding your inquiry, providing further insights.</p>
+              <p>–-The Reference Code: A short code at the top (e.g. H1.3.6-H23) encodes your exact reading so you can look it up, save it, or share it. Tap to copy.</p>
+            </BodyText>
+          )}
+        </>
+      )}
+
+      {/* Asterisks */}
+      <div className="flex gap-[33px] items-start pb-[34px] pt-[40px] shrink-0">
+        <Asterisk themeColors={themeColors} />
+        <Asterisk themeColors={themeColors} />
+        <Asterisk themeColors={themeColors} />
+      </div>
+
+      <div className="flex-1" />
+      <div style={{ zoom: scale, width: '256px' }}>
+        <PrimaryButton onClick={onClose} label="CLOSE" themeColors={themeColors} />
+      </div>
+    </ReadingLayout>
+  );
+}

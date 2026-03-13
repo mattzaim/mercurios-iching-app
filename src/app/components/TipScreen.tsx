@@ -118,7 +118,7 @@ export default function TipScreen({ scale, onTip, onLater }: TipScreenProps) {
             className="text-center font-['Pixelify_Sans',monospace] tracking-[1.8px] leading-[1.25]"
             style={{ fontSize: '22px', color: THEME_COLORS[tipTheme].textSecondary, paddingTop: '16px' }}
           >
-            It will remove this<br />screen forever.
+            You won't be asked<br />for a tip again.
           </div>
         </div>
 
