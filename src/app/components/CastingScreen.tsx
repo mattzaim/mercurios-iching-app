@@ -209,7 +209,18 @@ export default function CastingScreen({ theme, setTheme, scale, onReading, onUse
             style={{ fontSize: '25px' }}
           >
             <div className="text-nowrap" aria-label={`Changing lines: ${getChangingText()}`} style={{ color: THEME_COLORS[theme].textSecondary }}>
-              {">>> " + getChangingText() + " >>>"}
+              {">>> "}
+              {(() => {
+                const text = getChangingText();
+                if (text === "stays" || text === "?" || text === "?.?") return text;
+                return text.split(".").map((part, i, arr) => (
+                  <span key={i}>
+                    <span style={{ color: THEME_COLORS[theme].highlight }}>{part}</span>
+                    {i < arr.length - 1 && "."}
+                  </span>
+                ));
+              })()}
+              {" >>>"}
             </div>
           </div>
 

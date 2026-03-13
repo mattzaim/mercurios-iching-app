@@ -112,7 +112,7 @@ export default function ReadingScreen({
         className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
         style={{ color: themeColors.text, fontSize: "20px" }}
       >
-        <p className="leading-[1.5]">«{firstHexData.judgment}»</p>
+        <p className="leading-[1.5]">"{firstHexData.judgment}"</p>
       </div>
 
       {/* Changing Lines */}
@@ -131,7 +131,7 @@ export default function ReadingScreen({
                 *LINE {lineNum}*{" "}
               </span>
               <span style={{ color: themeColors.text }}>
-                «{firstHexData.lines[lineNum as keyof typeof firstHexData.lines]}»
+                "{firstHexData.lines[lineNum as keyof typeof firstHexData.lines]}"
               </span>
             </p>
           </div>
@@ -163,7 +163,7 @@ export default function ReadingScreen({
             className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
             style={{ color: themeColors.text, fontSize: "20px" }}
           >
-            <p className="leading-[1.5]">«{secondHexData.judgment}»</p>
+            <p className="leading-[1.5]">"{secondHexData.judgment}"</p>
           </div>
         </>
       )}

@@ -152,7 +152,7 @@ export default function GuideScreen({
         className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
         style={{ color: themeColors.text, fontSize: "20px" }}
       >
-        <p className="leading-[1.5]">«{firstHexData.judgment}»</p>
+        <p className="leading-[1.5]">"{firstHexData.judgment}"</p>
       </div>
 
       {/* First Hexagram Advice */}
@@ -183,7 +183,7 @@ export default function GuideScreen({
               style={{ color: themeColors.text, fontSize: "20px" }}
             >
               <p className="leading-[1.5]">
-                «{firstHexData.lines[lineNum as keyof typeof firstHexData.lines]}»
+                "{firstHexData.lines[lineNum as keyof typeof firstHexData.lines]}"
               </p>
             </div>
             {firstHexData.lineAdvice?.[lineNum as keyof typeof firstHexData.lineAdvice] && (
@@ -260,7 +260,7 @@ export default function GuideScreen({
             className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
             style={{ color: themeColors.text, fontSize: "20px" }}
           >
-            <p className="leading-[1.5]">«{secondHexData.judgment}»</p>
+            <p className="leading-[1.5]">"{secondHexData.judgment}"</p>
           </div>
 
           {secondHexData.advice && (
