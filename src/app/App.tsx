@@ -66,9 +66,11 @@ function App() {
   }, []);
 
   useEffect(() => {
-    document.body.style.backgroundColor = THEME_COLORS[theme].bg;
-    return () => { document.body.style.backgroundColor = ""; };
-  }, [theme]);
+    const bg = (currentScreen === "tip" || currentScreen === "thanks") ? THEME_COLORS["dark"].bg : THEME_COLORS[theme].bg;
+    document.body.style.backgroundColor = bg;
+    document.documentElement.style.backgroundColor = bg;
+    return () => { document.body.style.backgroundColor = ""; document.documentElement.style.backgroundColor = ""; };
+  }, [theme, currentScreen]);
 
   const getHexBinary = (hex: Hexagram | null): string => {
     if (!hex) return "";
