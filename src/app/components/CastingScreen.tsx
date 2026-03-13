@@ -140,8 +140,8 @@ export default function CastingScreen({ theme, setTheme, scale, onReading, onUse
   return (
     <>
     <div
-      className="h-dvh w-full flex flex-col items-center justify-start md:justify-center pt-[max(2.5rem,env(safe-area-inset-top))] md:pt-0 relative"
-      style={{ backgroundColor: THEME_COLORS[theme].bg }}
+      className="h-dvh w-full flex flex-col items-center justify-center relative"
+      style={{ backgroundColor: THEME_COLORS[theme].bg, paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       <div
         className="flex flex-col items-center origin-center"
