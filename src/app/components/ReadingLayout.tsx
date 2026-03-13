@@ -51,7 +51,7 @@ export default function ReadingLayout({
           backgroundColor: themeColors.bg,
           paddingLeft: "max(1rem, env(safe-area-inset-left))",
           paddingRight: "max(1rem, env(safe-area-inset-right))",
-          paddingTop: "max(1rem, env(safe-area-inset-top))",
+          paddingTop: "max(2.5rem, env(safe-area-inset-top))",
           paddingBottom: "max(1rem, env(safe-area-inset-bottom))",
         }}
       >
@@ -62,7 +62,7 @@ export default function ReadingLayout({
           <button
             onClick={handleCopy}
             aria-label="Copy reference code"
-            className="fixed z-10 font-['Silkscreen',monospace] leading-[1.25] left-1/2 not-italic text-[20px] text-center top-0 pt-0 pb-3 tracking-[1.44px] -translate-x-1/2 w-[min(256px,90vw)] cursor-pointer focus:outline-2 focus:outline-offset-2"
+            className="fixed z-10 font-['Silkscreen',monospace] leading-[1.25] left-1/2 not-italic text-[20px] text-center top-[env(safe-area-inset-top)] pt-2 pb-3 tracking-[1.44px] -translate-x-1/2 w-[min(256px,90vw)] cursor-pointer focus:outline-2 focus:outline-offset-2"
             style={{ color: themeColors.textSecondary }}
           >
             <span role="status" aria-live="polite" style={{ backgroundColor: themeColors.bg, padding: '4px 4px', borderRadius: '9px' }}>

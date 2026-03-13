@@ -49,11 +49,11 @@ export default function TipScreen({ scale, onTip, onLater }: TipScreenProps) {
   return (
     <>
     <div
-      className="h-dvh w-full flex flex-col items-center justify-start md:justify-center pt-[max(2.5rem,env(safe-area-inset-top))] md:pt-0 relative overflow-hidden"
+      className="fixed inset-0 flex flex-col items-center justify-start md:justify-center pt-[max(2.5rem,env(safe-area-inset-top))] md:pt-0 overflow-hidden"
       style={{ backgroundColor: THEME_COLORS[tipTheme].bg }}
     >
       {/* Background binary pattern */}
-      <div aria-hidden="true" className="absolute -inset-[40px] pointer-events-none" style={{ zIndex: 0, WebkitMaskImage: 'linear-gradient(to top, transparent 0%, black 100%)', maskImage: 'linear-gradient(to top, transparent 0%, black 100%)' }}>
+      <div aria-hidden="true" className="fixed inset-0 pointer-events-none" style={{ zIndex: 0, WebkitMaskImage: 'linear-gradient(to top, transparent 0%, black 100%)', maskImage: 'linear-gradient(to top, transparent 0%, black 100%)' }}>
         <div className="font-['Pixelify_Sans',monospace] font-normal opacity-[0.3] text-[9vmin] text-left tracking-[0.09em] w-full h-full flex items-start justify-start" style={{ color: THEME_COLORS[tipTheme].text }}>
           <p className="leading-none break-all whitespace-normal opacity-75">{binaryDigits.join("")}</p>
         </div>
