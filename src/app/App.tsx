@@ -38,12 +38,15 @@ function App() {
     const DESIGN_W = 340, DESIGN_H = 890;
     const update = () => {
       const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-      const s = Math.min(window.innerWidth / DESIGN_W, window.innerHeight / DESIGN_H) * (isIOS ? 0.95 : 1);
+      const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      const w = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+      const s = Math.min(w / DESIGN_W, h / DESIGN_H) * (isIOS ? 0.95 : 1);
       setScale(s);
     };
     update();
     window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
+    window.addEventListener('orientationchange', () => setTimeout(update, 100));
+    return () => { window.removeEventListener('resize', update); window.removeEventListener('orientationchange', update); };
   }, []);
 
   useEffect(() => {
