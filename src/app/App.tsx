@@ -37,7 +37,8 @@ function App() {
   useEffect(() => {
     const DESIGN_W = 340, DESIGN_H = 890;
     const update = () => {
-      const s = Math.min(window.innerWidth / DESIGN_W, window.innerHeight / DESIGN_H);
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const s = Math.min(window.innerWidth / DESIGN_W, window.innerHeight / DESIGN_H) * (isIOS ? 0.95 : 1);
       setScale(s);
     };
     update();
