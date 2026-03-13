@@ -11,6 +11,7 @@ interface GuideScreenProps {
   firstHexBinary: string;
   secondHexBinary: string;
   onRedo: () => void;
+  onUserGuide: () => void;
   theme: "dark" | "light";
   setTheme: (theme: "dark" | "light") => void;
   themeColors: ThemeColors;
@@ -117,6 +118,7 @@ export default function GuideScreen({
   firstHexBinary,
   secondHexBinary,
   onRedo,
+  onUserGuide,
   theme,
   setTheme,
   themeColors,
@@ -137,6 +139,7 @@ export default function GuideScreen({
       themeColors={themeColors}
       referenceCode={referenceCode}
       gap="gap-[44px]"
+      onUserGuide={onUserGuide}
     >
       {/* First Hexagram */}
       <div className="flex flex-col items-center justify-center shrink-0 w-full">

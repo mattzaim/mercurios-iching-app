@@ -11,6 +11,7 @@ interface ReadingScreenProps {
   secondHexBinary: string;
   onRedo: () => void;
   onGuide: () => void;
+  onUserGuide: () => void;
   theme: "dark" | "light";
   setTheme: (theme: "dark" | "light") => void;
   themeColors: ThemeColors;
@@ -77,6 +78,7 @@ export default function ReadingScreen({
   secondHexBinary,
   onRedo,
   onGuide,
+  onUserGuide,
   theme,
   setTheme,
   themeColors,
@@ -97,6 +99,7 @@ export default function ReadingScreen({
       themeColors={themeColors}
       referenceCode={referenceCode}
       gap="gap-[36px]"
+      onUserGuide={onUserGuide}
     >
       {/* First Hexagram */}
       <div className="flex flex-col items-center justify-center shrink-0 w-full">

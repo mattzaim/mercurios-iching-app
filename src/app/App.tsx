@@ -16,6 +16,7 @@ function App() {
   >("landing");
   const userOverrodeTheme = useRef(false);
   const tipReturnScreen = useRef<"casting" | "guide">("casting");
+  const userGuideReturnScreen = useRef<"casting" | "reading" | "guide">("casting");
   const [theme, setTheme] = useState<"dark" | "light">(() => {
     if (typeof window !== "undefined" && window.matchMedia) {
       return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -115,6 +116,7 @@ function App() {
         firstHexBinary={getHexBinary(firstHex)}
         secondHexBinary={getHexBinary(secondHex)}
         onRedo={resetFromGuide}
+        onUserGuide={() => { userGuideReturnScreen.current = "guide"; setCurrentScreen("userguide"); }}
         theme={theme}
         setTheme={setThemeByUser}
         themeColors={THEME_COLORS[theme]}
@@ -133,6 +135,7 @@ function App() {
         secondHexBinary={getHexBinary(secondHex)}
         onRedo={reset}
         onGuide={() => { tipReturnScreen.current = "guide"; setCurrentScreen("guide"); }}
+        onUserGuide={() => { userGuideReturnScreen.current = "reading"; setCurrentScreen("userguide"); }}
         theme={theme}
         setTheme={setThemeByUser}
         themeColors={THEME_COLORS[theme]}
@@ -170,7 +173,7 @@ function App() {
   if (currentScreen === "userguide") {
     return (
       <UserGuideScreen
-        onClose={() => setCurrentScreen("casting")}
+        onClose={() => setCurrentScreen(userGuideReturnScreen.current)}
         theme={theme}
         setTheme={setThemeByUser}
         themeColors={THEME_COLORS[theme]}
@@ -185,7 +188,7 @@ function App() {
       setTheme={setThemeByUser}
       scale={scale}
       onReading={handleReading}
-      onUserGuide={() => setCurrentScreen("userguide")}
+      onUserGuide={() => { userGuideReturnScreen.current = "casting"; setCurrentScreen("userguide"); }}
     />
   );
 }
