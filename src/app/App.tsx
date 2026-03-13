@@ -2,30 +2,22 @@ import React, { useState, useEffect, useRef } from "react";
 import ReadingScreen from "./components/ReadingScreen";
 import GuideScreen from "./components/GuideScreen";
 import LandingScreen from "./components/LandingScreen";
-import ThemeToggle from "./components/ThemeToggle";
-import { PrimaryButton } from "./components/Buttons";
-import { GhostButton } from "./components/Buttons";
+import CastingScreen from "./components/CastingScreen";
 import { HEXAGRAMS, type Hexagram } from "./hexagram-data";
 import { THEME_COLORS } from "./theme-config";
-
-// Type definitions
-interface Line {
-  value: number;
-  changing: boolean;
-}
+import Footer from "./components/Footer";
+import TipScreen from "./components/TipScreen";
+import ThanksScreen from "./components/ThanksScreen";
 
 function App() {
   const [currentScreen, setCurrentScreen] = useState<
-    "landing" | "casting" | "reading" | "guide"
+    "landing" | "casting" | "reading" | "guide" | "tip" | "thanks"
   >("landing");
   const userOverrodeTheme = useRef(false);
+  const tipReturnScreen = useRef<"casting" | "guide">("casting");
   const [theme, setTheme] = useState<"dark" | "light">(() => {
-    // Initialize theme based on system preference
     if (typeof window !== "undefined" && window.matchMedia) {
-      return window.matchMedia("(prefers-color-scheme: dark)")
-        .matches
-        ? "dark"
-        : "light";
+      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     }
     return "light";
   });
@@ -33,26 +25,13 @@ function App() {
     userOverrodeTheme.current = true;
     setTheme(t);
   };
-  const [lines, setLines] = useState<(Line | null)[]>([
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-  ]);
-  const [changingLines, setChangingLines] = useState<number[]>(
-    [],
-  );
-  const [castCount, setCastCount] = useState<number>(0);
-  const [firstHex, setFirstHex] = useState<Hexagram | null>(
-    null,
-  );
-  const [secondHex, setSecondHex] = useState<Hexagram | null>(
-    null,
-  );
-  const [flipState, setFlipState] = useState<boolean>(false);
+
+  const [firstHex, setFirstHex] = useState<Hexagram | null>(null);
+  const [secondHex, setSecondHex] = useState<Hexagram | null>(null);
+  const [changingLines, setChangingLines] = useState<number[]>([]);
   const [scale, setScale] = useState(1);
+  const [hasTipped, setHasTipped] = useState(() => localStorage.getItem("hasTipped") === "1");
+  const redoCount = useRef(0);
 
   useEffect(() => {
     const DESIGN_W = 340, DESIGN_H = 890;
@@ -65,254 +44,62 @@ function App() {
     return () => window.removeEventListener('resize', update);
   }, []);
 
-
-  // Load Google Fonts for Safari 18 compatibility
-
-  // Reset scroll position whenever screen changes
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [currentScreen]);
 
-  // Sync theme with system preference
   useEffect(() => {
     if (typeof window !== "undefined" && window.matchMedia) {
-      const mediaQuery = window.matchMedia(
-        "(prefers-color-scheme: dark)",
-      );
-
+      const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
       const handleChange = (e: MediaQueryListEvent) => {
-        if (!userOverrodeTheme.current) {
-          setTheme(e.matches ? "dark" : "light");
-        }
+        if (!userOverrodeTheme.current) setTheme(e.matches ? "dark" : "light");
       };
-
-      // Modern browsers
       if (mediaQuery.addEventListener) {
         mediaQuery.addEventListener("change", handleChange);
-        return () =>
-          mediaQuery.removeEventListener(
-            "change",
-            handleChange,
-          );
+        return () => mediaQuery.removeEventListener("change", handleChange);
       } else {
-        // Fallback for older browsers
         mediaQuery.addListener(handleChange);
         return () => mediaQuery.removeListener(handleChange);
       }
     }
   }, []);
 
-  // Apply background color to document body
   useEffect(() => {
-    document.body.style.backgroundColor =
-      THEME_COLORS[theme].bg;
-    return () => {
-      document.body.style.backgroundColor = "";
-    };
+    document.body.style.backgroundColor = THEME_COLORS[theme].bg;
+    return () => { document.body.style.backgroundColor = ""; };
   }, [theme]);
 
-  // Toggle flip state every 125ms for changing lines animation (disabled for reduced-motion)
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const interval = setInterval(() => {
-      setFlipState((prev) => !prev);
-    }, 125);
-    return () => clearInterval(interval);
-  }, []);
-
-  // Cryptographically secure random number generator
-  const getSecureRandom = (): number => {
-    const array = new Uint32Array(1);
-    crypto.getRandomValues(array);
-    return array[0] / 0xFFFFFFFF; // Convert to 0-1 range
-  };
-
-  const yarrowStalkCast = (): number => {
-    // Simulate the yarrow stalk method with crypto random
-    // Three divisions of stalks determine one line
-    const division1 = () => {
-      // First division: 49 stalks split randomly
-      // Results in 5 (3/4 chance) or 9 (1/4 chance)
-      // 5 gets value 3, 9 gets value 2
-      return getSecureRandom() < 0.75 ? 3 : 2;
-    };
-
-    const division2and3 = () => {
-      // Second and third divisions: equal probability
-      // Results in 4 or 8, each 50% chance
-      // 4 gets value 3, 8 gets value 2
-      return getSecureRandom() < 0.5 ? 3 : 2;
-    };
-
-    const sum = division1() + division2and3() + division2and3();
-    return sum;
-  };
-
-  const castLine = () => {
-    if (castCount >= 6) return;
-
-    const sum = yarrowStalkCast();
-
-    let lineValue: number, isChanging: boolean;
-    if (sum === 6) {
-      lineValue = 0;
-      isChanging = true;
-    } else if (sum === 7) {
-      lineValue = 1;
-      isChanging = false;
-    } else if (sum === 8) {
-      lineValue = 0;
-      isChanging = false;
-    } else {
-      // sum === 9
-      lineValue = 1;
-      isChanging = true;
-    }
-
-    const newLines = [...lines];
-    newLines[castCount] = {
-      value: lineValue,
-      changing: isChanging,
-    };
-
-    // Keep simple: castCount 0 → line 1 (bottom), castCount 5 → line 6 (top)
-    const lineNumber = castCount + 1;
-    const newChangingLines = isChanging
-      ? [...changingLines, lineNumber]
-      : changingLines;
-
-    const newCastCount = castCount + 1;
-
-    setLines(newLines);
-    setChangingLines(newChangingLines);
-    setCastCount(newCastCount);
-
-    // If this is the 6th cast, calculate hexagrams
-    if (newCastCount === 6) {
-      // Build string from index 0 to 5 (bottom to top for traditional I Ching)
-      const hexString = newLines
-        .map((l) => l?.value ?? 0)
-        .join("");
-      const first = HEXAGRAMS[hexString];
-
-      // Calculate second hexagram by flipping changing lines
-      const transformedLines = newLines.map((l, i) =>
-        l && newChangingLines.includes(i + 1)
-          ? l.value === 1
-            ? 0
-            : 1
-          : (l?.value ?? 0),
-      );
-      const transformedString = transformedLines.join("");
-      const second = HEXAGRAMS[transformedString];
-
-      setFirstHex(first);
-      setSecondHex(second);
-    }
-  };
-
-  const reset = () => {
-    setLines([null, null, null, null, null, null]);
-    setChangingLines([]);
-    setCastCount(0);
-    setFirstHex(null);
-    setSecondHex(null);
-    setCurrentScreen("casting");
-  };
-
-  const renderLine = (index: number) => {
-    const line = lines[index];
-    const lineHeight = '20px';
-    
-    if (!line) {
-      return (
-        <div
-          className="w-full"
-          style={{
-            height: lineHeight,
-            backgroundColor: theme === 'dark' ? 'transparent' : THEME_COLORS[theme].lineEmpty,
-            border: theme === 'dark' ? `5px dashed ${THEME_COLORS[theme].lineEmpty}` : undefined,
-            boxSizing: 'border-box',
-          }}
-        />
-      );
-    }
-
-    const color = line.changing
-      ? THEME_COLORS[theme].lineChanging
-      : THEME_COLORS[theme].lineNormal;
-
-    if (line.value === 1) {
-      // SOLID line (yang) - can be white/black or teal
-      return (
-        <div
-          className="w-full"
-          style={{ 
-            height: lineHeight,
-            backgroundColor: color 
-          }}
-        />
-      );
-    }
-
-    // BROKEN line (yin) - can be white/black or teal
-    return (
-      <div 
-        className="flex justify-center w-full"
-        style={{ height: lineHeight }}
-      >
-        <div
-          className="w-[38.67%] h-full"
-          style={{ backgroundColor: color }}
-        />
-        <div className="flex-1" />
-        <div
-          className="w-[38.67%] h-full"
-          style={{ backgroundColor: color }}
-        />
-      </div>
-    );
-  };
-
-  const getChangingText = (): string => {
-    if (changingLines.length === 0 && castCount === 6)
-      return "stays";
-    if (changingLines.length === 0) return "?";
-
-    // Build the display progressively
-    const display: string[] = [];
-    for (let i = 1; i <= 6; i++) {
-      if (changingLines.includes(i)) {
-        display.push(i.toString());
-      } else if (i <= castCount) {
-        // Line has been cast but is not changing
-        continue;
-      } else {
-        // Line hasn't been cast yet
-        display.push("?");
-      }
-    }
-
-    // If only question marks remain, show ?.?
-    if (display.every((d) => d === "?")) {
-      return "?.?";
-    }
-
-    // Filter out question marks and join
-    const filtered = display.filter((d) => d !== "?");
-    return filtered.length > 0 ? filtered.join(".") : "?.?";
-  };
-
-  // Calculate binary strings for hexagrams
   const getHexBinary = (hex: Hexagram | null): string => {
     if (!hex) return "";
-    const entry = Object.entries(HEXAGRAMS).find(
-      ([_, h]) => h.number === hex.number,
-    );
+    const entry = Object.entries(HEXAGRAMS).find(([_, h]) => h.number === hex.number);
     return entry ? entry[0] : "";
   };
 
-  // Show Screen 4 if guide mode
+  const handleReading = (first: Hexagram, second: Hexagram, lines: number[]) => {
+    setFirstHex(first);
+    setSecondHex(second);
+    setChangingLines(lines);
+    setCurrentScreen("reading");
+  };
+
+  const reset = () => {
+    setFirstHex(null);
+    setSecondHex(null);
+    setChangingLines([]);
+    tipReturnScreen.current = "casting";
+    redoCount.current += 1;
+    const showTip = !hasTipped && redoCount.current >= 3;
+    setCurrentScreen(showTip ? "tip" : "casting");
+  };
+
+  const resetFromGuide = () => {
+    setFirstHex(null);
+    setSecondHex(null);
+    setChangingLines([]);
+    tipReturnScreen.current = "casting";
+    setCurrentScreen(!hasTipped ? "tip" : "casting");
+  };
+
   if (currentScreen === "guide" && firstHex && secondHex) {
     return (
       <GuideScreen
@@ -321,7 +108,7 @@ function App() {
         changingLines={changingLines}
         firstHexBinary={getHexBinary(firstHex)}
         secondHexBinary={getHexBinary(secondHex)}
-        onRedo={reset}
+        onRedo={resetFromGuide}
         theme={theme}
         setTheme={setThemeByUser}
         themeColors={THEME_COLORS[theme]}
@@ -330,7 +117,6 @@ function App() {
     );
   }
 
-  // Show Screen 3 if reading mode and hexagrams are ready
   if (currentScreen === "reading" && firstHex && secondHex) {
     return (
       <ReadingScreen
@@ -340,7 +126,7 @@ function App() {
         firstHexBinary={getHexBinary(firstHex)}
         secondHexBinary={getHexBinary(secondHex)}
         onRedo={reset}
-        onGuide={() => setCurrentScreen("guide")}
+        onGuide={() => { tipReturnScreen.current = "guide"; setCurrentScreen("guide"); }}
         theme={theme}
         setTheme={setThemeByUser}
         themeColors={THEME_COLORS[theme]}
@@ -349,158 +135,40 @@ function App() {
     );
   }
 
-  // Show Landing Screen if in landing mode
-  if (currentScreen === "landing") {
+  if (currentScreen === "tip") {
     return (
-      <LandingScreen
-        onStart={() => setCurrentScreen("casting")}
+      <TipScreen
+        scale={scale}
+        onTip={() => { window.open("https://www.lemonsqueezy.com/profile", "_blank"); setCurrentScreen("thanks"); }}
+        onLater={() => setCurrentScreen(tipReturnScreen.current)}
       />
     );
   }
 
+  if (currentScreen === "thanks") {
+    return (
+      <ThanksScreen
+        scale={scale}
+        onSubmit={(code) => { if (code.trim().toUpperCase() === "TORTOISE") { localStorage.setItem("hasTipped", "1"); setHasTipped(true); setCurrentScreen(tipReturnScreen.current); return true; } return false; }}
+        onGood={() => setCurrentScreen(tipReturnScreen.current)}
+      />
+    );
+  }
+
+  if (currentScreen === "landing") {
+    return (
+      <LandingScreen onStart={() => setCurrentScreen("casting")} />
+    );
+  }
+
   return (
-    <>
-    <div
-      className="h-dvh w-full flex flex-col items-center justify-start md:justify-center pt-[max(2.5rem,env(safe-area-inset-top))] md:pt-0"
-      style={{ backgroundColor: THEME_COLORS[theme].bg }}
-    >
-      {/* === LAYOUT GROUP === */}
-      <div
-          className="flex flex-col items-center origin-center"
-          style={{
-            gap: '48px',
-            zoom: scale,
-          }}
-        >
-        {/* === SEC1: comp1 + comp2 === */}
-        <div className="flex flex-col items-center" style={{ gap: '44px' }}>
-          {/* === COMPONENT 1: Numbers Display === */}
-          <div
-            role="group"
-            aria-label="Cast line values"
-            className="grid font-['Silkscreen',monospace] leading-none tracking-[0]"
-            style={{ fontSize: '36px', gridTemplateColumns: 'repeat(6, 24px)', gap: '23px' }}
-          >
-            {lines.map((line, i) => {
-              if (line === null) {
-                return (
-                  <div
-                    key={i}
-                    className="text-center"
-                    style={{ color: THEME_COLORS[theme].textInactive }}
-                  >
-                    ?
-                  </div>
-                );
-              }
-
-              // For changing lines, alternate between original and transformed value
-              const displayValue = line.changing
-                ? flipState
-                  ? line.value.toString()
-                  : line.value === 1
-                    ? "0"
-                    : "1"
-                : line.value.toString();
-
-              return (
-                <div
-                  key={i}
-                  className="text-center"
-                  style={{
-                    color: line.changing
-                      ? THEME_COLORS[theme].highlightChanging
-                      : THEME_COLORS[theme].lineNormal,
-                  }}
-                >
-                  {displayValue}
-                </div>
-              );
-            })}
-          </div>
-
-          {/* === COMPONENT 2: Hexagram Lines === */}
-          <div
-            role="img"
-            aria-label={`Hexagram lines: ${lines.map((l, i) => l ? `line ${i+1} ${l.value === 1 ? 'solid' : 'broken'}${l.changing ? ' changing' : ''}` : `line ${i+1} uncast`).join(', ')}`}
-            className="flex flex-col-reverse"
-            style={{ width: '256px', gap: '27px' }}
-          >
-            {[0, 1, 2, 3, 4, 5].map((i) => (
-              <div key={i}>{renderLine(i)}</div>
-            ))}
-          </div>
-        </div>
-
-        {/* === SEC2: comp3 (1st hex) + comp4 (changing) + comp5 (2nd hex) === */}
-        <div
-          className="shrink-0 flex flex-col items-center justify-center w-[340px]"
-          style={{ gap: '20px' }}
-        >
-          {/* === COMPONENT 3: First Hexagram === */}
-          <div
-            className="text-center font-['Silkscreen',monospace] tracking-[1.8px] leading-[1.25] w-full pl-[1.8px]"
-            style={{ fontSize: '25px' }}
-          >
-            <div style={{ color: THEME_COLORS[theme].textSecondary }}>
-              {firstHex
-                ? `#${firstHex.number.toString().padStart(2, "0")}`
-                : "1st"}
-            </div>
-            <div style={{ color: THEME_COLORS[theme].text }}>
-              {firstHex ? firstHex.name.toUpperCase() : "hexagram"}
-            </div>
-          </div>
-
-          {/* === COMPONENT 4: Changing Lines === */}
-          <div
-            className="text-center font-['Silkscreen',monospace] tracking-[1.8px] leading-[1.5] w-full pl-[1.8px]"
-            style={{ fontSize: '25px' }}
-          >
-            <div className="text-nowrap" aria-label={`Changing lines: ${getChangingText()}`} style={{ color: THEME_COLORS[theme].textSecondary }}>
-              {">>> " + getChangingText() + " >>>"}
-            </div>
-          </div>
-
-          {/* === COMPONENT 5: Second Hexagram === */}
-          <div
-            className="text-center font-['Silkscreen',monospace] tracking-[1.8px] leading-[1.25] w-full pl-[1.8px]"
-            style={{ fontSize: '25px' }}
-          >
-            <div style={{ color: THEME_COLORS[theme].textSecondary }}>
-              {secondHex
-                ? `#${secondHex.number.toString().padStart(2, "0")}`
-                : "2nd"}
-            </div>
-            <div style={{ color: THEME_COLORS[theme].text }}>
-              {secondHex ? secondHex.name.toUpperCase() : "hexagram"}
-            </div>
-          </div>
-        </div>
-
-        {/* === SEC3: comp6 (CAST/READ) + comp7 (Reset) + comp8 (Theme) === */}
-        <div
-          className="shrink-0 flex flex-col items-center justify-between"
-          style={{ width: '256px', height: '160px' }}
-        >
-          {/* === COMPONENT 6: CAST / READ Button === */}
-          <div className="flex-1 flex items-center w-full">
-            <PrimaryButton
-              onClick={() => castCount >= 6 ? setCurrentScreen("reading") : castLine()}
-              label={castCount >= 6 ? "READ" : "CAST"}
-              themeColors={THEME_COLORS[theme]}
-            />
-          </div>
-
-          {/* === COMPONENT 7: Reset Button === */}
-          <GhostButton onClick={reset} label="(Reset)" themeColors={THEME_COLORS[theme]} />
-
-        </div>
-        </div>
-    </div>
-
-      <ThemeToggle theme={theme} setTheme={setThemeByUser} themeColors={THEME_COLORS[theme]} />
-    </>
+    <CastingScreen
+      theme={theme}
+      setTheme={setThemeByUser}
+      scale={scale}
+      onReading={handleReading}
+      onTip={() => setCurrentScreen("tip")}
+    />
   );
 }
 

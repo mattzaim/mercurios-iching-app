@@ -173,7 +173,10 @@ export default function GuideScreen({
               className="flex flex-col font-['Silkscreen',monospace] justify-center leading-[0] not-italic shrink-0 tracking-[0.6px] w-full"
               style={{ color: themeColors.highlight, fontSize: "25px" }}
             >
-              <p className="leading-[1.5]">LINE {lineNum}————————</p>
+              <div className="flex items-center gap-[8px] leading-[1.5]">
+                <span>LINE {lineNum}</span>
+                <span className="flex-1 border-t-[6px] border-dashed" style={{ borderColor: themeColors.highlight }} />
+              </div>
             </div>
             <div
               className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
