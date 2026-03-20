@@ -44,7 +44,10 @@ function HexagramSymbol({
       </div>
       <div
         className="flex flex-col font-['Silkscreen','Noto_Sans_Symbols2',monospace] items-center justify-center relative shrink-0 text-center"
-        style={{ color: themeColors.highlight, fontSize: "110px" }}
+        style={{
+          color: themeColors.highlight,
+          fontSize: "110px",
+        }}
       >
         <p className="leading-[100px]">{hexData.symbol}</p>
       </div>
@@ -54,7 +57,10 @@ function HexagramSymbol({
       >
         <p
           className="leading-none whitespace-nowrap overflow-hidden text-ellipsis"
-          style={{ letterSpacing: "0.9em", marginRight: "-0.9em" }}
+          style={{
+            letterSpacing: "0.9em",
+            marginRight: "-0.9em",
+          }}
         >
           {binary}
         </p>
@@ -152,17 +158,22 @@ export default function GuideScreen({
 
       {/* First Hexagram Judgment */}
       <div
-        className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
+        className="flex flex-col font-['AncientComputerCode',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
         style={{ color: themeColors.text, fontSize: "20px" }}
       >
-        <p className="leading-[1.5]">"{firstHexData.judgment}"</p>
+        <p className="leading-[1.5]">
+          "{firstHexData.judgment}"
+        </p>
       </div>
 
       {/* First Hexagram Advice */}
       {firstHexData.advice && (
         <div
-          className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
-          style={{ color: themeColors.highlight, fontSize: "20px" }}
+          className="flex flex-col font-['AncientComputerCode',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
+          style={{
+            color: themeColors.highlight,
+            fontSize: "20px",
+          }}
         >
           <p className="leading-[1.5]">{firstHexData.advice}</p>
         </div>
@@ -171,31 +182,58 @@ export default function GuideScreen({
       {/* Changing Lines */}
       {changingLines.length > 0 ? (
         changingLines.map((lineNum) => (
-          <div key={lineNum} className="flex flex-col gap-[44px] w-full">
+          <div
+            key={lineNum}
+            className="flex flex-col gap-[44px] w-full"
+          >
             <div
               className="flex flex-col font-['Silkscreen',monospace] justify-center leading-[0] not-italic shrink-0 tracking-[0.6px] w-full"
-              style={{ color: themeColors.highlight, fontSize: "25px" }}
+              style={{
+                color: themeColors.highlight,
+                fontSize: "25px",
+              }}
             >
               <div className="flex items-center gap-[8px] leading-[1.5]">
                 <span>LINE {lineNum}</span>
-                <span className="flex-1 border-t-[6px] border-dashed" style={{ borderColor: themeColors.highlight }} />
+                <span
+                  className="flex-1 border-t-[6px] border-dashed"
+                  style={{ borderColor: themeColors.highlight }}
+                />
               </div>
             </div>
             <div
-              className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
-              style={{ color: themeColors.text, fontSize: "20px" }}
+              className="flex flex-col font-['AncientComputerCode',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
+              style={{
+                color: themeColors.text,
+                fontSize: "20px",
+              }}
             >
               <p className="leading-[1.5]">
-                "{firstHexData.lines[lineNum as keyof typeof firstHexData.lines]}"
+                "
+                {
+                  firstHexData.lines[
+                    lineNum as keyof typeof firstHexData.lines
+                  ]
+                }
+                "
               </p>
             </div>
-            {firstHexData.lineAdvice?.[lineNum as keyof typeof firstHexData.lineAdvice] && (
+            {firstHexData.lineAdvice?.[
+              lineNum as keyof typeof firstHexData.lineAdvice
+            ] && (
               <div
-                className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
-                style={{ color: themeColors.highlight, fontSize: "20px" }}
+                className="flex flex-col font-['AncientComputerCode',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
+                style={{
+                  color: themeColors.highlight,
+                  fontSize: "20px",
+                }}
               >
                 <p className="leading-[1.5]">
-                  {firstHexData.lineAdvice[lineNum as keyof typeof firstHexData.lineAdvice]}
+                  {
+                    firstHexData.lineAdvice[
+                      lineNum as keyof typeof firstHexData.lineAdvice
+                    ]
+                  }
                 </p>
               </div>
             )}
@@ -205,28 +243,42 @@ export default function GuideScreen({
         <>
           <div
             className="flex flex-col font-['Silkscreen',monospace] justify-center leading-[0] not-italic shrink-0 tracking-[0.6px] w-full"
-            style={{ color: themeColors.highlight, fontSize: "25px" }}
+            style={{
+              color: themeColors.highlight,
+              fontSize: "25px",
+            }}
           >
             <div className="flex items-center gap-[8px] leading-[1.5]">
               <span>UNCHANGING</span>
-              <span className="flex-1 border-t-[6px] border-dashed" style={{ borderColor: themeColors.highlight }} />
+              <span
+                className="flex-1 border-t-[6px] border-dashed"
+                style={{ borderColor: themeColors.highlight }}
+              />
             </div>
           </div>
           <div
-            className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
-            style={{ color: themeColors.text, fontSize: "20px" }}
+            className="flex flex-col font-['AncientComputerCode',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
+            style={{
+              color: themeColors.text,
+              fontSize: "20px",
+            }}
           >
             <p className="leading-[1.5] italic">
-              No changing lines. Meditate on the main Hexagram text while
-              minding this advice:
+              No changing lines. Meditate on the main Hexagram
+              text while minding this advice:
             </p>
           </div>
           {firstHexData.unchangingAdvice && (
             <div
-              className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
-              style={{ color: themeColors.highlight, fontSize: "20px" }}
+              className="flex flex-col font-['AncientComputerCode',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
+              style={{
+                color: themeColors.highlight,
+                fontSize: "20px",
+              }}
             >
-              <p className="leading-[1.5]">{firstHexData.unchangingAdvice}</p>
+              <p className="leading-[1.5]">
+                {firstHexData.unchangingAdvice}
+              </p>
             </div>
           )}
         </>
@@ -260,18 +312,28 @@ export default function GuideScreen({
           </div>
 
           <div
-            className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
-            style={{ color: themeColors.text, fontSize: "20px" }}
+            className="flex flex-col font-['AncientComputerCode','Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
+            style={{
+              color: themeColors.text,
+              fontSize: "20px",
+            }}
           >
-            <p className="leading-[1.5]">"{secondHexData.judgment}"</p>
+            <p className="leading-[1.5]">
+              "{secondHexData.judgment}"
+            </p>
           </div>
 
           {secondHexData.advice && (
             <div
-              className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
-              style={{ color: themeColors.highlight, fontSize: "20px" }}
+              className="flex flex-col font-['AncientComputerCode','Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
+              style={{
+                color: themeColors.highlight,
+                fontSize: "20px",
+              }}
             >
-              <p className="leading-[1.5]">{secondHexData.advice}</p>
+              <p className="leading-[1.5]">
+                {secondHexData.advice}
+              </p>
             </div>
           )}
         </>
@@ -285,9 +347,21 @@ export default function GuideScreen({
       </div>
 
       <div className="flex-1" />
-      <div style={{ width: `${256 * scale}px` }}><div style={{ transform: `scale(${scale})`, transformOrigin: 'top left', width: '256px' }}>
-        <PrimaryButton onClick={onRedo} label="REDO" themeColors={themeColors} />
-      </div></div>
+      <div style={{ width: `${256 * scale}px` }}>
+        <div
+          style={{
+            transform: `scale(${scale})`,
+            transformOrigin: "top left",
+            width: "256px",
+          }}
+        >
+          <PrimaryButton
+            onClick={onRedo}
+            label="REDO"
+            themeColors={themeColors}
+          />
+        </div>
+      </div>
     </ReadingLayout>
   );
 }

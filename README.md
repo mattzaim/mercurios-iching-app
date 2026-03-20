@@ -1,7 +1,7 @@
 
-  # ching app
+  # ching
 
-  This is a code bundle for ching app. The original project is available at https://www.figma.com/design/TSbQtOPeUbKkkzd2jhhCah/ching-app.
+  This is a code bundle for ching. The original project is available at https://www.figma.com/design/mL3nJOlfVJV5hKOh9tpyFc/ching.
 
   ## Running the code
 

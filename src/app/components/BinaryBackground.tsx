@@ -38,7 +38,7 @@ export default function BinaryBackground({ color }: BinaryBackgroundProps) {
 
   return (
     <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ zIndex: 0, WebkitMaskImage: 'linear-gradient(to top, transparent 0%, black 100%)', maskImage: 'linear-gradient(to top, transparent 0%, black 100%)' }}>
-      <div className="font-['Pixelify_Sans',monospace] font-normal opacity-[0.3] text-[9vmin] text-left tracking-[0.09em] w-full h-full flex items-start justify-start" style={{ color }}>
+      <div className="font-['AncientComputerCode','Pixelify_Sans',monospace] font-normal opacity-[0.3] text-[9vmin] text-left tracking-[0.09em] w-full h-full flex items-start justify-start" style={{ color }}>
         <p className="leading-none break-all whitespace-normal opacity-75">{binaryDigits.join("")}</p>
       </div>
     </div>

@@ -26,10 +26,11 @@ export default function ThanksScreen({ scale, onSubmit, onGood }: ThanksScreenPr
       overlayColor={THEME_COLORS[tipTheme].bg}
       gap={48}
     >
+      <div className="flex flex-col items-center w-[340px]" style={{ height: '890px', gap: '20px' }}>
       {/* === SEC1: top text === */}
       <div
-        className="flex items-center justify-center text-center font-['Pixelify_Sans',monospace] tracking-[1.8px] leading-[1.4] w-[340px]"
-        style={{ fontSize: '25px', color: THEME_COLORS[tipTheme].text, height: '335px' }}
+        className="flex-1 flex items-center justify-center text-center font-['AncientComputerCode','Pixelify_Sans',monospace] tracking-[1.8px] leading-[1.4] w-[340px]"
+        style={{ fontSize: '25px', color: THEME_COLORS[tipTheme].text }}
       >
         <span>Thank you for<br />your support!</span>
       </div>
@@ -61,7 +62,7 @@ export default function ThanksScreen({ scale, onSubmit, onGood }: ThanksScreenPr
         </svg>
 
         <div
-          className="text-center font-['Pixelify_Sans',monospace] tracking-[1.8px] leading-[1.5] w-full pl-[1.8px]"
+          className="text-center font-['AncientComputerCode','Pixelify_Sans',monospace] tracking-[1.8px] leading-[1.5] w-full pl-[1.8px]"
           style={{ fontSize: '22px', color: THEME_COLORS[tipTheme].text }}
         >
           If you tipped,<br />a code is sent to<br />your e-mail address.
@@ -92,22 +93,25 @@ export default function ThanksScreen({ scale, onSubmit, onGood }: ThanksScreenPr
           />
         </div>
         <div
-          className="text-center font-['Pixelify_Sans',monospace] tracking-[1.8px] leading-[1.5] w-full pl-[1.8px]"
+          className="text-center font-['AncientComputerCode','Pixelify_Sans',monospace] tracking-[1.8px] leading-[1.5] w-full pl-[1.8px]"
           style={{ fontSize: '22px', color: THEME_COLORS[tipTheme].text }}
         >
-          It will remove this<br />screen forever.
+          It will remove<br />pop-ups forever.
         </div>
       </div>
 
       {/* === SEC3: SUBMIT + SKIP === */}
       <div
-        className="shrink-0 flex flex-col items-center justify-between"
-        style={{ width: '256px', height: '160px' }}
+        className="flex-1 flex flex-col items-center justify-center"
+        style={{ width: '256px', gap: '16px' }}
       >
-        <div className="flex-1 flex items-center w-full">
+        <div className="flex items-center w-full">
           <PrimaryButton onClick={() => { if (codeError) { setCodeError(false); setCode(""); } else { const ok = onSubmit(code); setCodeError(!ok); } }} label="SUBMIT" themeColors={THEME_COLORS[tipTheme]} />
         </div>
+        <div style={{ position: 'relative', top: '10px' }}>
         <GhostButton onClick={onGood} label="(Skip)" themeColors={THEME_COLORS[tipTheme]} />
+      </div>
+      </div>
       </div>
     </ScaledScreenLayout>
     </>

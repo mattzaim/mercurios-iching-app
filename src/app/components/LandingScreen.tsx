@@ -27,12 +27,14 @@ export default function LandingScreen({
 
   useEffect(() => {
     const generateBinaryDigits = () => {
-      const fontSize = Math.min(window.innerWidth, window.innerHeight) * 0.09;
+      const w = window.innerWidth || 300;
+      const h = window.innerHeight || 600;
+      const fontSize = Math.max(Math.min(w, h) * 0.09, 8);
       const charWidth = fontSize * 0.6;
       const lineHeight = fontSize;
-      const charsPerLine = Math.ceil((window.innerWidth + 80) / charWidth);
-      const numLines = Math.ceil((window.innerHeight + 80) / lineHeight) + 3;
-      const totalChars = charsPerLine * numLines;
+      const charsPerLine = Math.ceil((w + 80) / charWidth);
+      const numLines = Math.ceil((h + 80) / lineHeight) + 3;
+      const totalChars = Math.min(charsPerLine * numLines, 10000);
       const arr = Array.from({ length: totalChars }, () => Math.random() > 0.5 ? "1" : "0");
       digitsRef.current = arr;
       setBinaryDigits([...arr]);
@@ -78,7 +80,7 @@ export default function LandingScreen({
     >
       {/* Background binary pattern - full screen coverage with overflow */}
       <div aria-hidden="true" className="absolute -inset-[40px] pointer-events-none" style={{ animation: 'revealDown 1.8s ease-out forwards', WebkitMaskImage: 'linear-gradient(to top, transparent 0%, black 100%)', maskImage: 'linear-gradient(to top, transparent 0%, black 100%)' }}>
-        <div className="font-['Pixelify_Sans',monospace] font-normal opacity-[0.9] text-[9vmin] text-left text-white tracking-[0.09em] w-full h-full flex items-start justify-start">
+        <div className="font-['AncientComputerCode','Pixelify_Sans',monospace] font-normal opacity-[0.9] text-[9vmin] text-left text-white tracking-[0.09em] w-full h-full flex items-start justify-start">
           <p className="leading-none break-all whitespace-normal opacity-75">
             {binaryDigits.join("")}
           </p>
@@ -118,7 +120,7 @@ export default function LandingScreen({
         </div>
 
         {/* comp6: Bottom text */}
-        <div className="relative flex flex-col font-['Pixelify_Sans',monospace] font-normal leading-[normal] text-[12px] text-center text-white tracking-[1.08px] w-[85px] mt-[5px] mb-[22px]">
+        <div className="relative flex flex-col font-['AncientComputerCode','Pixelify_Sans',monospace] font-normal leading-[1.2] text-[12px] text-center text-white tracking-[1.08px] w-[85px] mt-[5px] mb-[22px]">
           <p className="m-0">The</p>
           <p className="m-0">"Curious"</p>
           <p className="m-0">Book</p>
@@ -129,7 +131,7 @@ export default function LandingScreen({
       </div>
 
       {/* Hint text */}
-      <p className="absolute bottom-8 font-['Pixelify_Sans',monospace] font-normal text-[24px] md:text-[32px] lg:text-[40px] text-center text-white tracking-[1.08px] opacity-60 pointer-events-none select-none m-0">
+      <p className="absolute bottom-8 font-['AncientComputerCode','Pixelify_Sans',monospace] font-normal text-[24px] md:text-[32px] lg:text-[40px] text-center text-white tracking-[1.08px] opacity-60 pointer-events-none select-none m-0">
         *Tap anywhere to begin*
       </p>
     </div>

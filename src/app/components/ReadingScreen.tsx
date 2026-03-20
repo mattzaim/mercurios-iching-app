@@ -112,7 +112,7 @@ export default function ReadingScreen({
 
       {/* First Hexagram Judgment */}
       <div
-        className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
+        className="flex flex-col font-['AncientComputerCode',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[.66px] w-full"
         style={{ color: themeColors.text, fontSize: "20px" }}
       >
         <p className="leading-[1.5]">"{firstHexData.judgment}"</p>
@@ -123,7 +123,7 @@ export default function ReadingScreen({
         changingLines.map((lineNum) => (
           <div
             key={lineNum}
-            className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
+            className="flex flex-col font-['AncientComputerCode',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
             style={{ fontSize: "20px" }}
           >
             <p className="leading-[1.5]">
@@ -141,7 +141,7 @@ export default function ReadingScreen({
         ))
       ) : (
         <div
-          className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
+          className="flex flex-col font-['AncientComputerCode',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
           style={{ color: themeColors.text, fontSize: "20px" }}
         >
           <p className="leading-[1.5] italic">
@@ -163,7 +163,7 @@ export default function ReadingScreen({
           </div>
 
           <div
-            className="flex flex-col font-['Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
+            className="flex flex-col font-['AncientComputerCode',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
             style={{ color: themeColors.text, fontSize: "20px" }}
           >
             <p className="leading-[1.5]">"{secondHexData.judgment}"</p>
