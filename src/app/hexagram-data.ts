@@ -21,7 +21,7 @@ export const HEXAGRAMS: Record<string, Hexagram> = {
   "111101": { number: 14, name: "Prosperity" },
   "001000": { number: 15, name: "The Scales" },
   "000100": { number: 16, name: "Excitement" },
-  "100110": { number: 17, name: "Adaptation" },
+  "100110": { number: 17, name: "Synchronization" },
   "011001": { number: 18, name: "Restoration" },
   "110000": { number: 19, name: "Promotion" },
   "000011": { number: 20, name: "Contemplation" },
