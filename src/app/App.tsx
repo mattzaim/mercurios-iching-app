@@ -32,6 +32,8 @@ function App() {
   const [secondHex, setSecondHex] = useState<Hexagram | null>(null);
   const [changingLines, setChangingLines] = useState<number[]>([]);
   const [scale, setScale] = useState(1);
+  const [question, setQuestion] = useState("");
+  const [questionHidden, setQuestionHidden] = useState(false);
   const [hasTipped, setHasTipped] = useState(() => localStorage.getItem("hasTipped") === "1");
   const redoCount = useRef(0);
 
@@ -93,6 +95,8 @@ function App() {
     setFirstHex(null);
     setSecondHex(null);
     setChangingLines([]);
+    setQuestion("");
+    setQuestionHidden(false);
     tipReturnScreen.current = "casting";
     redoCount.current += 1;
     const showTip = !hasTipped && redoCount.current >= 3;
@@ -103,6 +107,8 @@ function App() {
     setFirstHex(null);
     setSecondHex(null);
     setChangingLines([]);
+    setQuestion("");
+    setQuestionHidden(false);
     tipReturnScreen.current = "casting";
     setCurrentScreen(!hasTipped ? "tip" : "casting");
   };
@@ -117,6 +123,8 @@ function App() {
         secondHexBinary={getHexBinary(secondHex)}
         onRedo={resetFromGuide}
         onUserGuide={() => { userGuideReturnScreen.current = "guide"; setCurrentScreen("userguide"); }}
+        question={question}
+        questionHidden={questionHidden}
         theme={theme}
         setTheme={setThemeByUser}
         themeColors={THEME_COLORS[theme]}
@@ -136,6 +144,8 @@ function App() {
         onRedo={reset}
         onGuide={() => { tipReturnScreen.current = "guide"; setCurrentScreen("guide"); }}
         onUserGuide={() => { userGuideReturnScreen.current = "reading"; setCurrentScreen("userguide"); }}
+        question={question}
+        questionHidden={questionHidden}
         theme={theme}
         setTheme={setThemeByUser}
         themeColors={THEME_COLORS[theme]}
@@ -189,6 +199,10 @@ function App() {
       scale={scale}
       onReading={handleReading}
       onUserGuide={() => { userGuideReturnScreen.current = "casting"; setCurrentScreen("userguide"); }}
+      question={question}
+      setQuestion={setQuestion}
+      questionHidden={questionHidden}
+      setQuestionHidden={setQuestionHidden}
     />
   );
 }

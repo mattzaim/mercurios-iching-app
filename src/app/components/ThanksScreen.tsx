@@ -61,12 +61,12 @@ export default function ThanksScreen({ scale, onSubmit, onGood }: ThanksScreenPr
           <rect x="0" y="9" width="9" height="1" fill="currentColor"/>
         </svg>
 
-        <div
+        {/* <div
           className="text-center font-['AncientComputerCode','Pixelify_Sans',monospace] tracking-[1.8px] leading-[1.5] w-full pl-[1.8px]"
           style={{ fontSize: '22px', color: THEME_COLORS[tipTheme].text }}
         >
-          If you tipped,<br />a code is sent to<br />your e-mail address.
-        </div>
+          A code is sent to<br />your e-mail address.
+        </div> */}
 
         <div className="flex flex-col items-center" style={{ gap: '8px', width: '256px' }}>
           <input
@@ -77,7 +77,7 @@ export default function ThanksScreen({ scale, onSubmit, onGood }: ThanksScreenPr
             onChange={e => { setCodeError(false); setCode(e.target.value); }}
             onKeyDown={e => { if (e.key === "Enter") { if (!codeError) { const ok = onSubmit(code); setCodeError(!ok); } } }}
             onClick={() => { if (codeError) { setCodeError(false); setCode(""); } }}
-            placeholder={codeError ? "TRY AGAIN" : "ENTER CODE"}
+            placeholder={codeError ? "WRONG CODE" : "ENTER CODE"}
             className={`w-full outline-none border-none${codeError ? " code-input-error" : ""}`}
             style={{
               backgroundColor: THEME_COLORS[tipTheme].buttonBg,
@@ -92,12 +92,12 @@ export default function ThanksScreen({ scale, onSubmit, onGood }: ThanksScreenPr
             }}
           />
         </div>
-        <div
+        {/* <div
           className="text-center font-['AncientComputerCode','Pixelify_Sans',monospace] tracking-[1.8px] leading-[1.5] w-full pl-[1.8px]"
           style={{ fontSize: '22px', color: THEME_COLORS[tipTheme].text }}
         >
           It will remove<br />pop-ups forever.
-        </div>
+        </div> */}
       </div>
 
       {/* === SEC3: SUBMIT + SKIP === */}

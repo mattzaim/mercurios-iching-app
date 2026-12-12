@@ -3,6 +3,8 @@ import { HEXAGRAM_DATA } from "../hexagram-data";
 import { type ThemeColors } from "../theme-config";
 import ReadingLayout from "./ReadingLayout";
 import { PrimaryButton } from "./Buttons";
+import { maskQuestion } from "./QuestionInput";
+import AiReadingCard from "./AiReadingCard";
 
 interface GuideScreenProps {
   firstHexNumber: number;
@@ -16,6 +18,8 @@ interface GuideScreenProps {
   setTheme: (theme: "dark" | "light") => void;
   themeColors: ThemeColors;
   scale?: number;
+  question?: string;
+  questionHidden?: boolean;
 }
 
 function HexagramSymbol({
@@ -129,6 +133,8 @@ export default function GuideScreen({
   setTheme,
   themeColors,
   scale = 1,
+  question = "",
+  questionHidden = false,
 }: GuideScreenProps) {
   const firstHexData = HEXAGRAM_DATA[firstHexNumber];
   const secondHexData = HEXAGRAM_DATA[secondHexNumber];
@@ -147,6 +153,25 @@ export default function GuideScreen({
       gap="gap-[44px]"
       onUserGuide={onUserGuide}
     >
+      {question.trim() && (
+        <>
+          <p
+            className="w-full font-['Silkscreen',monospace] font-medium text-justify tracking-[1.44px] leading-[1.25] -mt-[16px] break-words"
+            style={{ color: themeColors.text, fontSize: "20px" }}
+          >
+            &gt; "{questionHidden ? maskQuestion(question) : question.trim()}"
+          </p>
+          <AiReadingCard
+            question={question.trim()}
+            questionHidden={questionHidden}
+            firstHexNumber={firstHexNumber}
+            secondHexNumber={secondHexNumber}
+            changingLines={changingLines}
+            themeColors={themeColors}
+          />
+        </>
+      )}
+
       {/* First Hexagram */}
       <div className="flex flex-col items-center justify-center shrink-0 w-full">
         <HexagramSymbol

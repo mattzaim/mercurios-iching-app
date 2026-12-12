@@ -4,6 +4,7 @@ import { THEME_COLORS } from "../theme-config";
 import { PrimaryButton, GhostButton } from "./Buttons";
 import ThemeToggle from "./ThemeToggle";
 import ScaledScreenLayout from "./ScaledScreenLayout";
+import QuestionInput from "./QuestionInput";
 
 interface Line {
   value: number;
@@ -16,9 +17,13 @@ interface CastingScreenProps {
   scale: number;
   onReading: (firstHex: Hexagram, secondHex: Hexagram, changingLines: number[]) => void;
   onUserGuide: () => void;
+  question: string;
+  setQuestion: (q: string) => void;
+  questionHidden: boolean;
+  setQuestionHidden: (h: boolean) => void;
 }
 
-export default function CastingScreen({ theme, setTheme, scale, onReading, onUserGuide }: CastingScreenProps) {
+export default function CastingScreen({ theme, setTheme, scale, onReading, onUserGuide, question, setQuestion, questionHidden, setQuestionHidden }: CastingScreenProps) {
   const [lines, setLines] = useState<(Line | null)[]>([null, null, null, null, null, null]);
   const [changingLines, setChangingLines] = useState<number[]>([]);
   const [castCount, setCastCount] = useState<number>(0);
@@ -87,6 +92,8 @@ export default function CastingScreen({ theme, setTheme, scale, onReading, onUse
     setCastCount(0);
     setFirstHex(null);
     setSecondHex(null);
+    setQuestion("");
+    setQuestionHidden(false);
   };
 
   const renderLine = (index: number) => {
@@ -143,8 +150,20 @@ export default function CastingScreen({ theme, setTheme, scale, onReading, onUse
     <ScaledScreenLayout
       scale={scale}
       backgroundColor={THEME_COLORS[theme].bg}
-      gap={48}
+      gap={40}
     >
+      {/* === SEC0: question === */}
+      <div>
+        <QuestionInput
+          question={question}
+          setQuestion={setQuestion}
+          hidden={questionHidden}
+          setHidden={setQuestionHidden}
+          theme={theme}
+          themeColors={THEME_COLORS[theme]}
+        />
+      </div>
+
       {/* === SEC1: comp1 + comp2 === */}
       <div className="flex flex-col items-center" style={{ gap: '44px' }}>
         <div
