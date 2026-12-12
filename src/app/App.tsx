@@ -124,6 +124,8 @@ function App() {
         onRedo={resetFromGuide}
         onUserGuide={() => { userGuideReturnScreen.current = "guide"; setCurrentScreen("userguide"); }}
         question={question}
+        setQuestion={setQuestion}
+        setQuestionHidden={setQuestionHidden}
         questionHidden={questionHidden}
         theme={theme}
         setTheme={setThemeByUser}

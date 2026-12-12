@@ -7,11 +7,14 @@ interface QuestionInputProps {
   setHidden: (h: boolean) => void;
   theme: "dark" | "light";
   themeColors: ThemeColors;
+  width?: string;
+  autoFocus?: boolean;
+  onSubmit?: () => void; // called on Enter or when focus leaves the field
 }
 
 export const maskQuestion = (q: string) => "?".repeat(q.length);
 
-export default function QuestionInput({ question, setQuestion, hidden, setHidden, theme, themeColors }: QuestionInputProps) {
+export default function QuestionInput({ question, setQuestion, hidden, setHidden, theme, themeColors, width = "256px", autoFocus, onSubmit }: QuestionInputProps) {
   const border = theme === "dark" ? "rgba(255,255,255,0.35)" : themeColors.lineEmpty;
   const masked = hidden && question.length > 0;
 
@@ -24,13 +27,20 @@ export default function QuestionInput({ question, setQuestion, hidden, setHidden
   };
 
   return (
-    <div className="relative shrink-0" style={{ width: "256px" }}>
+    <div
+      className="relative shrink-0"
+      style={{ width }}
+      onBlur={(e) => {
+        if (onSubmit && !e.currentTarget.contains(e.relatedTarget as Node | null)) onSubmit();
+      }}
+    >
       <style>{`.question-input::placeholder{color:${themeColors.textSecondary}}`}</style>
       <input
         className="question-input w-full font-['Silkscreen',monospace] text-center bg-transparent outline-none focus:outline-2 focus:outline-offset-2"
         aria-label="Question"
         placeholder="Ask I Ching..."
         value={masked ? maskQuestion(question) : question}
+        autoFocus={autoFocus}
         onChange={(e) => handleChange(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === "Enter" && !e.nativeEvent.isComposing) {
