@@ -84,7 +84,7 @@ export default function AiReadingCard({ question, questionHidden = false, firstH
       </p>
 
       <div className={label} style={{ fontSize: "11px", letterSpacing: "1px", color: themeColors.text }}>
-        AI READING BASED ON "CURIOUS" BOOK OF CHANGES
+        AI READING BASED ON CURIOUS BOOK OF CHANGES
       </div>
     </section>
   );
