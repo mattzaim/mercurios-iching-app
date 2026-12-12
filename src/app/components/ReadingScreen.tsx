@@ -3,6 +3,7 @@ import { type ThemeColors } from "../theme-config";
 import ReadingLayout from "./ReadingLayout";
 import { PrimaryButton, GhostButton } from "./Buttons";
 import { maskQuestion } from "./QuestionInput";
+import useEnterKey from "./useEnterKey";
 
 interface ReadingScreenProps {
   firstHexNumber: number;
@@ -89,6 +90,7 @@ export default function ReadingScreen({
   question = "",
   questionHidden = false,
 }: ReadingScreenProps) {
+  useEnterKey(onGuide);
   const firstHexData = HEXAGRAM_DATA[firstHexNumber];
   const secondHexData = HEXAGRAM_DATA[secondHexNumber];
 

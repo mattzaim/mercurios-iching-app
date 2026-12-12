@@ -5,6 +5,7 @@ import ReadingLayout from "./ReadingLayout";
 import { PrimaryButton } from "./Buttons";
 import { maskQuestion } from "./QuestionInput";
 import AiReadingCard from "./AiReadingCard";
+import useEnterKey from "./useEnterKey";
 
 interface GuideScreenProps {
   firstHexNumber: number;
@@ -136,6 +137,7 @@ export default function GuideScreen({
   question = "",
   questionHidden = false,
 }: GuideScreenProps) {
+  useEnterKey(onRedo);
   const firstHexData = HEXAGRAM_DATA[firstHexNumber];
   const secondHexData = HEXAGRAM_DATA[secondHexNumber];
 

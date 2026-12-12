@@ -5,6 +5,7 @@ import { PrimaryButton, GhostButton } from "./Buttons";
 import ThemeToggle from "./ThemeToggle";
 import ScaledScreenLayout from "./ScaledScreenLayout";
 import QuestionInput from "./QuestionInput";
+import useEnterKey from "./useEnterKey";
 
 interface Line {
   value: number;
@@ -85,6 +86,9 @@ export default function CastingScreen({ theme, setTheme, scale, onReading, onUse
       setSecondHex(second);
     }
   };
+
+  const primaryAction = () => castCount >= 6 ? onReading(firstHex!, secondHex!, changingLines) : castLine();
+  useEnterKey(primaryAction);
 
   const reset = () => {
     setLines([null, null, null, null, null, null]);
@@ -261,7 +265,7 @@ export default function CastingScreen({ theme, setTheme, scale, onReading, onUse
       >
         <div className="flex-1 flex items-center w-full">
           <PrimaryButton
-            onClick={() => castCount >= 6 ? onReading(firstHex!, secondHex!, changingLines) : castLine()}
+            onClick={primaryAction}
             label={castCount >= 6 ? "READ" : "CAST"}
             themeColors={THEME_COLORS[theme]}
           />

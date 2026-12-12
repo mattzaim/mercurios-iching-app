@@ -32,6 +32,12 @@ export default function QuestionInput({ question, setQuestion, hidden, setHidden
         placeholder="Ask I Ching..."
         value={masked ? maskQuestion(question) : question}
         onChange={(e) => handleChange(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+            e.preventDefault();
+            e.currentTarget.blur();
+          }
+        }}
         autoComplete="on"
         autoCorrect="on"
         spellCheck={true}        style={{
