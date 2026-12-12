@@ -2,7 +2,7 @@
 // Writes a short AI reading for a cast, using Google's Gemini API.
 // Needs GEMINI_API_KEY (free key from https://aistudio.google.com/apikey).
 // Optional GEMINI_MODEL to override the default model.
-import { HEXAGRAM_DATA } from "../src/app/hexagram-data";
+import { HEXAGRAM_DATA } from "../src/app/hexagram-data.js";
 
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 const MAX_QUESTION = 300;
