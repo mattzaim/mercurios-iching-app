@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { type ThemeColors } from "../theme-config";
 
 interface AiReadingCardProps {
@@ -21,6 +21,9 @@ export default function AiReadingCard({ question, questionHidden = false, firstH
   const [state, setState] = useState<State>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
   const linesKey = changingLines.join(".");
+  // Read at fetch time: toggling privacy alone does not ask the AI again.
+  const hiddenRef = useRef(questionHidden);
+  hiddenRef.current = questionHidden;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -28,7 +31,7 @@ export default function AiReadingCard({ question, questionHidden = false, firstH
     fetch("/api/reading", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question, private: questionHidden, firstHex: firstHexNumber, secondHex: secondHexNumber, changingLines }),
+      body: JSON.stringify({ question, private: hiddenRef.current, firstHex: firstHexNumber, secondHex: secondHexNumber, changingLines }),
       signal: controller.signal,
     })
       .then(async (res) => {
@@ -42,7 +45,7 @@ export default function AiReadingCard({ question, questionHidden = false, firstH
       });
     return () => controller.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [question, questionHidden, firstHexNumber, secondHexNumber, linesKey, attempt]);
+  }, [question, firstHexNumber, secondHexNumber, linesKey, attempt]);
 
   const label = "font-['Silkscreen',monospace]";
   const hexes = changingLines.length > 0 ? `#${pad(firstHexNumber)} → #${pad(secondHexNumber)}` : `#${pad(firstHexNumber)}`;

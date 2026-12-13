@@ -64,6 +64,8 @@ export default function QuestionInput({ question, setQuestion, hidden, setHidden
       />
       <button
         type="button"
+        onPointerDown={(e) => e.preventDefault()}
+        onMouseDown={(e) => e.preventDefault()}
         onClick={() => setHidden(!hidden)}
         aria-label={hidden ? "Show question" : "Hide question"}
         aria-pressed={hidden}
