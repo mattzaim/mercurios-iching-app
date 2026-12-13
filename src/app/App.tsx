@@ -9,6 +9,15 @@ import Footer from "./components/Footer";
 import TipScreen from "./components/TipScreen";
 import ThanksScreen from "./components/ThanksScreen";
 import UserGuideScreen from "./components/UserGuideScreen";
+import { clearReadings } from "./components/AiReadingCard";
+import DesktopScreen, { FRAME_W, FRAME_H, type Line } from "./components/DesktopScreen";
+
+// Wide landscape windows get the two-column desktop layout.
+// Mouse/trackpad + landscape window. Browser zoom changes innerWidth, so a pixel cutoff
+// would flip to the mobile layout when zooming in; pointer type and orientation do not.
+const isDesktopViewport = () =>
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches && window.innerWidth > window.innerHeight;
+const EMPTY_LINES: (Line | null)[] = [null, null, null, null, null, null];
 
 function App() {
   const [currentScreen, setCurrentScreen] = useState<
@@ -32,6 +41,10 @@ function App() {
   const [secondHex, setSecondHex] = useState<Hexagram | null>(null);
   const [changingLines, setChangingLines] = useState<number[]>([]);
   const [scale, setScale] = useState(1);
+  const [desktop, setDesktop] = useState(isDesktopViewport);
+  const [desktopScale, setDesktopScale] = useState(1);
+  const [browserZoom, setBrowserZoom] = useState(1);
+  const [lines, setLines] = useState<(Line | null)[]>(EMPTY_LINES);
   const [question, setQuestion] = useState("");
   const [questionHidden, setQuestionHidden] = useState(false);
   const [hasTipped, setHasTipped] = useState(() => localStorage.getItem("hasTipped") === "1");
@@ -45,6 +58,11 @@ function App() {
       const w = window.visualViewport ? window.visualViewport.width : window.innerWidth;
       const s = Math.min(w / DESIGN_W, h / DESIGN_H) * (isIOS ? 0.95 : 1);
       setScale(s);
+      setDesktop(isDesktopViewport());
+      setDesktopScale(Math.min(window.innerWidth / FRAME_W, window.innerHeight / FRAME_H));
+      // Browser zoom: outerWidth is not affected by zoom, innerWidth is. Snap to 5% steps.
+      const z = Math.round((window.outerWidth / window.innerWidth) * 20) / 20;
+      setBrowserZoom(Math.min(3, Math.max(0.5, z)));
     };
     update();
     window.addEventListener('resize', update);
@@ -92,9 +110,11 @@ function App() {
   };
 
   const reset = () => {
+    clearReadings();
     setFirstHex(null);
     setSecondHex(null);
     setChangingLines([]);
+    setLines(EMPTY_LINES);
     setQuestion("");
     setQuestionHidden(false);
     tipReturnScreen.current = "casting";
@@ -103,15 +123,58 @@ function App() {
     setCurrentScreen(showTip ? "tip" : "casting");
   };
 
-  const resetFromGuide = () => {
+  const restart = () => {
+    clearReadings();
     setFirstHex(null);
     setSecondHex(null);
     setChangingLines([]);
+    setLines(EMPTY_LINES);
+    setQuestion("");
+    setQuestionHidden(false);
+    tipReturnScreen.current = "casting";
+    redoCount.current = 0;
+    setCurrentScreen("landing");
+  };
+
+  const resetFromGuide = () => {
+    clearReadings();
+    setFirstHex(null);
+    setSecondHex(null);
+    setChangingLines([]);
+    setLines(EMPTY_LINES);
     setQuestion("");
     setQuestionHidden(false);
     tipReturnScreen.current = "casting";
     setCurrentScreen(!hasTipped ? "tip" : "casting");
   };
+
+  if (desktop && (currentScreen === "casting" || currentScreen === "reading" || currentScreen === "guide")) {
+    return (
+      <DesktopScreen
+        onRestart={restart}
+        lines={lines}
+        setLines={setLines}
+        firstHex={firstHex}
+        secondHex={secondHex}
+        changingLines={changingLines}
+        onCastComplete={(first, second, changing) => { setFirstHex(first); setSecondHex(second); setChangingLines(changing); }}
+        stage={currentScreen === "guide" && firstHex ? "guide" : firstHex ? "read" : "cast"}
+        onGuide={() => { tipReturnScreen.current = "guide"; setCurrentScreen("guide"); }}
+        onReset={reset}
+        onRedo={resetFromGuide}
+        onUserGuide={() => { userGuideReturnScreen.current = currentScreen as "casting" | "reading" | "guide"; setCurrentScreen("userguide"); }}
+        question={question}
+        setQuestion={setQuestion}
+        questionHidden={questionHidden}
+        setQuestionHidden={setQuestionHidden}
+        theme={theme}
+        setTheme={setThemeByUser}
+        themeColors={THEME_COLORS[theme]}
+        scale={desktopScale}
+        textZoom={browserZoom}
+      />
+    );
+  }
 
   if (currentScreen === "guide" && firstHex && secondHex) {
     return (

@@ -8,6 +8,7 @@ interface AiReadingCardProps {
   secondHexNumber: number;
   changingLines: number[];
   themeColors: ThemeColors;
+  bodySize?: number;
 }
 
 type State =
@@ -17,7 +18,29 @@ type State =
 
 const pad = (n: number) => n.toString().padStart(2, "0");
 
-export default function AiReadingCard({ question, questionHidden = false, firstHexNumber, secondHexNumber, changingLines, themeColors }: AiReadingCardProps) {
+// Readings shared across mounts: switching between the desktop and mobile layouts remounts this
+// card, and must not ask the AI again. Requests are not aborted, so a reading in flight is reused.
+const readings = new Map<string, Promise<string>>();
+const settled = new WeakMap<Promise<string>, string>();
+
+/** Forget readings when a new cast starts, so the same cast again gets a fresh reading. */
+export const clearReadings = () => readings.clear();
+
+function fetchReading(question: string, isPrivate: boolean, firstHex: number, secondHex: number, changingLines: number[]): Promise<string> {
+  const p = fetch("/api/reading", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ question, private: isPrivate, firstHex, secondHex, changingLines }),
+  }).then(async (res) => {
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.reading) throw new Error(data.error || "The oracle is silent");
+    return data.reading as string;
+  });
+  p.then((text) => settled.set(p, text), () => {});
+  return p;
+}
+
+export default function AiReadingCard({ question, questionHidden = false, firstHexNumber, secondHexNumber, changingLines, themeColors, bodySize = 18 }: AiReadingCardProps) {
   const [state, setState] = useState<State>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
   const linesKey = changingLines.join(".");
@@ -26,24 +49,21 @@ export default function AiReadingCard({ question, questionHidden = false, firstH
   hiddenRef.current = questionHidden;
 
   useEffect(() => {
-    const controller = new AbortController();
-    setState({ status: "loading" });
-    fetch("/api/reading", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question, private: hiddenRef.current, firstHex: firstHexNumber, secondHex: secondHexNumber, changingLines }),
-      signal: controller.signal,
-    })
-      .then(async (res) => {
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.reading) throw new Error(data.error || "The oracle is silent");
-        setState({ status: "done", text: data.reading });
-      })
-      .catch((e) => {
-        if (controller.signal.aborted) return;
-        setState({ status: "error", message: e instanceof Error ? e.message : "The oracle is silent" });
-      });
-    return () => controller.abort();
+    let active = true;
+    const key = JSON.stringify([question, firstHexNumber, secondHexNumber, linesKey]);
+    if (attempt > 0) readings.delete(key); // "try again" asks for a new reading
+    let request = readings.get(key);
+    if (!request) {
+      request = fetchReading(question, hiddenRef.current, firstHexNumber, secondHexNumber, changingLines);
+      readings.set(key, request);
+      request.catch(() => readings.delete(key)); // failures are not kept
+    }
+    const cached = settled.get(request);
+    setState(cached !== undefined ? { status: "done", text: cached } : { status: "loading" });
+    request
+      .then((text) => { if (active) setState({ status: "done", text }); })
+      .catch((e) => { if (active) setState({ status: "error", message: e instanceof Error ? e.message : "The oracle is silent" }); });
+    return () => { active = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [question, firstHexNumber, secondHexNumber, linesKey, attempt]);
 
@@ -67,7 +87,7 @@ export default function AiReadingCard({ question, questionHidden = false, firstH
         role="status"
         aria-live="polite"
         className="m-0 font-['AncientComputerCode',monospace] font-medium text-justify leading-[1.5]"
-        style={{ fontSize: "18px", color: themeColors.text }}
+        style={{ fontSize: `${bodySize}px`, color: themeColors.text }}
       >
         {state.status === "loading" && <span className="ai-cursor" aria-label="Reading the cast">▌</span>}
         {state.status === "done" && state.text}

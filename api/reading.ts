@@ -6,11 +6,9 @@ import { HEXAGRAM_DATA } from "../src/app/hexagram-data.js";
 
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 const MAX_QUESTION = 300;
-const MAX_CHARS = 360;
-const MAX_WORDS = 66;
+const MAX_CHARS = 480;
+const MAX_WORDS = 90;
 
-// Always one paragraph, at most MAX_WORDS words and MAX_CHARS characters.
-// Cut at the last full sentence that fits; else at a word, with an ellipsis.
 // A reading never opens with a question: drop an opening question, which is the model echoing
 // the person's question ("Why not push forward? Because…" → "Because…").
 function stripEcho(reading: string): string {
@@ -20,15 +18,20 @@ function stripEcho(reading: string): string {
   return rest ? rest[0].toUpperCase() + rest.slice(1) : reading;
 }
 
+// Always one paragraph that ends on a full sentence, never mid-sentence.
+// If it runs past MAX_WORDS / MAX_CHARS, keep the full sentences that fit.
+// Returns "" when no full sentence is left, so the caller retries.
+function lastSentence(text: string): string {
+  const m = text.match(/^[\s\S]*[.!?]["'”’)]?(?=\s|$)/);
+  return m ? m[0].trim() : "";
+}
+
 function limitReading(raw: string): string {
   let text = raw.replace(/[*_#`]/g, "").replace(/\s+/g, " ").trim();
-  const words = text.split(" ");
-  if (words.length <= MAX_WORDS && text.length <= MAX_CHARS) return text;
-  text = words.slice(0, MAX_WORDS).join(" ").slice(0, MAX_CHARS);
-  const sentenceEnd = Math.max(text.lastIndexOf(". "), text.lastIndexOf("! "), text.lastIndexOf("? "));
-  if (text.length > 0 && /[.!?]$/.test(text)) return text;
-  if (sentenceEnd > MAX_CHARS / 2) return text.slice(0, sentenceEnd + 1);
-  return text.slice(0, MAX_CHARS - 1).replace(/\s+\S*$/, "") + "…";
+  if (text.split(" ").length > MAX_WORDS || text.length > MAX_CHARS) {
+    text = text.split(" ").slice(0, MAX_WORDS).join(" ").slice(0, MAX_CHARS);
+  }
+  return lastSentence(text);
 }
 
 interface ReadingRequest {
@@ -180,7 +183,7 @@ export async function POST(request: Request): Promise<Response> {
   ].map((n) => n.toLowerCase());
   const usesTitles = (r: string) => (changes ? required.slice(-1) : required).every((n) => r.toLowerCase().includes(n));
 
-  // Up to 2 tries: retry once if Google is busy (503) or the reading misses the required title.
+  // Up to 2 tries: retry once if Google is busy (503), the reading was cut off, or it misses the required title.
   let reading = "";
   for (let attempt = 0; attempt < 2; attempt++) {
     const res = await fetch(
@@ -191,7 +194,8 @@ export async function POST(request: Request): Promise<Response> {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYSTEM }] },
           contents: [{ role: "user", parts: [{ text: buildPrompt(input) }] }],
-          generationConfig: { temperature: 0.8, maxOutputTokens: 1024 },
+          // Room for the model's reasoning tokens too, so the reading itself is not cut off.
+          generationConfig: { temperature: 0.8, maxOutputTokens: 2048 },
         }),
       }
     );
@@ -208,9 +212,11 @@ export async function POST(request: Request): Promise<Response> {
     const text: string = (data?.candidates?.[0]?.content?.parts ?? [])
       .map((p: { text?: string }) => p.text ?? "")
       .join("");
+    // A reading cut off by the token limit is trimmed to its last full sentence; retry once for a whole one.
+    const truncated = data?.candidates?.[0]?.finishReason === "MAX_TOKENS";
     const candidate = stripEcho(limitReading(text));
-    if (candidate) reading = candidate;
-    if (reading && usesTitles(reading)) break;
+    if (candidate && (!reading || !truncated)) reading = candidate;
+    if (reading && !truncated && usesTitles(reading)) break;
   }
   if (!reading) return Response.json({ error: "Empty reading" }, { status: 502 });
 

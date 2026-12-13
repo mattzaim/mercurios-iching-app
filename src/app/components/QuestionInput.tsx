@@ -10,12 +10,18 @@ interface QuestionInputProps {
   width?: string;
   autoFocus?: boolean;
   onSubmit?: () => void; // called on Enter or when focus leaves the field
+  placeholder?: string;
+  // Desktop field (design B2): 5px dashed border. "strong" before casting, "soft" on the reading/guide.
+  desktop?: "strong" | "soft";
 }
 
 export const maskQuestion = (q: string) => "?".repeat(q.length);
 
-export default function QuestionInput({ question, setQuestion, hidden, setHidden, theme, themeColors, width = "256px", autoFocus, onSubmit }: QuestionInputProps) {
-  const border = theme === "dark" ? "rgba(255,255,255,0.35)" : themeColors.lineEmpty;
+export default function QuestionInput({ question, setQuestion, hidden, setHidden, theme, themeColors, width = "256px", autoFocus, onSubmit, placeholder = "Ask I Ching...", desktop }: QuestionInputProps) {
+  const soft = theme === "dark" ? "rgba(255,255,255,0.35)" : themeColors.lineEmpty;
+  const border = desktop === "strong" ? themeColors.text : soft;
+  const phColor = desktop === "strong" ? themeColors.text : desktop === "soft" ? themeColors.textInactive : themeColors.textSecondary;
+  const phClass = `question-input-${desktop ?? "mobile"}`;
   const masked = hidden && question.length > 0;
 
   // While hidden, the field shows one "?" per letter; map edits back to the real text.
@@ -34,11 +40,11 @@ export default function QuestionInput({ question, setQuestion, hidden, setHidden
         if (onSubmit && !e.currentTarget.contains(e.relatedTarget as Node | null)) onSubmit();
       }}
     >
-      <style>{`.question-input::placeholder{color:${themeColors.textSecondary}}`}</style>
+      <style>{`.${phClass}::placeholder{color:${phColor}}`}</style>
       <input
-        className="question-input w-full font-['Silkscreen',monospace] text-center bg-transparent outline-none focus:outline-2 focus:outline-offset-2"
+        className={`${phClass} w-full font-['Silkscreen',monospace] text-center bg-transparent outline-none focus:outline-2 focus:outline-offset-2`}
         aria-label="Question"
-        placeholder="Ask I Ching..."
+        placeholder={placeholder}
         value={masked ? maskQuestion(question) : question}
         autoFocus={autoFocus}
         onChange={(e) => handleChange(e.target.value)}
@@ -51,13 +57,13 @@ export default function QuestionInput({ question, setQuestion, hidden, setHidden
         autoComplete="on"
         autoCorrect="on"
         spellCheck={true}        style={{
-          minHeight: "44px",
-          border: `2px dashed ${border}`,
+          minHeight: desktop ? "48px" : "44px",
+          border: `${desktop ? 5 : 2}px dashed ${border}`,
           borderRadius: "9px",
           color: themeColors.text,
           fontSize: "20px",
           letterSpacing: "1.44px",
-          padding: "6px 40px 6px 12px",
+          padding: desktop ? "8px 48px 8px 16px" : "6px 40px 6px 12px",
           boxSizing: "border-box",
           textOverflow: "ellipsis",
         }}
@@ -69,8 +75,8 @@ export default function QuestionInput({ question, setQuestion, hidden, setHidden
         onClick={() => setHidden(!hidden)}
         aria-label={hidden ? "Show question" : "Hide question"}
         aria-pressed={hidden}
-        className="absolute top-0 right-[2px] flex items-center justify-center cursor-pointer opacity-70 focus:outline-2 focus:opacity-100"
-        style={{ width: "36px", height: "44px", color: themeColors.themeToggle }}
+        className="absolute flex items-center justify-center cursor-pointer opacity-70 focus:outline-2 focus:opacity-100"
+        style={{ top: desktop ? "2px" : 0, right: desktop ? "4px" : "2px", width: desktop === "strong" ? "60px" : "36px", height: "44px", color: themeColors.themeToggle }}
       >
         <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter">
           <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
