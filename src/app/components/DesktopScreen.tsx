@@ -147,6 +147,17 @@ export default function DesktopScreen(p: DesktopScreenProps) {
   const refCode = done
     ? changingLines.length ? `H${firstHex!.number}.${changingLines.join(".")}-H${secondHex!.number}` : `H${firstHex!.number}UC`
     : "H?.?-H?";
+  const [copied, setCopied] = useState(false);
+  const copyCode = () => {
+    const done_ = () => { setCopied(true); setTimeout(() => setCopied(false), 1500); };
+    (navigator.clipboard ? navigator.clipboard.writeText(refCode) : Promise.reject()).then(done_, () => {
+      // Fallback for browsers without the async clipboard (same as mobile).
+      const t = document.createElement("textarea");
+      t.value = refCode; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { if (document.execCommand("copy")) done_(); } finally { document.body.removeChild(t); }
+    });
+  };
   const binOf = (hex: Hexagram) => Object.entries(HEXAGRAMS).find(([, h]) => h.number === hex.number)?.[0] ?? "";
 
   const renderLine = (line: Line | null) => {
@@ -174,7 +185,7 @@ export default function DesktopScreen(p: DesktopScreenProps) {
       themeColors={c}
       width="100%"
       autoFocus={editing}
-      placeholder="TYPE YOUR QUESTION HERE..."
+      placeholder="ASK AI: TYPE YOUR QUESTION HERE..."
       desktop={stage === "cast" ? "strong" : "soft"}
       onSubmit={commit}
     />
@@ -337,17 +348,20 @@ export default function DesktopScreen(p: DesktopScreenProps) {
           </div>
 
           {/* Reading code, centred under the right column */}
-          <div
-            aria-label="Reading code"
-            className="absolute flex items-center justify-center font-['Silkscreen',monospace] pointer-events-none"
+          {/* Reading code: click to copy, like on mobile. Only once cast. */}
+          <button
+            onClick={copyCode}
+            disabled={!done}
+            aria-label="Copy reference code"
+            className="absolute flex items-center justify-center font-['Silkscreen',monospace] cursor-pointer disabled:cursor-default focus-visible:outline-2"
             style={{ left: 526, bottom: 31, width: 870, height: 17, fontSize: 20, letterSpacing: "1.44px", color: c.textSecondary }}
           >
-            {refCode}
-          </div>
+            <span role="status" aria-live="polite">{copied ? "CODE COPIED ✓" : refCode}</span>
+          </button>
 
       </div>
       {/* Text size, vertical: up larger, Aa reset, down smaller. Same effect as browser zoom, on the right column only. */}
-      <div role="group" aria-label="Text size" className="fixed flex flex-col-reverse items-center" style={{ zIndex: 10, zoom: 1 / p.textZoom, right: 12, top: "50%", transform: "translateY(-50%)", gap: 6, color: c.themeToggle }}>
+      <div role="group" aria-label="Text size" className="fixed flex flex-col-reverse items-center" style={{ zIndex: 10, zoom: 1 / p.textZoom, right: 2, top: "50%", transform: "translateY(-50%)", gap: 6, color: c.themeToggle }}>
         <button
           onClick={() => changeTextScale(-0.1)}
           aria-label="Smaller text"

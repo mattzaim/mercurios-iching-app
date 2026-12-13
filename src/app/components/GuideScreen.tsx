@@ -3,7 +3,7 @@ import { HEXAGRAM_DATA } from "../hexagram-data";
 import { type ThemeColors } from "../theme-config";
 import ReadingLayout from "./ReadingLayout";
 import { PrimaryButton } from "./Buttons";
-import QuestionInput, { maskQuestion } from "./QuestionInput";
+import MobileQuestion from "./MobileQuestion";
 import AiReadingCard from "./AiReadingCard";
 import useEnterKey from "./useEnterKey";
 
@@ -141,15 +141,6 @@ export default function GuideScreen({
   setQuestion,
   setQuestionHidden,
 }: GuideScreenProps) {
-  // Tap the question to edit it; the AI reading reloads for the new question.
-  const [editing, setEditing] = React.useState(false);
-  const [draft, setDraft] = React.useState(question);
-  const startEditing = () => { setDraft(question); setEditing(true); };
-  const finishEditing = () => {
-    setEditing(false);
-    const next = draft.trim();
-    if (next && next !== question.trim()) setQuestion?.(next);
-  };
   useEnterKey(onRedo);
   const firstHexData = HEXAGRAM_DATA[firstHexNumber];
   const secondHexData = HEXAGRAM_DATA[secondHexNumber];
@@ -168,33 +159,11 @@ export default function GuideScreen({
       gap="gap-[44px]"
       onUserGuide={onUserGuide}
     >
+      {setQuestion && setQuestionHidden && (
+        <MobileQuestion question={question} setQuestion={setQuestion} hidden={questionHidden} setHidden={setQuestionHidden} theme={theme} themeColors={themeColors} />
+      )}
       {question.trim() && (
         <>
-          {editing ? (
-            <div className="w-full -mt-[16px]">
-              <QuestionInput
-                question={draft}
-                setQuestion={setDraft}
-                hidden={questionHidden}
-                setHidden={(h) => setQuestionHidden?.(h)}
-                theme={theme}
-                themeColors={themeColors}
-                width="100%"
-                autoFocus
-                onSubmit={finishEditing}
-              />
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={setQuestion ? startEditing : undefined}
-              aria-label="Edit question"
-              className="w-full font-['Silkscreen',monospace] font-medium text-justify tracking-[1.44px] leading-[1.25] -mt-[16px] break-words cursor-pointer focus:outline-2 focus:outline-offset-2"
-              style={{ color: themeColors.text, fontSize: "20px", minHeight: "44px" }}
-            >
-              &gt; "{questionHidden ? maskQuestion(question) : question.trim()}"
-            </button>
-          )}
           <AiReadingCard
             question={question.trim()}
             questionHidden={questionHidden}

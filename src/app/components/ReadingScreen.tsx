@@ -2,7 +2,7 @@ import { HEXAGRAM_DATA } from "../hexagram-data";
 import { type ThemeColors } from "../theme-config";
 import ReadingLayout from "./ReadingLayout";
 import { PrimaryButton, GhostButton } from "./Buttons";
-import { maskQuestion } from "./QuestionInput";
+import MobileQuestion from "./MobileQuestion";
 import useEnterKey from "./useEnterKey";
 
 interface ReadingScreenProps {
@@ -20,6 +20,8 @@ interface ReadingScreenProps {
   scale?: number;
   question?: string;
   questionHidden?: boolean;
+  setQuestion?: (q: string) => void;
+  setQuestionHidden?: (h: boolean) => void;
 }
 
 function HexagramSymbol({
@@ -89,6 +91,8 @@ export default function ReadingScreen({
   scale = 1,
   question = "",
   questionHidden = false,
+  setQuestion,
+  setQuestionHidden,
 }: ReadingScreenProps) {
   useEnterKey(onGuide);
   const firstHexData = HEXAGRAM_DATA[firstHexNumber];
@@ -108,13 +112,8 @@ export default function ReadingScreen({
       gap="gap-[36px]"
       onUserGuide={onUserGuide}
     >
-      {question.trim() && (
-        <p
-          className="w-full font-['Silkscreen',monospace] font-medium text-justify tracking-[1.44px] leading-[1.25] -mt-[16px] break-words"
-          style={{ color: themeColors.text, fontSize: "20px" }}
-        >
-          &gt; "{questionHidden ? maskQuestion(question) : question.trim()}"
-        </p>
+      {setQuestion && setQuestionHidden && (
+        <MobileQuestion question={question} setQuestion={setQuestion} hidden={questionHidden} setHidden={setQuestionHidden} theme={theme} themeColors={themeColors} />
       )}
 
 

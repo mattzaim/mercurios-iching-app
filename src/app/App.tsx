@@ -157,7 +157,7 @@ function App() {
         firstHex={firstHex}
         secondHex={secondHex}
         changingLines={changingLines}
-        onCastComplete={(first, second, changing) => { setFirstHex(first); setSecondHex(second); setChangingLines(changing); }}
+        onCastComplete={(first, second, changing) => { setFirstHex(first); setSecondHex(second); setChangingLines(changing); setCurrentScreen("reading"); }}
         stage={currentScreen === "guide" && firstHex ? "guide" : firstHex ? "read" : "cast"}
         onGuide={() => { tipReturnScreen.current = "guide"; setCurrentScreen("guide"); }}
         onReset={reset}
@@ -211,6 +211,8 @@ function App() {
         onUserGuide={() => { userGuideReturnScreen.current = "reading"; setCurrentScreen("userguide"); }}
         question={question}
         questionHidden={questionHidden}
+        setQuestion={setQuestion}
+        setQuestionHidden={setQuestionHidden}
         theme={theme}
         setTheme={setThemeByUser}
         themeColors={THEME_COLORS[theme]}
@@ -268,6 +270,10 @@ function App() {
       setQuestion={setQuestion}
       questionHidden={questionHidden}
       setQuestionHidden={setQuestionHidden}
+      lines={lines}
+      setLines={setLines}
+      onCastComplete={(first, second, changing) => { setFirstHex(first); setSecondHex(second); setChangingLines(changing); }}
+      onClear={() => { clearReadings(); setLines(EMPTY_LINES); setFirstHex(null); setSecondHex(null); setChangingLines([]); }}
     />
   );
 }

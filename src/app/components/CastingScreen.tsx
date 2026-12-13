@@ -22,14 +22,21 @@ interface CastingScreenProps {
   setQuestion: (q: string) => void;
   questionHidden: boolean;
   setQuestionHidden: (h: boolean) => void;
+  // Cast lines live in App, so the desktop and mobile layouts show the same cast.
+  lines: (Line | null)[];
+  setLines: (lines: (Line | null)[]) => void;
+  onCastComplete: (firstHex: Hexagram, secondHex: Hexagram, changingLines: number[]) => void;
+  onClear: () => void;
 }
 
-export default function CastingScreen({ theme, setTheme, scale, onReading, onUserGuide, question, setQuestion, questionHidden, setQuestionHidden }: CastingScreenProps) {
-  const [lines, setLines] = useState<(Line | null)[]>([null, null, null, null, null, null]);
-  const [changingLines, setChangingLines] = useState<number[]>([]);
-  const [castCount, setCastCount] = useState<number>(0);
-  const [firstHex, setFirstHex] = useState<Hexagram | null>(null);
-  const [secondHex, setSecondHex] = useState<Hexagram | null>(null);
+export default function CastingScreen({ theme, setTheme, scale, onReading, onUserGuide, question, setQuestion, questionHidden, setQuestionHidden, lines, setLines, onCastComplete, onClear }: CastingScreenProps) {
+  const castCount = lines.filter(Boolean).length;
+  const changingLines = lines.flatMap((l, i) => (l?.changing ? [i + 1] : []));
+  const done = castCount === 6;
+  const firstHex: Hexagram | null = done ? HEXAGRAMS[lines.map((l) => l!.value).join("")] : null;
+  const secondHex: Hexagram | null = done
+    ? HEXAGRAMS[lines.map((l) => (l!.changing ? 1 - l!.value : l!.value)).join("")]
+    : null;
   const [flipState, setFlipState] = useState<boolean>(false);
 
   useEffect(() => {
@@ -64,26 +71,12 @@ export default function CastingScreen({ theme, setTheme, scale, onReading, onUse
 
     const newLines = [...lines];
     newLines[castCount] = { value: lineValue, changing: isChanging };
-
-    const lineNumber = castCount + 1;
-    const newChangingLines = isChanging ? [...changingLines, lineNumber] : changingLines;
-    const newCastCount = castCount + 1;
-
     setLines(newLines);
-    setChangingLines(newChangingLines);
-    setCastCount(newCastCount);
 
-    if (newCastCount === 6) {
-      const hexString = newLines.map((l) => l?.value ?? 0).join("");
-      const first = HEXAGRAMS[hexString];
-
-      const transformedLines = newLines.map((l, i) =>
-        l && newChangingLines.includes(i + 1) ? (l.value === 1 ? 0 : 1) : (l?.value ?? 0)
-      );
-      const second = HEXAGRAMS[transformedLines.join("")];
-
-      setFirstHex(first);
-      setSecondHex(second);
+    if (castCount + 1 === 6) {
+      const first = HEXAGRAMS[newLines.map((l) => l!.value).join("")];
+      const second = HEXAGRAMS[newLines.map((l) => (l!.changing ? 1 - l!.value : l!.value)).join("")];
+      onCastComplete(first, second, newLines.flatMap((l, i) => (l!.changing ? [i + 1] : [])));
     }
   };
 
@@ -91,11 +84,7 @@ export default function CastingScreen({ theme, setTheme, scale, onReading, onUse
   useEnterKey(primaryAction);
 
   const reset = () => {
-    setLines([null, null, null, null, null, null]);
-    setChangingLines([]);
-    setCastCount(0);
-    setFirstHex(null);
-    setSecondHex(null);
+    onClear();
     setQuestion("");
     setQuestionHidden(false);
   };

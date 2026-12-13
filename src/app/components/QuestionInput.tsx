@@ -17,10 +17,11 @@ interface QuestionInputProps {
 
 export const maskQuestion = (q: string) => "?".repeat(q.length);
 
-export default function QuestionInput({ question, setQuestion, hidden, setHidden, theme, themeColors, width = "256px", autoFocus, onSubmit, placeholder = "Ask I Ching...", desktop }: QuestionInputProps) {
+export default function QuestionInput({ question, setQuestion, hidden, setHidden, theme, themeColors, width = "256px", autoFocus, onSubmit, placeholder = "Type a question...", desktop }: QuestionInputProps) {
   const soft = theme === "dark" ? "rgba(255,255,255,0.35)" : themeColors.lineEmpty;
-  const border = desktop === "strong" ? themeColors.text : soft;
-  const phColor = desktop === "strong" ? themeColors.text : desktop === "soft" ? themeColors.textInactive : themeColors.textSecondary;
+  // Teal on the light theme for the main (before casting) field.
+  const border = desktop === "strong" ? (theme === "light" ? themeColors.highlight : themeColors.text) : soft;
+  const phColor = desktop === "strong" ? themeColors.text : desktop === "soft" ? themeColors.textInactive : theme === "light" ? themeColors.highlight : themeColors.textSecondary;
   const phClass = `question-input-${desktop ?? "mobile"}`;
   const masked = hidden && question.length > 0;
 
@@ -40,7 +41,7 @@ export default function QuestionInput({ question, setQuestion, hidden, setHidden
         if (onSubmit && !e.currentTarget.contains(e.relatedTarget as Node | null)) onSubmit();
       }}
     >
-      <style>{`.${phClass}::placeholder{color:${phColor}}`}</style>
+      <style>{`.${phClass}::placeholder{color:${phColor}${desktop ? "" : ";font-size:16px"}}${desktop !== "soft" ? `.${phClass}:focus::placeholder{color:transparent}` : ""}`}</style>
       <input
         className={`${phClass} w-full font-['Silkscreen',monospace] text-center bg-transparent outline-none focus:outline-2 focus:outline-offset-2`}
         aria-label="Question"
@@ -58,12 +59,15 @@ export default function QuestionInput({ question, setQuestion, hidden, setHidden
         autoCorrect="on"
         spellCheck={true}        style={{
           minHeight: desktop ? "48px" : "44px",
-          border: `${desktop ? 5 : 2}px dashed ${border}`,
+          border: `${desktop ? 5 : 3}px dashed ${border}`,
           borderRadius: "9px",
           color: themeColors.text,
           fontSize: "20px",
+          // Teal caret; on the dark theme the background is teal, so the caret follows the text there.
+          caretColor: theme === "light" ? "#389e96" : themeColors.text,
           letterSpacing: "1.44px",
-          padding: desktop ? "8px 48px 8px 16px" : "6px 40px 6px 12px",
+          // Mobile, empty: lift the smaller placeholder so it sits centred.
+          padding: desktop ? "8px 48px 8px 16px" : question ? "6px 40px 6px 12px" : "3px 40px 9px 12px",
           boxSizing: "border-box",
           textOverflow: "ellipsis",
         }}
