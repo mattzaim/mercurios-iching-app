@@ -23,7 +23,9 @@ export default function MobileQuestion({ question, setQuestion, hidden, setHidde
     if (next !== question.trim()) setQuestion(next);
   };
 
-  if (editing || !question.trim()) {
+  // No question: render nothing, so the screen keeps its original layout.
+  if (!question.trim() && !editing) return null;
+  if (editing) {
     return (
       <div className="w-full -mt-[16px]">
         <QuestionInput
@@ -45,8 +47,8 @@ export default function MobileQuestion({ question, setQuestion, hidden, setHidde
       type="button"
       onClick={() => setEditing(true)}
       aria-label="Edit question"
-      className="w-full font-['Silkscreen',monospace] font-medium text-justify tracking-[1.44px] leading-[1.25] -mt-[16px] break-words cursor-pointer focus:outline-2 focus:outline-offset-2"
-      style={{ color: themeColors.text, fontSize: "20px", minHeight: "44px" }}
+      className="block w-full p-0 m-0 bg-transparent border-0 font-['Silkscreen',monospace] font-medium text-justify tracking-[1.44px] leading-[1.25] -mt-[16px] break-words cursor-pointer focus:outline-2 focus:outline-offset-2"
+      style={{ color: themeColors.text, fontSize: "20px" }}
     >
       &gt; "{hidden ? maskQuestion(question) : question.trim()}"
     </button>
