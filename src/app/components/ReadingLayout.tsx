@@ -48,7 +48,7 @@ export default function ReadingLayout({
   return (
     <>
       <div
-        className="min-h-dvh flex items-stretch justify-center overflow-y-auto"
+        className="min-h-dvh flex items-stretch justify-center overflow-y-auto overflow-x-hidden"
         style={{
           backgroundColor: themeColors.bg,
           paddingLeft: "max(1rem, env(safe-area-inset-left))",
@@ -58,7 +58,7 @@ export default function ReadingLayout({
         }}
       >
         <div
-          className={`w-[90vw] md:w-[70vw] lg:w-[50vw] flex flex-col ${gap} items-center pb-[33px] pt-[45px] relative px-4 min-h-full`}
+          className={`w-[90vw] md:w-[70vw] lg:w-[50vw] flex flex-col ${gap} items-center pb-[33px] pt-[45px] relative px-4 min-h-full min-w-0 max-w-full`}
         >
           {/* Reference code — fixed top center */}
           <button

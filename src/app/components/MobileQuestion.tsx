@@ -42,15 +42,19 @@ export default function MobileQuestion({ question, setQuestion, hidden, setHidde
       </div>
     );
   }
+  // A paragraph, not a <button>: mobile Safari does not wrap long text inside buttons,
+  // which widened the page and made the browser zoom out.
   return (
-    <button
-      type="button"
+    <p
+      role="button"
+      tabIndex={0}
       onClick={() => setEditing(true)}
+      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setEditing(true); } }}
       aria-label="Edit question"
-      className="block w-full p-0 m-0 bg-transparent border-0 font-['Silkscreen',monospace] font-medium text-justify tracking-[1.44px] leading-[1.25] -mt-[16px] break-words cursor-pointer focus:outline-2 focus:outline-offset-2"
+      className="w-full min-w-0 font-['Silkscreen',monospace] font-medium text-justify tracking-[1.44px] leading-[1.25] -mt-[16px] break-words [overflow-wrap:anywhere] cursor-pointer focus:outline-2 focus:outline-offset-2"
       style={{ color: themeColors.text, fontSize: "20px" }}
     >
       &gt; "{hidden ? maskQuestion(question) : question.trim()}"
-    </button>
+    </p>
   );
 }
