@@ -16,7 +16,11 @@ import DesktopScreen, { FRAME_W, FRAME_H, type Line } from "./components/Desktop
 // Mouse/trackpad + landscape window. Browser zoom changes innerWidth, so a pixel cutoff
 // would flip to the mobile layout when zooming in; pointer type and orientation do not.
 const isDesktopViewport = () =>
-  window.matchMedia("(hover: hover) and (pointer: fine)").matches && window.innerWidth > window.innerHeight;
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+  window.innerWidth > window.innerHeight &&
+  // Phones and small tablets never get the desktop frame: screen size ignores browser zoom.
+  Math.min(window.screen.width, window.screen.height) >= 700 &&
+  Math.max(window.screen.width, window.screen.height) >= 1024;
 const EMPTY_LINES: (Line | null)[] = [null, null, null, null, null, null];
 
 function App() {
