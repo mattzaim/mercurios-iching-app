@@ -260,7 +260,7 @@ export default function DesktopScreen(p: DesktopScreenProps) {
             .rcol-scroll::-webkit-scrollbar-button { display: none; }
           `}</style>
           <div ref={rcol} className="rcol-scroll absolute overflow-y-auto overflow-x-hidden" style={{ left: 485, top: 48, width: 930, height: 796, ["--sb-thumb" as string]: c.lineEmpty, ["--sb-hover" as string]: c.textSecondary }}>
-            <div className="box-border flex flex-col mx-auto" style={{ maxWidth: 812 / (p.textZoom * textScale), padding: "0 56px 44px", gap: 30, zoom: p.textZoom * textScale }}>
+            <div className="box-border flex flex-col mx-auto" style={{ maxWidth: 812 / (p.textZoom * textScale), padding: `0 ${56 / (p.textZoom * textScale)}px 44px`, gap: 30, zoom: p.textZoom * textScale }}>
               {questionBlock}
 
               {stage === "cast" && (
