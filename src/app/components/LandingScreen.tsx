@@ -4,6 +4,9 @@ interface LandingScreenProps {
   onStart: () => void;
 }
 
+// Mouse or trackpad users click, touch users tap.
+const hasMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
 export default function LandingScreen({
   onStart,
 }: LandingScreenProps) {
@@ -132,7 +135,7 @@ export default function LandingScreen({
 
       {/* Hint text */}
       <p className="absolute bottom-8 font-['AncientComputerCode','Pixelify_Sans',monospace] font-normal text-[24px] md:text-[32px] lg:text-[40px] text-center text-white tracking-[1.08px] opacity-60 pointer-events-none select-none m-0">
-        *Tap anywhere to begin*
+        *{hasMouse ? "Click" : "Tap"} anywhere to begin*
       </p>
     </div>
   );
