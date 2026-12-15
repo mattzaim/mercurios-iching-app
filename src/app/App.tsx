@@ -256,7 +256,7 @@ function App() {
 
   if (currentScreen === "landing") {
     return (
-      <LandingScreen onStart={() => setCurrentScreen("casting")} />
+      <LandingScreen desktop={desktop} onStart={() => setCurrentScreen("casting")} />
     );
   }
 

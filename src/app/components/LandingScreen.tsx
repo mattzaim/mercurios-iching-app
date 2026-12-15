@@ -2,16 +2,12 @@ import { useState, useEffect, useRef } from "react";
 
 interface LandingScreenProps {
   onStart: () => void;
+  desktop: boolean;
 }
-
-// Mouse or trackpad users click, touch users tap. Some Android phones claim to have
-// a mouse, so phone-sized screens always say tap.
-const hasMouse =
-  window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
-  Math.min(window.screen.width, window.screen.height) >= 700;
 
 export default function LandingScreen({
   onStart,
+  desktop,
 }: LandingScreenProps) {
   const [binaryDigits, setBinaryDigits] = useState<string[]>([]);
   const digitsRef = useRef<string[]>([]);
@@ -138,7 +134,7 @@ export default function LandingScreen({
 
       {/* Hint text */}
       <p className="absolute bottom-8 font-['AncientComputerCode','Pixelify_Sans',monospace] font-normal text-[24px] md:text-[32px] lg:text-[40px] text-center text-white tracking-[1.08px] opacity-60 pointer-events-none select-none m-0">
-        *{hasMouse ? "Click" : "Tap"} anywhere to begin*
+        *{desktop ? "Click" : "Tap"} anywhere to begin*
       </p>
     </div>
   );
