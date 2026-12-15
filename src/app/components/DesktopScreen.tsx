@@ -274,7 +274,10 @@ export default function DesktopScreen(p: DesktopScreenProps) {
                   </p>
                   <HexRow symbol="䷁" top="#??" title="2nd HExagram" bottom="??????" c={c} ghost />
                   <p className={BODY} style={{ fontSize: 24, color: c.textSecondary }}>
-                    Changing lines transform into a new hexagram, and it tells you where things are heading. Press GUIDE for AI-generated interpretation tailored to your question & the related manuscripts from the Curious Book of Changes.
+                    Changing lines transform into a new hexagram, and it tells you where things are heading.
+                  </p>
+                  <p className={BODY} style={{ fontSize: 24, color: c.textSecondary }}>
+                    Press GUIDE for related manuscripts from the Curious Book of Changes & an AI-generated interpretation tailored to your question.
                   </p>
                 </>
               )}
