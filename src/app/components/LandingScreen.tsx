@@ -4,8 +4,11 @@ interface LandingScreenProps {
   onStart: () => void;
 }
 
-// Mouse or trackpad users click, touch users tap.
-const hasMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+// Mouse or trackpad users click, touch users tap. Some Android phones claim to have
+// a mouse, so phone-sized screens always say tap.
+const hasMouse =
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+  Math.min(window.screen.width, window.screen.height) >= 700;
 
 export default function LandingScreen({
   onStart,
