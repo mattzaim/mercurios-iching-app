@@ -21,6 +21,12 @@ const isDesktopViewport = () =>
   // Phones and small tablets never get the desktop frame: screen size ignores browser zoom.
   Math.min(window.screen.width, window.screen.height) >= 700 &&
   Math.max(window.screen.width, window.screen.height) >= 1024;
+// Light by day, dark by night, on the device's own clock.
+const DAY_STARTS = 7, NIGHT_STARTS = 19;
+const themeForLocalTime = (): "dark" | "light" => {
+  const hour = new Date().getHours();
+  return hour >= DAY_STARTS && hour < NIGHT_STARTS ? "light" : "dark";
+};
 const EMPTY_LINES: (Line | null)[] = [null, null, null, null, null, null];
 
 function App() {
@@ -30,12 +36,7 @@ function App() {
   const userOverrodeTheme = useRef(false);
   const tipReturnScreen = useRef<"casting" | "guide">("casting");
   const userGuideReturnScreen = useRef<"casting" | "reading" | "guide">("casting");
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
-    if (typeof window !== "undefined" && window.matchMedia) {
-      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    }
-    return "light";
-  });
+  const [theme, setTheme] = useState<"dark" | "light">(themeForLocalTime);
   const setThemeByUser = (t: "dark" | "light") => {
     userOverrodeTheme.current = true;
     setTheme(t);
@@ -87,20 +88,13 @@ function App() {
     window.scrollTo(0, 0);
   }, [currentScreen]);
 
+  // Switch at dawn and dusk while open, unless the user picked a theme. Also check on
+  // return to the tab, since timers pause while a device sleeps.
   useEffect(() => {
-    if (typeof window !== "undefined" && window.matchMedia) {
-      const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-      const handleChange = (e: MediaQueryListEvent) => {
-        if (!userOverrodeTheme.current) setTheme(e.matches ? "dark" : "light");
-      };
-      if (mediaQuery.addEventListener) {
-        mediaQuery.addEventListener("change", handleChange);
-        return () => mediaQuery.removeEventListener("change", handleChange);
-      } else {
-        mediaQuery.addListener(handleChange);
-        return () => mediaQuery.removeListener(handleChange);
-      }
-    }
+    const update = () => { if (!userOverrodeTheme.current) setTheme(themeForLocalTime()); };
+    const id = setInterval(update, 60_000);
+    document.addEventListener("visibilitychange", update);
+    return () => { clearInterval(id); document.removeEventListener("visibilitychange", update); };
   }, []);
 
   useEffect(() => {
