@@ -9,6 +9,8 @@ interface ReadingLayoutProps {
   themeColors: ThemeColors;
   referenceCode: string;
   gap?: string;
+  /** Enlarges the content (not the fixed corner controls). */
+  contentZoom?: number;
   onUserGuide?: () => void;
   children: React.ReactNode;
 }
@@ -19,6 +21,7 @@ export default function ReadingLayout({
   themeColors,
   referenceCode,
   gap = "gap-[36px]",
+  contentZoom = 1,
   onUserGuide,
   children,
 }: ReadingLayoutProps) {
@@ -58,7 +61,7 @@ export default function ReadingLayout({
         }}
       >
         <div
-          className={`w-[90vw] md:w-[70vw] lg:w-[50vw] flex flex-col ${gap} items-center pb-[33px] pt-[45px] relative px-4 min-h-full min-w-0 max-w-full`}
+          className={`w-[90vw] md:w-[70vw] lg:w-[50vw] flex flex-col items-center pb-[33px] pt-[45px] relative ${contentZoom > 1 ? "px-1" : "px-4"} min-h-full min-w-0 max-w-full`}
         >
           {/* Reference code — fixed top center */}
           <button
@@ -72,7 +75,9 @@ export default function ReadingLayout({
             </span>
           </button>
 
-          {children}
+          <div className={`w-full flex-1 flex flex-col ${gap} items-center min-w-0`} style={{ zoom: contentZoom }}>
+            {children}
+          </div>
         </div>
       </div>
 

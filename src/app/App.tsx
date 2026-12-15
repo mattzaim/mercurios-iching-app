@@ -56,6 +56,7 @@ function App() {
 
   useEffect(() => {
     const DESIGN_W = 340, DESIGN_H = 890;
+    let lastDpr = 0;
     const update = () => {
       const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
       const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
@@ -64,9 +65,17 @@ function App() {
       setScale(s);
       setDesktop(isDesktopViewport());
       setDesktopScale(Math.min(window.innerWidth / FRAME_W, window.innerHeight / FRAME_H));
-      // Browser zoom: outerWidth is not affected by zoom, innerWidth is. Snap to 5% steps.
-      const z = Math.round((window.outerWidth / window.innerWidth) * 20) / 20;
-      setBrowserZoom(Math.min(3, Math.max(0.5, z)));
+      // Resizing must not change the text size, only browser zoom may. Zoom changes
+      // devicePixelRatio, resizing doesn't (except Safari, where it never changes).
+      const isSafari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+      if (isSafari || window.devicePixelRatio !== lastDpr) {
+        lastDpr = window.devicePixelRatio;
+        // outerWidth is not affected by zoom, innerWidth is. Snap to 5% steps.
+        const z = Math.round((window.outerWidth / window.innerWidth) * 20) / 20;
+        // A docked side panel or an embedded frame also narrows innerWidth; that isn't zoom.
+        const isZoom = window.self === window.top && window.innerHeight * z <= window.outerHeight * 1.03;
+        setBrowserZoom(isZoom ? Math.min(3, Math.max(0.5, z)) : 1);
+      }
     };
     update();
     window.addEventListener('resize', update);

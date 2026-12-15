@@ -157,6 +157,7 @@ export default function GuideScreen({
       themeColors={themeColors}
       referenceCode={referenceCode}
       gap="gap-[44px]"
+      contentZoom={1.15}
       onUserGuide={onUserGuide}
     >
       {setQuestion && setQuestionHidden && (

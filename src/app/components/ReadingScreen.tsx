@@ -60,7 +60,7 @@ function HexagramSymbol({
           #{hexNumber.toString().padStart(2, "0")}
         </p>
         <p
-          className="mb-0 whitespace-nowrap overflow-hidden text-ellipsis"
+          className="mb-0 break-words"
           style={{ color: themeColors.text }}
         >
           {hexData.name.toUpperCase()}
@@ -110,6 +110,7 @@ export default function ReadingScreen({
       themeColors={themeColors}
       referenceCode={referenceCode}
       gap="gap-[36px]"
+      contentZoom={1.15}
       onUserGuide={onUserGuide}
     >
       {setQuestion && setQuestionHidden && (
