@@ -110,7 +110,6 @@ export default function ReadingScreen({
       themeColors={themeColors}
       referenceCode={referenceCode}
       gap="gap-[36px]"
-      contentZoom={1.15}
       onUserGuide={onUserGuide}
     >
       {setQuestion && setQuestionHidden && (
