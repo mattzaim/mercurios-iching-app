@@ -40,7 +40,7 @@ function HexagramSymbol({
     <div className="content-stretch flex flex-col gap-[18px] items-center leading-[0] not-italic relative shrink-0 text-center w-full max-w-[256px]">
       <div
         className="flex flex-col font-['Silkscreen',monospace] items-center justify-center leading-[1.25] relative shrink-0 text-center tracking-[1.8px]"
-        style={{ color: themeColors.text, fontSize: "25px" }}
+        style={{ color: themeColors.text, fontSize: "calc(25px * var(--rt, 1))" }}
       >
         <p className="mb-0 whitespace-nowrap overflow-hidden text-ellipsis">
           #{hexNumber.toString().padStart(2, "0")}
@@ -60,7 +60,7 @@ function HexagramSymbol({
       </div>
       <div
         className="flex flex-col font-['Silkscreen',monospace] items-center justify-center relative shrink-0 text-center"
-        style={{ color: themeColors.text, fontSize: "25px" }}
+        style={{ color: themeColors.text, fontSize: "calc(25px * var(--rt, 1))" }}
       >
         <p
           className="leading-none whitespace-nowrap overflow-hidden text-ellipsis"
@@ -187,7 +187,7 @@ export default function GuideScreen({
       {/* First Hexagram Judgment */}
       <div
         className="flex flex-col font-['AncientComputerCode',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
-        style={{ color: themeColors.text, fontSize: "20px" }}
+        style={{ color: themeColors.text, fontSize: "calc(20px * var(--rt, 1))" }}
       >
         <p className="leading-[1.5]">
           "{firstHexData.judgment}"
@@ -200,7 +200,7 @@ export default function GuideScreen({
           className="flex flex-col font-['AncientComputerCode',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
           style={{
             color: themeColors.highlight,
-            fontSize: "20px",
+            fontSize: "calc(20px * var(--rt, 1))",
           }}
         >
           <p className="leading-[1.5]">{firstHexData.advice}</p>
@@ -218,7 +218,7 @@ export default function GuideScreen({
               className="flex flex-col font-['Silkscreen',monospace] justify-center leading-[0] not-italic shrink-0 tracking-[0.6px] w-full"
               style={{
                 color: themeColors.highlight,
-                fontSize: "25px",
+                fontSize: "calc(25px * var(--rt, 1))",
               }}
             >
               <div className="flex items-center gap-[8px] leading-[1.5]">
@@ -233,7 +233,7 @@ export default function GuideScreen({
               className="flex flex-col font-['AncientComputerCode',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
               style={{
                 color: themeColors.text,
-                fontSize: "20px",
+                fontSize: "calc(20px * var(--rt, 1))",
               }}
             >
               <p className="leading-[1.5]">
@@ -253,7 +253,7 @@ export default function GuideScreen({
                 className="flex flex-col font-['AncientComputerCode',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
                 style={{
                   color: themeColors.highlight,
-                  fontSize: "20px",
+                  fontSize: "calc(20px * var(--rt, 1))",
                 }}
               >
                 <p className="leading-[1.5]">
@@ -273,7 +273,7 @@ export default function GuideScreen({
             className="flex flex-col font-['Silkscreen',monospace] justify-center leading-[0] not-italic shrink-0 tracking-[0.6px] w-full"
             style={{
               color: themeColors.highlight,
-              fontSize: "25px",
+              fontSize: "calc(25px * var(--rt, 1))",
             }}
           >
             <div className="flex items-center gap-[8px] leading-[1.5]">
@@ -288,7 +288,7 @@ export default function GuideScreen({
             className="flex flex-col font-['AncientComputerCode',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
             style={{
               color: themeColors.text,
-              fontSize: "20px",
+              fontSize: "calc(20px * var(--rt, 1))",
             }}
           >
             <p className="leading-[1.5] italic">
@@ -301,7 +301,7 @@ export default function GuideScreen({
               className="flex flex-col font-['AncientComputerCode',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
               style={{
                 color: themeColors.highlight,
-                fontSize: "20px",
+                fontSize: "calc(20px * var(--rt, 1))",
               }}
             >
               <p className="leading-[1.5]">
@@ -343,7 +343,7 @@ export default function GuideScreen({
             className="flex flex-col font-['AncientComputerCode','Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
             style={{
               color: themeColors.text,
-              fontSize: "20px",
+              fontSize: "calc(20px * var(--rt, 1))",
             }}
           >
             <p className="leading-[1.5]">
@@ -356,7 +356,7 @@ export default function GuideScreen({
               className="flex flex-col font-['AncientComputerCode','Pixelify_Sans',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
               style={{
                 color: themeColors.highlight,
-                fontSize: "20px",
+                fontSize: "calc(20px * var(--rt, 1))",
               }}
             >
               <p className="leading-[1.5]">

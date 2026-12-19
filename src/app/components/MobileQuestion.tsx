@@ -52,7 +52,7 @@ export default function MobileQuestion({ question, setQuestion, hidden, setHidde
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setEditing(true); } }}
       aria-label="Edit question"
       className="w-full min-w-0 font-['Silkscreen',monospace] font-medium text-justify tracking-[1.44px] leading-[1.25] -mt-[16px] break-words [overflow-wrap:anywhere] cursor-pointer focus:outline-2 focus:outline-offset-2"
-      style={{ color: themeColors.text, fontSize: "20px" }}
+      style={{ color: themeColors.text, fontSize: "calc(20px * var(--rt, 1))" }}
     >
       &gt; "{hidden ? maskQuestion(question) : question.trim()}"
     </p>

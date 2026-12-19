@@ -51,7 +51,7 @@ function HexagramSymbol({
       </div>
       <div
         className="font-['Silkscreen',monospace] leading-[1.25] flex-1 min-w-0 tracking-[1.8px] overflow-hidden flex flex-col justify-center"
-        style={{ fontSize: "25px" }}
+        style={{ fontSize: "calc(25px * var(--rt, 1))" }}
       >
         <p
           className="mb-0 whitespace-nowrap overflow-hidden text-ellipsis"
@@ -129,7 +129,7 @@ export default function ReadingScreen({
       {/* First Hexagram Judgment */}
       <div
         className="flex flex-col font-['AncientComputerCode',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[.66px] w-full"
-        style={{ color: themeColors.text, fontSize: "20px" }}
+        style={{ color: themeColors.text, fontSize: "calc(20px * var(--rt, 1))" }}
       >
         <p className="leading-[1.5]">"{firstHexData.judgment}"</p>
       </div>
@@ -140,7 +140,7 @@ export default function ReadingScreen({
           <div
             key={lineNum}
             className="flex flex-col font-['AncientComputerCode',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
-            style={{ fontSize: "20px" }}
+            style={{ fontSize: "calc(20px * var(--rt, 1))" }}
           >
             <p className="leading-[1.5]">
               <span
@@ -158,7 +158,7 @@ export default function ReadingScreen({
       ) : (
         <div
           className="flex flex-col font-['AncientComputerCode',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
-          style={{ color: themeColors.text, fontSize: "20px" }}
+          style={{ color: themeColors.text, fontSize: "calc(20px * var(--rt, 1))" }}
         >
           <p className="leading-[1.5] italic">
             No changing lines. Meditate on the main Hexagram text for
@@ -180,7 +180,7 @@ export default function ReadingScreen({
 
           <div
             className="flex flex-col font-['AncientComputerCode',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.88px] w-full"
-            style={{ color: themeColors.text, fontSize: "20px" }}
+            style={{ color: themeColors.text, fontSize: "calc(20px * var(--rt, 1))" }}
           >
             <p className="leading-[1.5]">"{secondHexData.judgment}"</p>
           </div>

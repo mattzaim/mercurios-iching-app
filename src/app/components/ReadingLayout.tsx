@@ -72,7 +72,7 @@ export default function ReadingLayout({
             </span>
           </button>
 
-          <div className={`w-full flex-1 flex flex-col ${gap} items-center min-w-0`}>
+          <div className={`w-full flex-1 flex flex-col ${gap} items-center min-w-0`} style={{ ["--rt" as string]: 1.15 }}>
             {children}
           </div>
         </div>
