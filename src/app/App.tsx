@@ -21,22 +21,6 @@ const isDesktopViewport = () =>
   // Phones and small tablets never get the desktop frame: screen size ignores browser zoom.
   Math.min(window.screen.width, window.screen.height) >= 700 &&
   Math.max(window.screen.width, window.screen.height) >= 1024;
-// iPhone Safari with "Request Desktop Website" lays the page out ~980px wide and shrinks it,
-// which makes everything look zoomed out. Phones/tablets are touch + coarse pointer, so force
-// the layout viewport back to the real screen width.
-const fixDesktopSiteMode = () => {
-  const touch = navigator.maxTouchPoints > 0 && window.matchMedia("(pointer: coarse)").matches;
-  const meta = document.querySelector('meta[name="viewport"]');
-  if (!touch || !meta) return;
-  const portrait = window.matchMedia("(orientation: portrait)").matches;
-  const sw = Math.min(window.screen.width, window.screen.height);
-  const sh = Math.max(window.screen.width, window.screen.height);
-  const deviceW = portrait ? sw : sh;
-  // Only act when the layout is much wider than the screen (desktop-site mode).
-  if (window.innerWidth > deviceW * 1.25) {
-    meta.setAttribute("content", `width=${deviceW}, initial-scale=1.0`);
-  }
-};
 const EMPTY_LINES: (Line | null)[] = [null, null, null, null, null, null];
 
 function App() {
@@ -74,7 +58,6 @@ function App() {
     const DESIGN_W = 340, DESIGN_H = 890;
     let lastDpr = 0;
     const update = () => {
-      fixDesktopSiteMode();
       const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
       const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
       const w = window.visualViewport ? window.visualViewport.width : window.innerWidth;
