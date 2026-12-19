@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
-import ReadingScreen from "./components/ReadingScreen";
-import GuideScreen from "./components/GuideScreen";
+import ReadingScreen from "./components/ReadingScreenMobile";
+import GuideScreen from "./components/GuideScreenMobile";
 import LandingScreen from "./components/LandingScreen";
-import CastingScreen from "./components/CastingScreen";
+import CastingScreen from "./components/CastingScreenMobile";
 import { HEXAGRAMS, type Hexagram } from "./hexagram-data";
 import { THEME_COLORS } from "./theme-config";
 import Footer from "./components/Footer";
@@ -224,8 +224,6 @@ function App() {
         onUserGuide={() => { userGuideReturnScreen.current = "reading"; setCurrentScreen("userguide"); }}
         question={question}
         questionHidden={questionHidden}
-        setQuestion={setQuestion}
-        setQuestionHidden={setQuestionHidden}
         theme={theme}
         setTheme={setThemeByUser}
         themeColors={THEME_COLORS[theme]}
@@ -283,10 +281,6 @@ function App() {
       setQuestion={setQuestion}
       questionHidden={questionHidden}
       setQuestionHidden={setQuestionHidden}
-      lines={lines}
-      setLines={setLines}
-      onCastComplete={(first, second, changing) => { setFirstHex(first); setSecondHex(second); setChangingLines(changing); }}
-      onClear={() => { clearReadings(); setLines(EMPTY_LINES); setFirstHex(null); setSecondHex(null); setChangingLines([]); }}
     />
   );
 }
