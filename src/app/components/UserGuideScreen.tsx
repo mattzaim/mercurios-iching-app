@@ -2,9 +2,34 @@ import React, { useState } from "react";
 import { type ThemeColors } from "../theme-config";
 import ReadingLayout from "./ReadingLayout";
 import { PrimaryButton } from "./Buttons";
+import { HEXAGRAM_DATA } from "../hexagram-data";
+
+const HEXAGRAM_LIST = Object.values(HEXAGRAM_DATA).sort(
+  (a, b) => a.number - b.number,
+);
+
+function HexGlyph({ bits, color }: { bits: string; color: string }) {
+  // bits[0] is the bottom line
+  return (
+    <svg aria-hidden="true" width="32" height="34" viewBox="0 0 24 26" className="shrink-0">
+      {bits.split("").map((b, i) => {
+        const y = (5 - i) * 4.4 + 1;
+        return b === "1" ? (
+          <rect key={i} x="0" y={y} width="24" height="2.6" fill={color} />
+        ) : (
+          <g key={i} fill={color}>
+            <rect x="0" y={y} width="10" height="2.6" />
+            <rect x="14" y={y} width="10" height="2.6" />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
 
 interface UserGuideScreenProps {
   onClose: () => void;
+  onSelectHexagram: (number: number) => void;
   theme: "dark" | "light";
   setTheme: (theme: "dark" | "light") => void;
   themeColors: ThemeColors;
@@ -133,6 +158,7 @@ function BodyText({
 
 export default function UserGuideScreen({
   onClose,
+  onSelectHexagram,
   theme,
   setTheme,
   themeColors,
@@ -153,6 +179,55 @@ export default function UserGuideScreen({
       referenceCode="USER GUIDE"
       gap="gap-[44px]"
     >
+      {/* HEXAGRAM DIRECTORY */}
+      <ToggleHeader
+        label=">> 64 HEXAGRAMS LIST"
+        open={openDirectory}
+        onToggle={() => setOpenDirectory((v) => !v)}
+        preview="A complete list of all 64 hexagrams with their names, numbers and texts."
+        themeColors={themeColors}
+      />
+      {openDirectory && (
+        <div
+          className="grid grid-flow-col grid-rows-[repeat(32,auto)] grid-cols-2 gap-x-[16px] gap-y-[14px] w-full"
+          role="list"
+        >
+          {HEXAGRAM_LIST.map((h) => (
+            <div key={h.number} role="listitem">
+              <button
+                type="button"
+                onClick={() => onSelectHexagram(h.number)}
+                aria-label={`Read hexagram ${h.number}: ${h.name}`}
+                className="flex w-full items-center gap-[10px] text-left cursor-pointer focus:outline-2 focus:outline-offset-2"
+              >
+                <HexGlyph bits={h.binary} color={themeColors.lineNormal} />
+                <span className="flex flex-col leading-[1.2] min-w-0">
+                  <span
+                    className="font-['Silkscreen',monospace]"
+                    style={{ color: themeColors.highlight, fontSize: "20px" }}
+                  >
+                    {String(h.number).padStart(2, "0")}
+                  </span>
+                  <span
+                    className="font-['AncientComputerCode','Pixelify_Sans',monospace] tracking-[0.5px]"
+                    style={{ color: themeColors.text, fontSize: "20px" }}
+                  >
+                    {h.name}
+                  </span>
+                </span>
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Asterisks */}
+      <div className="flex gap-[15px] items-start shrink-0 px-[0px] pt-[20px] pb-[15px]">
+        <Asterisk themeColors={themeColors} />
+        <Asterisk themeColors={themeColors} />
+        <Asterisk themeColors={themeColors} />
+      </div>
+
       {/* WHAT */}
       <ToggleHeader
         label=">> WHAT IS I CHING?"
@@ -287,27 +362,6 @@ export default function UserGuideScreen({
             </BodyText>
           )}
         </>
-      )}
-
-      {/* Asterisks */}
-      <div className="flex gap-[15px] items-start shrink-0 px-[0px] pt-[20px] pb-[15px]">
-        <Asterisk themeColors={themeColors} />
-        <Asterisk themeColors={themeColors} />
-        <Asterisk themeColors={themeColors} />
-      </div>
-
-      {/* HEXAGRAM DIRECTORY */}
-      <ToggleHeader
-        label=">> 64 HEXAGRAMS LIST"
-        open={openDirectory}
-        onToggle={() => setOpenDirectory((v) => !v)}
-        preview="A complete list of all 64 hexagrams with their names, numbers and texts."
-        themeColors={themeColors}
-      />
-      {openDirectory && (
-        <BodyText themeColors={themeColors}>
-          <p>Coming soon.</p>
-        </BodyText>
       )}
 
       <div className="flex-1" />

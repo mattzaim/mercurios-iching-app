@@ -23,6 +23,8 @@ interface GuideScreenProps {
   questionHidden?: boolean;
   setQuestion?: (q: string) => void;
   setQuestionHidden?: (h: boolean) => void;
+  directoryMode?: boolean;
+  onDirectoryBack?: () => void;
 }
 
 function HexagramSymbol({
@@ -140,8 +142,10 @@ export default function GuideScreen({
   questionHidden = false,
   setQuestion,
   setQuestionHidden,
+  directoryMode = false,
+  onDirectoryBack,
 }: GuideScreenProps) {
-  useEnterKey(onRedo);
+  useEnterKey(directoryMode && onDirectoryBack ? onDirectoryBack : onRedo);
   const firstHexData = HEXAGRAM_DATA[firstHexNumber];
   const secondHexData = HEXAGRAM_DATA[secondHexNumber];
 
@@ -162,7 +166,7 @@ export default function GuideScreen({
       {setQuestion && setQuestionHidden && (
         <MobileQuestion question={question} setQuestion={setQuestion} hidden={questionHidden} setHidden={setQuestionHidden} theme={theme} themeColors={themeColors} />
       )}
-      {question.trim() && (
+      {!directoryMode && question.trim() && (
         <>
           <AiReadingCard
             question={question.trim()}
@@ -208,7 +212,60 @@ export default function GuideScreen({
       )}
 
       {/* Changing Lines */}
-      {changingLines.length > 0 ? (
+      {directoryMode ? (
+        [1, 2, 3, 4, 5, 6].map((lineNum) => (
+          <div
+            key={lineNum}
+            className="flex flex-col gap-[44px] w-full"
+          >
+            <div
+              className="flex flex-col font-['Silkscreen',monospace] justify-center leading-[0] not-italic shrink-0 tracking-[0.6px] w-full"
+              style={{
+                color: themeColors.highlight,
+                fontSize: "calc(25px * var(--rt, 1))",
+              }}
+            >
+              <div className="flex items-center gap-[8px] leading-[1.5]">
+                <span>LINE {lineNum}</span>
+                <span
+                  className="flex-1 border-t-[6px] border-dashed"
+                  style={{ borderColor: themeColors.highlight }}
+                />
+              </div>
+            </div>
+            <div
+              className="flex flex-col font-['AncientComputerCode',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
+              style={{
+                color: themeColors.text,
+                fontSize: "calc(20px * var(--rt, 1))",
+              }}
+            >
+              <p className="leading-[1.5]">
+                "{firstHexData.lines[lineNum as keyof typeof firstHexData.lines]}"
+              </p>
+            </div>
+            {firstHexData.lineAdvice?.[
+              lineNum as keyof typeof firstHexData.lineAdvice
+            ] && (
+              <div
+                className="flex flex-col font-['AncientComputerCode',monospace] font-medium justify-center leading-[0] shrink-0 text-justify tracking-[0.66px] w-full"
+                style={{
+                  color: themeColors.highlight,
+                  fontSize: "calc(20px * var(--rt, 1))",
+                }}
+              >
+                <p className="leading-[1.5]">
+                  {
+                    firstHexData.lineAdvice[
+                      lineNum as keyof typeof firstHexData.lineAdvice
+                    ]
+                  }
+                </p>
+              </div>
+            )}
+          </div>
+        ))
+      ) : changingLines.length > 0 ? (
         changingLines.map((lineNum) => (
           <div
             key={lineNum}
@@ -313,7 +370,7 @@ export default function GuideScreen({
       )}
 
       {/* Second hexagram (only if changing lines) */}
-      {changingLines.length > 0 && (
+      {!directoryMode && changingLines.length > 0 && (
         <>
           <div className="flex gap-[33px] items-start shrink-0">
             <ArrowDown themeColors={themeColors} />
@@ -384,8 +441,8 @@ export default function GuideScreen({
           }}
         >
           <PrimaryButton
-            onClick={onRedo}
-            label="REDO"
+            onClick={directoryMode && onDirectoryBack ? onDirectoryBack : onRedo}
+            label={directoryMode ? "BACK" : "REDO"}
             themeColors={themeColors}
           />
         </div>

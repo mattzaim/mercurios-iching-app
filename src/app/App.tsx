@@ -3,7 +3,7 @@ import ReadingScreen from "./components/ReadingScreen";
 import GuideScreen from "./components/GuideScreen";
 import LandingScreen from "./components/LandingScreen";
 import CastingScreen from "./components/CastingScreen";
-import { HEXAGRAMS, type Hexagram } from "./hexagram-data";
+import { HEXAGRAMS, HEXAGRAM_DATA, type Hexagram } from "./hexagram-data";
 import { THEME_COLORS } from "./theme-config";
 import Footer from "./components/Footer";
 import TipScreen from "./components/TipScreen";
@@ -44,6 +44,7 @@ function App() {
   const [firstHex, setFirstHex] = useState<Hexagram | null>(null);
   const [secondHex, setSecondHex] = useState<Hexagram | null>(null);
   const [changingLines, setChangingLines] = useState<number[]>([]);
+  const [directoryHexNumber, setDirectoryHexNumber] = useState<number | null>(null);
   const [scale, setScale] = useState(1);
   const [desktop, setDesktop] = useState(isDesktopViewport);
   const [desktopScale, setDesktopScale] = useState(1);
@@ -116,6 +117,7 @@ function App() {
   };
 
   const handleReading = (first: Hexagram, second: Hexagram, lines: number[]) => {
+    setDirectoryHexNumber(null);
     setFirstHex(first);
     setSecondHex(second);
     setChangingLines(lines);
@@ -124,6 +126,7 @@ function App() {
 
   const reset = () => {
     clearReadings();
+    setDirectoryHexNumber(null);
     setFirstHex(null);
     setSecondHex(null);
     setChangingLines([]);
@@ -138,6 +141,7 @@ function App() {
 
   const restart = () => {
     clearReadings();
+    setDirectoryHexNumber(null);
     setFirstHex(null);
     setSecondHex(null);
     setChangingLines([]);
@@ -151,6 +155,7 @@ function App() {
 
   const resetFromGuide = () => {
     clearReadings();
+    setDirectoryHexNumber(null);
     setFirstHex(null);
     setSecondHex(null);
     setChangingLines([]);
@@ -161,7 +166,7 @@ function App() {
     setCurrentScreen(!hasTipped ? "tip" : "casting");
   };
 
-  if (desktop && (currentScreen === "casting" || currentScreen === "reading" || currentScreen === "guide")) {
+  if (desktop && directoryHexNumber === null && (currentScreen === "casting" || currentScreen === "reading" || currentScreen === "guide")) {
     return (
       <DesktopScreen
         onRestart={restart}
@@ -199,6 +204,11 @@ function App() {
         secondHexBinary={getHexBinary(secondHex)}
         onRedo={resetFromGuide}
         onUserGuide={() => { userGuideReturnScreen.current = "guide"; setCurrentScreen("userguide"); }}
+        directoryMode={directoryHexNumber !== null}
+        onDirectoryBack={() => {
+          setDirectoryHexNumber(null);
+          setCurrentScreen("userguide");
+        }}
         question={question}
         setQuestion={setQuestion}
         setQuestionHidden={setQuestionHidden}
@@ -264,6 +274,18 @@ function App() {
     return (
       <UserGuideScreen
         onClose={() => setCurrentScreen(userGuideReturnScreen.current)}
+        onSelectHexagram={(number) => {
+          const selectedHexagram = HEXAGRAM_DATA[number];
+          if (!selectedHexagram) {
+            console.error(`Hexagram data not found for number ${number}`);
+            return;
+          }
+          setFirstHex(selectedHexagram);
+          setSecondHex(selectedHexagram);
+          setChangingLines([]);
+          setDirectoryHexNumber(number);
+          setCurrentScreen("guide");
+        }}
         theme={theme}
         setTheme={setThemeByUser}
         themeColors={THEME_COLORS[theme]}
